@@ -1,11 +1,71 @@
+
+# Dependencies
+
+
 node_modules/
-_src/
-_site/
+
+
+# Generated website
+
+
+/_src/
+/_site/
+
+
+# Designer exports
+
+
+/KATCODE.html
+/designer-pages/
+
+
+# Installation packages and temporary patches
+
+
+/katcode-shared-head-package/
+/src/katcode-mobile-menu-event-fix/
+/src/katcode-mobile-menu-event-fix.zip
+/src/katcode-scroll-and-dark-flash-fix/
+/src/katcode-scroll-and-dark-flash-fix.zip
+
+/README-final-legal.txt
+/README-remaining-legal.txt
+
+
+# Unrelated documents
+
+
+/src/Slides.pdf
+
+
+# Backups
+
 
 *.bak
 *.bak.*
 .katcode-backups/
 
+
+# Environment and secrets
+
+
 .env
 .env.*
 !.env.example
+
+
+# Cloudflare
+
+
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+
+# IDE and system files
+
+
+.idea/
+.DS_Store
+*.log
