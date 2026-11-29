@@ -1,686 +1,591 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="Tovan Technologies (Pty) Ltd">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KATCODE Projects — Don't just learn. Build.</title>
+  <meta name="description" content="Go from learning programming concepts to building software you can explain. Explore Java Foundations and the KATCODE Projects workflow.">
+  <meta name="author" content="Tovan Technologies (Pty) Ltd">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KATCODE">
+  <meta property="og:title" content="Don't just learn. Build. — KATCODE Projects">
+  <meta property="og:description" content="Make the move from programming exercises to real application-building practice.">
+  <meta property="og:url" content="https://www.katcode.co.za/project">
+  <meta property="og:image" content="https://www.katcode.co.za/images/katcode-logo.png">
+  <link rel="canonical" href="https://www.katcode.co.za/project">
+  <link rel="icon" type="image/png" href="/images/katcode-logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f6f5f0;
+      --white: #fffefa;
+      --ink: #101c20;
+      --muted: #59676a;
+      --teal: #245f73;
+      --teal-dark: #153e4a;
+      --teal-soft: #e0edef;
+      --yellow: #f1c647;
+      --line: #101c20;
+      --max: 1280px;
+      --display: "Space Grotesk", "Arial Narrow", sans-serif;
+      --body: "DM Sans", Arial, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img, svg { display: block; max-width: 100%; }
+    h1, h2, h3, h4, p, figure { margin: 0; }
+    h1, h2, h3, h4 { font-family: var(--display); letter-spacing: -.055em; }
+    p { line-height: 1.68; }
+    ::selection { background: var(--yellow); color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+    .skip-link { position: fixed; z-index: 200; top: -90px; left: 15px; padding: 13px 18px; background: var(--yellow); border: 2px solid var(--ink); font-weight: 800; }
+    .skip-link:focus { top: 15px; }
+    .container { width: min(calc(100% - 96px), var(--max)); margin-inline: auto; }
+    .micro { font: 700 11px/1.6 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .micro.teal { color: var(--teal); }
+    .micro.light { color: #cee4e7; }
+    .dot { display: inline-block; width: 9px; height: 9px; background: var(--yellow); border: 1px solid var(--ink); margin-right: 10px; vertical-align: 0; }
+    .kicker { display: inline-flex; align-items: center; gap: 12px; }
+    .kicker::before { content: ''; display: block; width: 24px; height: 3px; background: var(--teal); }
+    .kicker.light::before { background: var(--yellow); }
+    .muted { color: var(--muted); }
+    .lead { font-size: clamp(1.05rem, 1.6vw, 1.27rem); line-height: 1.65; }
+    .section { padding: clamp(85px, 9vw, 150px) 0; }
+    .section-title { font-weight: 700; font-size: clamp(3rem, 6.3vw, 6rem); line-height: .99; letter-spacing: -.077em; }
+    .section-desc { max-width: 610px; font-size: 1.04rem; color: var(--muted); margin-top: 25px; }
+    .rule-top { border-top: 2px solid var(--ink); }
+    .btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 32px; padding: 17px 20px 17px 23px; min-height: 59px; border: 2px solid var(--ink); background: var(--white); color: var(--ink); font: 800 .91rem/1.2 var(--body); cursor: pointer; transition: transform .17s ease, box-shadow .17s ease, background .17s ease; box-shadow: 5px 5px 0 var(--ink); }
+    .btn:hover { transform: translate(2px,2px); box-shadow: 3px 3px 0 var(--ink); }
+    .btn:active { transform: translate(5px,5px); box-shadow: 0 0 0 var(--ink); }
+    .btn-primary { background: var(--teal); color: white; }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-ghost { background: var(--white); }
+    .btn-symbol { font-size: 23px; line-height: 0; font-weight: 600; }
+    .link-underline { font-weight: 800; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+    .link-underline:hover { color: var(--teal); }
+    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1.5px solid var(--ink); font: 700 10px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .055em; background: var(--white); white-space: nowrap; }
+    .pill.filled { background: var(--teal-soft); }
 
-    <title>Dashboard | KATCODE</title>
+    /* A quiet, solid header rather than a floating or blurred bar. */
+    .announcement { background: var(--ink); color: #f2f5f2; border-bottom: 1px solid #314146; }
+    .announcement .container { display: flex; justify-content: space-between; gap: 24px; padding-block: 9px; }
+    .announcement .micro { font-size: 10px; letter-spacing: .08em; }
+    .announcement strong { color: var(--yellow); font-weight: 600; }
+    .header { position: sticky; top: 0; z-index: 90; background: var(--paper); border-bottom: 2px solid var(--ink); }
+    .nav { min-height: 79px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .wordmark { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-family: var(--display); font-weight: 700; font-size: 23px; letter-spacing: -.085em; }
+    .wordmark .mark { background: var(--teal); color: white; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); display: grid; place-items: center; width: 35px; height: 35px; font-size: 23px; font-weight: 700; letter-spacing: -.1em; padding-right: 3px; }
+    .wordmark em { font-style: normal; color: var(--teal); }
+    .nav-links { display: flex; align-items: stretch; gap: 32px; height: 79px; }
+    .nav-links a { display: inline-flex; align-items: center; font-weight: 800; font-size: 13px; position: relative; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--teal); }
+    .nav-links a[aria-current="page"]::after { content: ''; height: 5px; background: var(--yellow); position: absolute; bottom: -2px; left: 0; right: 0; border-top: 1px solid var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 25px; }
+    .nav-actions .sign { font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .nav-actions .sign:hover { color: var(--teal); }
+    .nav-cta-mobile { display: none; }
+    .nav-actions .btn { min-height: 41px; box-shadow: 3px 3px 0 var(--ink); padding: 10px 12px 10px 15px; font-size: 12px; gap: 20px; }
+    .hamburger { display: none; width: 42px; height: 42px; padding: 9px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+    .hamburger span { display: block; height: 2px; background: currentColor; width: 100%; margin: 5px 0; }
+    .mobile-menu { display: none; padding: 16px 0 24px; border-top: 1px solid #b7c1c0; }
+    .mobile-menu a { display: block; padding: 12px 2px; border-bottom: 1px solid #cdd2cf; font-weight: 800; }
+    .mobile-menu a[aria-current="page"] { color: var(--teal); }
 
-    <meta name="description" content="KATCODE Student Dashboard. View your progress, resume quizzes, and track your software engineering journey.">
-    <meta name="theme-color" content="#245F73">
+    /* Hero: no background grids or decorative tile patterns. */
+    .hero { background: var(--paper); overflow: hidden; }
+    .hero-inner { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); gap: clamp(45px,6vw,100px); align-items: center; padding: clamp(75px,7vw,118px) 0 100px; }
+    .hero-label { display: flex; gap: 13px; align-items: center; }
+    .hero-label .line { height: 2px; width: 33px; background: var(--ink); }
+    .hero h1 { margin-top: 25px; font-size: clamp(5.2rem, 8.8vw, 9rem); font-weight: 700; line-height: .91; letter-spacing: -.095em; }
+    .hero h1 .build { color: var(--teal); display: inline-block; position: relative; }
+    .hero h1 .build::after { content: ''; position: absolute; width: 46px; height: 9px; background: var(--yellow); bottom: .03em; right: -.19em; transform: rotate(-23deg); border: 1px solid var(--ink); }
+    .hero-copy .lead { margin-top: 30px; max-width: 535px; color: #37484c; }
+    .hero-buttons { display: flex; gap: 17px; align-items: center; flex-wrap: wrap; margin-top: 37px; }
+    .hero-small { margin-top: 37px; display: flex; align-items: center; flex-wrap: wrap; gap: 13px; color: #5b6769; font-size: 12px; font-weight: 700; }
+    .hero-small .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--teal); }
 
-    <link rel="stylesheet" href="./main.css">
+    /* Illustration is explicitly an example, never a purported screenshot. */
+    .showcase { position: relative; min-width: 0; padding: 18px 17px 11px 0; }
+    .showcase-caption { margin: 38px 0 0; text-align: right; font: 600 10px/1.6 var(--mono); color: #647073; }
+    .showcase-ticket { position: absolute; right: -18px; top: 0; z-index: 5; background: var(--yellow); border: 2px solid var(--ink); padding: 12px 14px; font: 700 11px/1.2 var(--mono); text-transform: uppercase; box-shadow: 3px 3px 0 var(--ink); transform: rotate(7deg); }
+    .app-window { border: 3px solid var(--ink); box-shadow: 13px 13px 0 var(--ink); background: #fff; transform: rotate(1.2deg); }
+    .app-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px 17px; background: var(--teal-dark); color: #eaf5f5; border-bottom: 2px solid var(--ink); }
+    .app-bar .micro { font-size: 9px; letter-spacing: .06em; }
+    .window-dots { display: flex; gap: 5px; }
+    .window-dots i { width: 9px; height: 9px; border: 1px solid #d6edef; display: block; }
+    .window-dots i:first-child { background: var(--yellow); border-color: var(--ink); }
+    .app-content { display: grid; grid-template-columns: 94px minmax(0,1fr); min-height: 440px; }
+    .app-sidebar { border-right: 2px solid var(--ink); padding: 22px 12px; background: #e4edef; }
+    .app-sidebar .micro { font-size: 9px; color: var(--teal); }
+    .side-block { height: 8px; margin-top: 17px; background: #a0b8be; width: 60px; }
+    .side-block.short { width: 38px; }
+    .side-block.active { width: 70px; height: 21px; margin-left: -5px; margin-top: 20px; background: var(--teal); border-left: 4px solid var(--yellow); }
+    .app-main { padding: 22px 24px 25px; min-width: 0; }
+    .app-topline { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding-bottom: 20px; border-bottom: 1px solid #c6d1d1; }
+    .app-topline .micro { font-size: 9px; }
+    .app-status { display: inline-block; border: 1px solid var(--teal); padding: 5px 6px; font-size: 8px; font-family: var(--mono); font-weight: 700; color: var(--teal); white-space: nowrap; }
+    .app-main h2 { font-size: clamp(1.65rem, 3vw, 2.4rem); line-height: 1.05; letter-spacing: -.075em; margin-top: 26px; }
+    .app-main > p { font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.6; }
+    .app-prompt { margin-top: 23px; border-left: 4px solid var(--teal); padding: 3px 0 3px 13px; }
+    .app-prompt strong { display: block; font-size: 12px; }
+    .app-prompt span { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .app-checks { margin-top: 24px; padding: 16px 15px; background: #e9f0ee; border: 1px solid #c8d4d4; }
+    .app-checks .micro { color: var(--teal); font-size: 9px; }
+    .check-row { display: flex; align-items: center; gap: 9px; margin-top: 13px; font-size: 11px; font-weight: 700; }
+    .check-row i { border: 1.5px solid var(--ink); width: 14px; height: 14px; flex: 0 0 auto; font-style: normal; }
+    .check-row i.done { background: var(--teal); border-color: var(--teal); position: relative; }
+    .check-row i.done::after { content: '✓'; color: white; font: 800 12px/12px var(--body); position: absolute; left: 1px; }
+    .check-row i.todo { background: var(--yellow); }
+    .app-bottom { display: flex; align-items: center; justify-content: space-between; gap: 7px; border-top: 1px solid #c6d1d1; margin-top: 26px; padding-top: 15px; }
+    .app-bottom span { font: 700 9px/1.4 var(--mono); }
+    .app-bottom b { background: var(--ink); color: white; font: 700 9px/1.3 var(--mono); padding: 8px; }
+    .process-band { background: var(--ink); color: white; }
+    .process-band-inner { display: grid; grid-template-columns: repeat(4,1fr); padding: 24px 0; }
+    .process-band-inner div { display: flex; gap: 14px; align-items: center; padding-inline: 25px; border-right: 1px solid #42565c; font: 700 12px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .055em; }
+    .process-band-inner div:first-child { padding-left: 0; }
+    .process-band-inner div:last-child { border-right: 0; }
+    .process-band-inner b { color: var(--yellow); font-size: 12px; }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    /* Featured: one standout product rather than a catalogue of fake equal options. */
+    .featured { background: var(--white); }
+    .split-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; margin-bottom: 58px; }
+    .split-heading .section-title { max-width: 800px; margin-top: 21px; }
+    .vertical-note { text-align: right; max-width: 205px; font-size: 12px; color: var(--muted); margin-top: 32px; line-height: 1.6; }
+    .project-feature { display: grid; grid-template-columns: 1fr .89fr; border: 2px solid var(--ink); background: var(--paper); box-shadow: 10px 10px 0 var(--ink); }
+    .feature-content { padding: clamp(32px,5vw,72px); }
+    .feature-index { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .feature-index strong { font: 700 12px/1.4 var(--mono); letter-spacing: .1em; }
+    .feature-content h3 { margin-top: 45px; font-size: clamp(2.65rem,5.2vw,5.35rem); line-height: 1; letter-spacing: -.075em; }
+    .feature-content h3 em { font-style: normal; color: var(--teal); }
+    .feature-content .lead { margin-top: 24px; color: #435356; max-width: 520px; }
+    .feature-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+    .feature-cta { display: flex; align-items: center; gap: 25px; flex-wrap: wrap; margin-top: 42px; }
+    .feature-dossier { background: var(--teal-dark); border-left: 2px solid var(--ink); color: white; padding: clamp(30px,4.6vw,60px); position: relative; overflow: hidden; }
+    .feature-dossier::before { content: '01'; font: 700 clamp(10rem,20vw,20rem)/1 var(--display); letter-spacing: -.14em; position: absolute; bottom: -5%; right: 2%; color: rgba(255,255,255,.04); pointer-events: none; }
+    .dossier-top { border-bottom: 1px solid #5a828b; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 20px; }
+    .dossier-top .pill { background: var(--yellow); color: var(--ink); border: 0; }
+    .dossier-num { margin-top: 33px; font: 700 clamp(4.4rem,8vw,8rem)/.9 var(--display); letter-spacing: -.1em; }
+    .feature-dossier h4 { font-size: clamp(1.55rem,2.8vw,2.55rem); margin-top: 15px; letter-spacing: -.055em; }
+    .feature-dossier > p { margin-top: 14px; font-size: 13px; max-width: 360px; color: #c7dbe0; }
+    .dossier-rows { margin-top: 43px; position: relative; }
+    .dossier-rows div { display: flex; justify-content: space-between; gap: 18px; border-top: 1px solid #5a828b; padding: 15px 0; font-size: 12px; line-height: 1.45; }
+    .dossier-rows span { color: #c7dbe0; }
+    .dossier-rows strong { text-align: right; font-weight: 800; }
+    .roadmap { margin-top: 60px; display: grid; grid-template-columns: 1.15fr 1fr 1fr; border-top: 2px solid var(--ink); }
+    .roadmap-title { padding: 20px 24px 0 0; font: 700 13px/1.7 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+    .roadmap-item { display: flex; align-items: flex-start; gap: 15px; padding: 20px 25px; border-left: 2px solid var(--ink); }
+    .roadmap-item b { font: 700 25px/1 var(--display); color: var(--teal); }
+    .roadmap-item strong { display: block; font-size: 14px; }
+    .roadmap-item p { color: var(--muted); font-size: 12px; margin-top: 4px; }
 
-    <link rel="icon" type="image/png" href="/images/katcode-logo-icon.png">
+    /* Interactive example: structured and clearly labelled, not a pretend live product. */
+    .preview { background: var(--paper); border-top: 2px solid var(--ink); }
+    .preview-intro { display: grid; grid-template-columns: 1fr .55fr; gap: 60px; align-items: end; margin-bottom: 45px; }
+    .preview-intro .section-title { margin-top: 20px; }
+    .preview-intro > p { color: var(--muted); font-size: 17px; max-width: 350px; padding-bottom: 5px; }
+    .preview-frame { border: 3px solid var(--ink); box-shadow: 9px 9px 0 var(--ink); background: var(--white); }
+    .preview-toolbar { background: var(--teal-dark); color: white; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 24px; border-bottom: 2px solid var(--ink); }
+    .preview-toolbar .micro { font-size: 10px; }
+    .preview-layout { display: grid; grid-template-columns: 270px 1fr; min-height: 435px; }
+    .preview-side { background: var(--teal-soft); border-right: 2px solid var(--ink); padding: 32px 25px; }
+    .preview-side .micro { font-size: 10px; }
+    .preview-side h3 { font-size: 31px; margin-top: 17px; line-height: 1; }
+    .preview-side p { font-size: 13px; color: #4c6166; margin-top: 16px; }
+    .preview-tabs { display: flex; flex-direction: column; gap: 7px; margin-top: 32px; }
+    .preview-tabs button { cursor: pointer; width: 100%; background: none; border: 1.5px solid transparent; text-align: left; padding: 12px 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 700 12px/1.3 var(--mono); color: var(--ink); }
+    .preview-tabs button[aria-selected="true"] { border-color: var(--ink); background: var(--white); box-shadow: 3px 3px 0 var(--ink); }
+    .preview-tabs button span { font-size: 11px; color: var(--teal); }
+    .preview-main { min-width: 0; background: #fffefa; padding: clamp(30px,4vw,57px); display: flex; flex-direction: column; }
+    .tab-panel[hidden] { display: none; }
+    .tab-panel .micro { color: var(--teal); }
+    .tab-panel h3 { margin-top: 16px; font-size: clamp(1.65rem,3.7vw,3.25rem); line-height: 1.1; }
+    .tab-panel > p { color: #4c5a5d; font-size: 15px; max-width: 630px; margin-top: 20px; }
+    .criteria { display: grid; gap: 16px; padding: 0; margin: 27px 0 0; list-style: none; }
+    .criteria li { display: flex; gap: 13px; align-items: start; font-weight: 700; font-size: 14px; line-height: 1.5; }
+    .criteria li::before { content: ''; display: block; flex: none; width: 16px; height: 16px; border: 2px solid var(--ink); margin-top: 3px; }
+    .sample-code { white-space: pre-wrap; overflow-wrap: anywhere; font: 500 12px/1.95 var(--mono); background: #16292e; color: #eef6f6; border: 2px solid var(--ink); padding: clamp(19px,3vw,30px); margin: 25px 0 0; }
+    .sample-code .comment { color: #a2c4c8; }
+    .sample-code .accent { color: #f1cf6d; }
+    .preview-foot { display: flex; align-items: flex-start; gap: 10px; border-top: 1px solid #ced5d3; padding-top: 17px; color: var(--muted); font: 600 11px/1.6 var(--mono); margin-top: auto; }
+    .preview-foot::before { content: '!'; display: grid; place-items: center; flex: none; width: 17px; height: 17px; background: var(--yellow); color: var(--ink); border: 1px solid var(--ink); font-size: 10px; font-weight: 700; }
 
-    <style>
-        details > summary { list-style: none; outline: none; }
-        details > summary::-webkit-details-marker { display: none; }
-        details[open] summary ~ * { animation: sweep .3s ease-in-out; }
-        @keyframes sweep {
-            0%    {opacity: 0; transform: translateY(-5px)}
-            100%  {opacity: 1; transform: translateY(0)}
-        }
+    /* One considered vertical workflow, rather than another card-grid. */
+    .method { background: var(--white); }
+    .method-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(50px,8vw,150px); }
+    .method-heading .section-title { margin-top: 20px; }
+    .method-heading .section-desc { max-width: 420px; }
+    .method-tag { margin-top: 38px; display: inline-flex; gap: 13px; align-items: center; padding: 14px 15px; border: 2px solid var(--ink); font: 700 11px/1.4 var(--mono); text-transform: uppercase; }
+    .method-tag b { width: 10px; height: 10px; display: block; background: var(--yellow); border: 1px solid var(--ink); }
+    .method-list { border-top: 2px solid var(--ink); }
+    .method-step { display: grid; grid-template-columns: 75px 1fr 26px; column-gap: 23px; padding: 31px 0; border-bottom: 2px solid var(--ink); align-items: start; }
+    .method-step .number { color: var(--teal); font: 700 41px/1 var(--display); letter-spacing: -.08em; }
+    .method-step h3 { font: 700 clamp(1.4rem,2vw,1.85rem)/1.1 var(--display); }
+    .method-step p { margin-top: 8px; font-size: 14px; max-width: 440px; color: var(--muted); }
+    .method-step .glyph { border: 1.5px solid var(--ink); height: 25px; width: 25px; display: grid; place-items: center; font: 700 13px var(--mono); }
+    .method-step:nth-child(3) .glyph { background: var(--yellow); }
 
-        /* BULLETPROOF DARK MODE - Forces dark theme even if Tailwind config lacks darkMode: 'class' */
-        html.dark body { background-color: #09090b !important; color: #f4f4f5 !important; }
-        html.dark .bg-white { background-color: #18181b !important; border-color: #27272a !important; color: #f4f4f5 !important; }
-        html.dark .bg-zinc-50 { background-color: #09090b !important; }
-        html.dark .bg-zinc-100 { background-color: #27272a !important; }
-        html.dark .bg-zinc-200 { background-color: #3f3f46 !important; }
-        
-        html.dark .text-black { color: #ffffff !important; }
-        html.dark .text-zinc-900 { color: #f4f4f5 !important; }
-        html.dark .text-zinc-800 { color: #e4e4e7 !important; }
-        html.dark .text-zinc-700 { color: #d4d4d8 !important; }
-        html.dark .text-zinc-600 { color: #a1a1aa !important; }
-        html.dark .text-zinc-500 { color: #71717a !important; }
-        
-        html.dark .border-zinc-100 { border-color: #27272a !important; }
-        html.dark .border-zinc-200 { border-color: #3f3f46 !important; }
-        html.dark .border-zinc-300 { border-color: #52525b !important; }
-        
-        html.dark nav#main-nav { background-color: rgba(24, 24, 27, 0.8) !important; border-color: #27272a !important; }
-        html.dark aside#sidebar-menu { background-color: rgba(9, 9, 11, 0.9) !important; border-color: #27272a !important; }
-        html.dark footer { background-color: #09090b !important; border-color: #27272a !important; }
-        html.dark #nav-highlight { background-color: rgba(63, 63, 70, 0.6) !important; }
-        html.dark .shadow-sm, html.dark .shadow-lg, html.dark .shadow-xl { box-shadow: none !important; }
-    </style>
+    /* Proof: visual hierarchy before decoration. */
+    .evidence { background: var(--teal-dark); color: white; overflow: hidden; }
+    .evidence-layout { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(50px,7vw,110px); }
+    .evidence .section-title { margin-top: 23px; }
+    .evidence .section-desc { color: #c6dce0; }
+    .evidence-note { margin-top: 34px; border-left: 4px solid var(--yellow); padding-left: 16px; color: #dcebee; line-height: 1.7; font-size: 13px; }
+    .repo-window { color: var(--ink); background: #fffefa; border: 3px solid var(--ink); box-shadow: 11px 11px 0 #0e2e37; }
+    .repo-header { background: var(--teal-soft); border-bottom: 2px solid var(--ink); padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .repo-header strong { font: 700 15px/1.3 var(--mono); }
+    .repo-header .pill { font-size: 9px; }
+    .repo-path { background: var(--white); border-bottom: 1px solid #bacccd; padding: 12px 22px; font: 600 11px/1.4 var(--mono); color: var(--teal); }
+    .repo-files { padding: 7px 22px; }
+    .repo-file { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; padding: 16px 0; align-items: center; border-bottom: 1px solid #d1dada; font-size: 13px; }
+    .repo-file:last-child { border-bottom: 0; }
+    .repo-file b { font-weight: 700; }
+    .repo-file small { font: 500 10px/1.3 var(--mono); color: var(--muted); text-align: right; }
+    .repo-file .fileicon { font: 700 11px/1.2 var(--mono); color: var(--teal); border: 1px solid #c1d2d5; padding: 5px 4px; text-align: center; }
+    .repo-footer { padding: 16px 22px; background: #eff3ef; border-top: 1px solid #b9c7c6; color: var(--muted); font-size: 11px; }
+
+    .fit { background: var(--paper); }
+    .fit-header { display: flex; justify-content: space-between; gap: 50px; align-items: end; margin-bottom: 55px; }
+    .fit-header .section-title { max-width: 920px; margin-top: 20px; }
+    .fit-header > p { max-width: 270px; font-size: 14px; color: var(--muted); }
+    .fit-panels { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--ink); }
+    .fit-panel { padding: clamp(27px,4.4vw,60px); background: var(--white); }
+    .fit-panel + .fit-panel { border-left: 2px solid var(--ink); background: var(--teal-soft); }
+    .fit-panel h3 { margin-top: 20px; font-size: clamp(1.65rem,3.1vw,2.8rem); }
+    .fit-panel ul { padding: 0; margin: 28px 0 0; list-style: none; }
+    .fit-panel li { display: flex; gap: 14px; border-top: 1px solid #c3cecd; padding: 14px 0; font-size: 14px; line-height: 1.5; }
+    .fit-panel li::before { content: '↗'; color: var(--teal); font: 700 18px/1 var(--display); }
+    .fit-panel .link-underline { display: inline-block; margin-top: 19px; }
+
+    .details { background: var(--white); border-top: 2px solid var(--ink); }
+    .details-layout { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(60px,8vw,150px); align-items: start; }
+    .details .section-title { margin-top: 21px; }
+    .details .section-desc { font-size: 16px; }
+    .details .btn { margin-top: 35px; }
+    .details .smallnote { color: var(--muted); font-size: 12px; margin-top: 24px; max-width: 410px; }
+    .info-list { border-top: 2px solid var(--ink); }
+    .info-item { display: grid; grid-template-columns: .7fr 1.3fr; column-gap: 30px; padding: 22px 0; border-bottom: 1px solid #b6c2c1; font-size: 14px; line-height: 1.6; }
+    .info-item strong { font-weight: 800; }
+    .info-item span { color: var(--muted); }
+
+    .faq { background: var(--paper); border-top: 2px solid var(--ink); }
+    .faq-layout { display: grid; grid-template-columns: .65fr 1.35fr; gap: clamp(55px,8vw,140px); }
+    .faq .section-title { margin-top: 20px; }
+    .faq-list { border-top: 2px solid var(--ink); }
+    .faq-list details { border-bottom: 2px solid var(--ink); }
+    .faq-list summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 22px; padding: 22px 3px; font-size: 16px; font-weight: 800; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: '+'; font: 700 26px/1 var(--display); color: var(--teal); }
+    .faq-list details[open] summary::after { content: '−'; }
+    .faq-list details p { padding: 0 40px 23px 3px; color: var(--muted); font-size: 14px; max-width: 620px; }
+
+    .closing { background: var(--ink); color: var(--white); padding: clamp(90px,9vw,150px) 0; }
+    .closing-layout { display: flex; gap: 50px; align-items: end; justify-content: space-between; }
+    .closing h2 { margin-top: 21px; font-size: clamp(3.3rem,8vw,8rem); letter-spacing: -.09em; line-height: .94; max-width: 880px; }
+    .closing h2 em { font-style: normal; color: #87b1bf; }
+    .closing p { max-width: 570px; margin-top: 25px; color: #bacbd0; }
+    .closing-actions { flex: 0 0 auto; display: flex; flex-direction: column; gap: 23px; padding-bottom: 7px; }
+    .closing-actions .link-underline { color: white; }
+    .footer { background: var(--paper); padding: 70px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 35px; }
+    .footer-brand p { margin-top: 23px; max-width: 330px; color: var(--muted); font-size: 13px; }
+    .footer h3 { font: 700 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .09em; margin-bottom: 19px; }
+    .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 13px; }
+    .footer li a { font-weight: 700; font-size: 13px; }
+    .footer li a:hover { color: var(--teal); text-decoration: underline; }
+    .footer-base { display: flex; justify-content: space-between; gap: 25px; flex-wrap: wrap; margin-top: 74px; padding-top: 23px; border-top: 1.5px solid #bbc5c4; color: var(--muted); font-size: 12px; }
+
+    @media (max-width: 1180px) {
+      .nav-links { gap: 19px; }
+      .container { width: min(calc(100% - 70px), var(--max)); }
+      .hero h1 { font-size: clamp(5.25rem,9vw,8.5rem); }
+      .hero-inner { gap: 45px; }
+      .app-content { grid-template-columns: 74px 1fr; }
+      .app-sidebar { padding-inline: 9px; }
+      .side-block { max-width: 100%; }
+      .app-main { padding: 18px 17px; }
+      .feature-content { padding: 42px; }
+    }
+    @media (max-width: 950px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .mobile-menu.is-open { display: block; }
+      .hero-inner { grid-template-columns: 1fr; gap: 68px; }
+      .hero h1 { font-size: clamp(5.5rem,12vw,8.5rem); }
+      .hero-copy .lead { max-width: 620px; }
+      .showcase { max-width: 670px; width: 100%; margin-inline: auto; }
+      .app-content { grid-template-columns: 94px 1fr; }
+      .app-main { padding: 24px; }
+      .split-heading { align-items: end; }
+      .feature-content h3 { font-size: clamp(3rem,5vw,5rem); }
+      .preview-layout { grid-template-columns: 220px 1fr; }
+      .method-grid { grid-template-columns: 1fr; gap: 52px; }
+      .method-heading .section-desc { max-width: 650px; }
+      .evidence-layout { gap: 35px; }
+      .details-layout { gap: 45px; }
+      .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+      .footer-grid > div:last-child { grid-column: 2/-1; }
+    }
+    @media (max-width: 720px) {
+      html { scroll-padding-top: 76px; }
+      .container { width: min(calc(100% - 38px), var(--max)); }
+      .announcement .container { gap: 8px; }
+      .announcement .micro { font-size: 8px; }
+      .announcement .optional { display: none; }
+      .nav { min-height: 69px; gap: 12px; }
+      .wordmark { font-size: 21px; }
+      .nav-actions { gap: 11px; }
+      .nav-actions .sign { display: none; }
+      .nav-actions .btn { padding: 9px 10px; min-height: 37px; font-size: 10px; gap: 10px; }
+      .hamburger { width: 39px; height: 39px; }
+      .hero-inner { padding: 70px 0 76px; gap: 55px; }
+      .hero h1 { font-size: clamp(4.55rem, 14.2vw, 7rem); margin-top: 26px; }
+      .hero h1 .build::after { width: 28px; height: 7px; }
+      .hero-copy .lead { font-size: 1.04rem; margin-top: 23px; }
+      .hero-buttons { margin-top: 28px; gap: 13px; }
+      .hero-buttons .btn { min-height: 54px; }
+      .hero-small { margin-top: 27px; }
+      .showcase { padding: 5px 9px 8px 0; }
+      .app-window { box-shadow: 7px 7px 0 var(--ink); }
+      .showcase-ticket { right: -6px; top: -16px; font-size: 9px; padding: 9px; }
+      .process-band-inner { grid-template-columns: repeat(2,1fr); row-gap: 21px; padding: 22px 0; }
+      .process-band-inner div { padding: 0 12px; font-size: 10px; }
+      .process-band-inner div:nth-child(odd) { padding-left: 0; }
+      .process-band-inner div:nth-child(2) { border-right: 0; }
+      .section { padding: 82px 0; }
+      .section-title { font-size: clamp(2.8rem,10vw,4.7rem); }
+      .split-heading { flex-direction: column; align-items: start; margin-bottom: 34px; gap: 12px; }
+      .vertical-note { text-align: left; margin-top: 0; max-width: 450px; }
+      .project-feature { grid-template-columns: 1fr; box-shadow: 6px 6px 0 var(--ink); }
+      .feature-content { padding: 32px 27px 42px; }
+      .feature-content h3 { font-size: clamp(3rem,10vw,5rem); margin-top: 32px; }
+      .feature-cta { gap: 24px; }
+      .feature-dossier { border-left: 0; border-top: 2px solid var(--ink); padding: 32px 27px; }
+      .dossier-num { margin-top: 20px; }
+      .dossier-rows { margin-top: 24px; }
+      .roadmap { grid-template-columns: 1fr; margin-top: 40px; }
+      .roadmap-title { padding: 17px 0; }
+      .roadmap-item { border-top: 1px solid #c7d0ce; border-left: 0; padding: 18px 0; }
+      .preview-intro { grid-template-columns: 1fr; gap: 16px; }
+      .preview-layout { grid-template-columns: 1fr; }
+      .preview-side { border-right: 0; border-bottom: 2px solid var(--ink); padding: 24px; }
+      .preview-side h3 { margin-top: 7px; }
+      .preview-side p { margin-top: 8px; }
+      .preview-tabs { margin-top: 17px; flex-direction: row; }
+      .preview-tabs button { padding: 11px 9px; font-size: 10px; gap: 5px; }
+      .preview-main { min-height: 365px; padding: 30px 25px; }
+      .preview-frame { box-shadow: 6px 6px 0 var(--ink); }
+      .evidence-layout, .fit-panels, .details-layout, .faq-layout { grid-template-columns: 1fr; }
+      .repo-window { margin-top: 15px; box-shadow: 6px 6px 0 #0e2e37; }
+      .fit-header { flex-direction: column; align-items: start; gap: 15px; }
+      .fit-panel + .fit-panel { border-left: 0; border-top: 2px solid var(--ink); }
+      .fit-panel { padding: 30px 24px; }
+      .details-layout { gap: 42px; }
+      .faq-layout { gap: 34px; }
+      .closing-layout { flex-direction: column; align-items: start; gap: 32px; }
+      .closing h2 { font-size: clamp(3.5rem,11vw,6rem); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px 18px; }
+      .footer-grid .footer-brand { grid-column: 1/-1; }
+      .footer-grid > div:last-child { grid-column: auto; }
+      .footer-base { margin-top: 48px; }
+    }
+    @media (max-width: 440px) {
+      .nav-cta-desktop { display: none; }
+      .nav-cta-mobile { display: inline; }
+      .nav-actions .btn { display: inline-flex; font-size: 10px; padding: 9px 10px; gap: 9px; }
+      .nav-actions { gap: 8px; }
+      .hero h1 { font-size: clamp(4.1rem,14.5vw,5.1rem); }
+      .hero-buttons { flex-direction: column; align-items: stretch; }
+      .hero-buttons .btn { width: 100%; }
+      .app-content { grid-template-columns: 59px 1fr; min-height: 375px; }
+      .app-sidebar { padding: 19px 7px; }
+      .app-sidebar .micro { font-size: 7px; }
+      .side-block { width: 40px; height: 7px; }
+      .side-block.short { width: 23px; }
+      .side-block.active { width: 45px; margin-left: -4px; }
+      .app-main { padding: 15px 13px; }
+      .app-main h2 { font-size: 1.47rem; margin-top: 18px; }
+      .app-main > p { font-size: 10px; margin-top: 8px; }
+      .app-prompt { margin-top: 15px; }
+      .app-prompt strong, .app-prompt span, .check-row { font-size: 10px; }
+      .app-checks { margin-top: 15px; padding: 12px 10px; }
+      .check-row { margin-top: 9px; }
+      .app-bottom { margin-top: 18px; }
+      .app-bottom span, .app-bottom b { font-size: 8px; }
+      .showcase-caption { font-size: 9px; }
+      .process-band-inner div { gap: 7px; padding-inline: 9px; }
+      .feature-content h3 { font-size: clamp(2.35rem,10vw,3rem); overflow-wrap: break-word; }
+      .feature-cta .btn { width: 100%; }
+      .preview-tabs button { font-size: 9px; }
+      .preview-tabs button span { display: none; }
+      .method-step { grid-template-columns: 52px 1fr 22px; gap: 13px; padding: 25px 0; }
+      .method-step .number { font-size: 32px; }
+      .method-step h3 { font-size: 1.35rem; }
+      .method-step .glyph { width: 22px; height: 22px; }
+      .info-item { grid-template-columns: 1fr; gap: 5px; padding: 19px 0; }
+      .repo-file { grid-template-columns: 25px 1fr; gap: 8px; }
+      .repo-file small { grid-column: 2; text-align: left; }
+      .closing-actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *,*::before,*::after { transition-duration: .01ms!important; animation-duration: .01ms!important; }
+    }
+  </style>
 </head>
-
-<body class="bg-zinc-50 text-black font-sans antialiased min-h-screen flex flex-col selection:bg-[#245F73] selection:text-white transition-colors duration-300">
-
-<!-- ========================================================= -->
-<!-- APP PILL NAVBAR -->
-<!-- ========================================================= -->
-<nav id="main-nav" class="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-50 rounded-full bg-zinc-200/50 backdrop-blur-xl shadow-lg px-4 lg:px-8 transition-all duration-300">
-    <div class="h-20 flex items-center justify-between">
-        
-        <!-- Logo -->
-        <a href="/dashboard" class="flex items-center gap-3 sm:gap-4 group shrink-0 focus:outline-none">
-            <img src="/images/katcode-logo.png" alt="KATCODE Logo" class="w-10 h-10 sm:w-14 sm:h-14 rounded-full shadow-xl transition-transform duration-300 group-hover:scale-105" onerror="this.src='https://ui-avatars.com/api/?name=K&background=245F73&color=fff'">
-            <div class="hidden sm:block">
-                <h1 class="text-xl font-black tracking-tight text-black drop-shadow-sm">
-                    KATCODE
-                </h1>
-            </div>
-        </a>
-
-        <!-- Desktop Links -->
-        <div class="hidden lg:flex items-center relative" id="nav-container">
-            <div id="nav-highlight" class="absolute inset-y-1 left-0 bg-white/60 backdrop-blur-md rounded-full transition-all duration-300 ease-out opacity-0 pointer-events-none shadow-sm"></div>
-            
-            <a href="/dashboard" class="nav-link relative z-10 px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-[#245F73] transition-colors">Dashboard</a>
-            <a href="/project" class="nav-link relative z-10 px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-zinc-800 hover:text-[#245F73] transition-colors">Projects</a>
-            <a href="/quizzes" class="nav-link relative z-10 px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-zinc-800 hover:text-[#245F73] transition-colors">Quizzes</a>
-        </div>
-
-        <!-- Right Side: Streak, Theme Toggle & Profile -->
-        <div class="flex items-center gap-3 md:gap-5">
-            
-            <!-- Streak Indicator (SVG Fire) -->
-            <div class="flex items-center gap-1.5 bg-orange-100/50 border border-orange-200 px-3 py-1.5 rounded-full" title="Current Learning Streak">
-                <svg class="w-4 h-4 text-orange-500" viewBox="0 0 24 24" fill="currentColor">
-                    <path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177A7.547 7.547 0 016.648 6.61a.75.75 0 00-1.152.082A9 9 0 1015.68 4.534a7.46 7.46 0 01-2.717-2.248zM15.75 14.25a3.75 3.75 0 11-7.313-1.172c.628.46 1.079 1.162 1.226 1.943.14.74.82 1.23 1.584 1.23.926 0 1.642-.8 1.55-1.722a2.25 2.25 0 00-1.534-1.921 5.25 5.25 0 013.237 1.642z" clip-rule="evenodd" />
-                </svg>
-                <span class="text-xs font-black text-orange-700">12</span>
-            </div>
-
-            <!-- Dark Mode Toggle -->
-            <button id="theme-toggle" class="w-9 h-9 flex items-center justify-center rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-600 transition-colors focus:outline-none">
-                <svg id="theme-toggle-dark-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-                <svg id="theme-toggle-light-icon" class="hidden w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-            </button>
-
-            <!-- Profile Dropdown Button (Visible on all devices) -->
-            <div class="relative">
-                <button id="profile-btn" class="flex items-center gap-2 focus:outline-none ring-transparent hover:ring-[#245F73]/50 transition-all">
-                    <div class="w-14 h-14 rounded-full bg-[#1B4A5A] flex items-center justify-center text-white font-bold shadow-sm border border-[#245F73]">
-                        <span class="text-sm">T</span>
-                    </div>
-                    <svg id="profile-chevron" class="hidden sm:block w-4 h-4 text-zinc-700 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
-                </button>
-
-                <!-- Profile Dropdown Menu -->
-                <div id="profile-menu" class="absolute right-0 top-full mt-4 w-56 bg-white border border-zinc-200 shadow-xl rounded-xl hidden z-50 transform opacity-0 scale-95 transition-all duration-200 origin-top-right overflow-hidden">
-                    <div class="p-2">
-                        <!-- Mobile-only navigation links inside profile for easy access -->
-                        <div class="lg:hidden mb-2 pb-2 border-b border-zinc-100">
-                            <a href="/dashboard" class="block px-4 py-2 text-sm font-bold text-[#245F73] hover:bg-zinc-100 rounded-lg">Dashboard</a>
-                            <a href="/project" class="block px-4 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-100 rounded-lg">Projects</a>
-                            <a href="/quizzes" class="block px-4 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-100 rounded-lg">Quizzes</a>
-                        </div>
-                        <a href="/profile" class="block px-4 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-100 rounded-lg transition-colors">My Profile</a>
-                        <a href="/github" class="flex px-4 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-100 rounded-lg transition-colors justify-between items-center">
-                            GitHub Connected
-                            <svg class="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-                        </a>
-                    </div>
-                    <div class="p-2 border-t border-zinc-100">
-                        <button onclick="toggleSignOutModal()" class="w-full flex items-center px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50 rounded-lg transition-colors">
-                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
-                            Sign Out
-                        </button>
-                    </div>
-                </div>
-            </div>
-            
-        </div>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="announcement" aria-label="KATCODE brand message"><div class="container"><span class="micro"><strong>●</strong> &nbsp; Logic precedes code.</span><span class="micro optional">Don't collect exercises. Build understanding.</span></div></div>
+<header class="header">
+  <nav class="container nav" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="KATCODE home"><span class="mark" aria-hidden="true">K</span><span>KAT<em>CODE</em></span></a>
+    <div class="nav-links">
+      <a href="/">Home</a><a href="/#learning-paths">Learn</a><a href="/project" aria-current="page">Projects</a><a href="/hackathons">Hackathons</a><a href="/about">About</a>
     </div>
-</nav>
-
-<!-- ========================================================= -->
-<!-- MOBILE SIDEBAR TOGGLE (STICKY ON LEFT) -->
-<!-- ========================================================= -->
-<button id="open-sidebar-btn" class="lg:hidden fixed top-36 left-0 z-40 flex items-center gap-2 px-3 py-3.5 bg-white border border-l-0 border-zinc-300 rounded-r-xl text-[10px] font-black uppercase tracking-[0.2em] text-[#245F73] shadow-[4px_4px_15px_rgba(0,0,0,0.06)] transition-transform duration-300 focus:outline-none hover:bg-zinc-50">
-    <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h8m-8 6h16"></path></svg>
-    Menu
-</button>
-
-<!-- ========================================================= -->
-<!-- MAIN LAYOUT WRAPPER -->
-<!-- ========================================================= -->
-<div class="flex-1 w-full flex flex-col lg:flex-row relative rounded-full">
-
-    <!-- Sidebar Overlay for Mobile -->
-    <div id="sidebar-overlay" class="fixed inset-0 bg-zinc-900/40 backdrop-blur-sm z-30 hidden opacity-0 transition-opacity duration-300 lg:hidden"></div>
-
-    <!-- FAR-LEFT SIDEBAR -->
-    <aside id="sidebar-menu" class="fixed inset-y-0 left-0 z-40 w-72 pt-36 pb-8 bg-zinc-50/80 backdrop-blur-xl border-r border-zinc-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col lg:sticky lg:top-[104px] lg:h-[calc(100vh-104px)] lg:pt-6 lg:shrink-0 overflow-y-auto">
-        
-        <div class="flex items-center justify-between px-6 mb-4 lg:hidden">
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#245F73]">Course Menu</span>
-            <button id="close-sidebar-btn" class="p-2 text-zinc-500 hover:text-black focus:outline-none bg-zinc-200 rounded-full transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-        </div>
-
-        <nav class="flex-1 px-4 space-y-1">
-            
-            <!-- Sidebar Dashboard Link -->
-            <a href="/dashboard" class="flex items-center gap-3 px-3 py-2 text-sm font-bold text-[#245F73] bg-[#DCECEF]/60 rounded-lg transition-colors mb-6 shadow-sm border border-[#245F73]/10">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
-                Dashboard
-            </a>
-
-            <!-- Module Accordion -->
-            <details class="w-full group/module" open>
-                <summary class="w-full flex items-center justify-between px-3 py-2 text-black rounded-lg text-sm font-bold cursor-pointer hover:bg-zinc-200/50 transition-colors">
-                    <span>Java Fundamentals I</span>
-                    <svg class="w-4 h-4 text-zinc-500 transition-transform duration-200 group-open/module:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
-                </summary>
-
-                <div class="flex flex-col mt-2 space-y-0.5">
-                    <!-- Topic: Overview -->
-                    <details class="w-full group/topic">
-                        <summary class="flex items-stretch justify-between w-full hover:bg-zinc-200/50 rounded-lg transition-colors cursor-pointer px-3 py-2">
-                            <span class="flex-1 text-sm font-semibold text-zinc-600 group-hover/topic:text-black">Overview</span>
-                            <svg class="w-4 h-4 text-zinc-400 transition-transform duration-200 group-open/topic:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
-                        </summary>
-                        <div class="flex flex-col ml-5 pl-2 mt-1 mb-2 border-l-2 border-zinc-200 space-y-1">
-                            <a href="/curriculum/101" class="block px-3 py-1.5 font-medium text-zinc-500 hover:text-black rounded-md text-[0.85rem] transition-colors">Java Overview</a>
-                            <a href="/curriculum/102" class="block px-3 py-1.5 font-medium text-zinc-500 hover:text-black rounded-md text-[0.85rem] transition-colors">Scope and Roadmap</a>
-                        </div>
-                    </details>
-
-                    <!-- Topic: Variables & Data -->
-                    <details class="w-full group/topic">
-                        <summary class="flex items-stretch justify-between w-full hover:bg-zinc-200/50 rounded-lg transition-colors cursor-pointer px-3 py-2">
-                            <span class="flex-1 text-sm font-semibold text-zinc-600 group-hover/topic:text-black">Variables & Data</span>
-                            <svg class="w-4 h-4 text-zinc-400 transition-transform duration-200 group-open/topic:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
-                        </summary>
-                        <div class="flex flex-col ml-5 pl-2 mt-1 mb-2 border-l-2 border-zinc-200 space-y-1">
-                            <a href="/curriculum/111" class="block px-3 py-1.5 font-medium text-zinc-500 hover:text-black rounded-md text-[0.85rem] transition-colors">Variables and Memory</a>
-                            <a href="/curriculum/112" class="block px-3 py-1.5 font-medium text-zinc-500 hover:text-black rounded-md text-[0.85rem] transition-colors">Data Types</a>
-                        </div>
-                    </details>
-                </div>
-            </details>
-
-            <!-- PRACTICE & BUILD -->
-            <div class="w-full mt-6 pt-4 border-t border-zinc-200">
-                <p class="px-3 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 mb-2 flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg> BUILD
-                </p>
-                <div class="flex flex-col space-y-0.5">
-                    <a href="/project" class="block px-3 py-2 text-sm font-semibold text-zinc-600 hover:bg-zinc-200/50 hover:text-black rounded-lg transition-colors">
-                        Project Space
-                    </a>
-                </div>
-            </div>
-            
-            <div class="w-full mt-4 pt-4 border-t border-zinc-200">
-                <p class="px-3 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 mb-2 flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg> PRACTICE
-                </p>
-                <div class="flex flex-col space-y-0.5">
-                    <a href="/quizzes" class="block px-3 py-2 text-sm font-semibold text-zinc-600 hover:bg-zinc-200/50 hover:text-black rounded-lg transition-colors">
-                        Module Quizzes
-                    </a>
-                    <a href="/tests" class="block px-3 py-2 text-sm font-semibold text-zinc-600 hover:bg-zinc-200/50 hover:text-black rounded-lg transition-colors">
-                        Tests
-                    </a>
-                </div>
-            </div>
-        </nav>
-    </aside>
-
-    <!-- ========================================================= -->
-    <!-- DASHBOARD AREA -->
-    <!-- ========================================================= -->
-    <main class="flex-1 min-w-0 px-4 md:px-8 pt-24 pb-16 lg:pt-36 mt-16 lg:px-12 xl:px-16 flex flex-col gap-10 max-w-9xl mx-auto w-full">
-        
-        <!-- Header Section with Streak Context -->
-        <header class="flex flex-col gap-3 pb-6 border-b border-zinc-200">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2 text-[10px] sm:text-xs font-bold text-zinc-500 uppercase tracking-widest">
-                    <span>My workspace</span>
-                    <span class="text-zinc-300">/</span>
-                    <span class="text-[#245F73]">Dashboard</span>
-                </div>
-            </div>
-
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-black tracking-tight mt-2">
-                Hi, <span class="text-[#245F73]">Thoyani</span>
-            </h1>
-            
-            <!-- Streak & Start Date Context -->
-            <p class="text-lg text-zinc-600 font-medium flex flex-wrap items-center gap-2 mt-1">
-                <svg class="w-5 h-5 text-orange-500" viewBox="0 0 24 24" fill="currentColor">
-                    <path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177A7.547 7.547 0 016.648 6.61a.75.75 0 00-1.152.082A9 9 0 1015.68 4.534a7.46 7.46 0 01-2.717-2.248zM15.75 14.25a3.75 3.75 0 11-7.313-1.172c.628.46 1.079 1.162 1.226 1.943.14.74.82 1.23 1.584 1.23.926 0 1.642-.8 1.55-1.722a2.25 2.25 0 00-1.534-1.921 5.25 5.25 0 013.237 1.642z" clip-rule="evenodd" />
-                </svg>
-                <span>You're on a <strong class="text-black">12-day streak!</strong> Consistency is key.</span>
-                
-              
-            </p>
-        </header>
-
-        <!-- ========================================== -->
-        <!-- ANNOUNCEMENT / NOTIFICATION CARD           -->
-        <!-- ========================================== -->
-        <section id="announcement-card" class="bg-[#F0F7FF] border border-[#BFDBFE] rounded-3xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center gap-5 relative overflow-hidden transition-opacity duration-300">
-            <!-- Dismiss Button -->
-            <button onclick="document.getElementById('announcement-card').style.display='none'" class="absolute top-4 right-4 text-[#1E40AF]/50 hover:text-[#1E40AF] focus:outline-none transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#DBEAFE] text-[#1E40AF]">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
-            </div>
-            <div class="flex-1 pr-6 text-cyan-900">
-                <h3 class="text-xs font-bold  uppercase tracking-[0.15em] mb-1.5">Announcements</h3>
-                <p class="text-[1.05rem] font-medium leading-relaxed">
-                    Registration for the <strong>Java Fundamentals Hackathon</strong> opens on <strong >September 20, 2026</strong>!
-                </p>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- REPORTS / METRICS GRID (Flat Design)       -->
-        <!-- ========================================== -->
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-            <!-- Metric 1: Overall Progress -->
-            <div class="bg-white border border-zinc-200 rounded-3xl p-6 md:p-8 flex flex-col relative overflow-hidden transition-colors hover:border-zinc-300">
-                <div class="flex items-center justify-between mb-6">
-                    <h3 class="text-xs font-bold text-zinc-400 uppercase tracking-[0.2em]">Completion</h3>
-                    <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    </span>
-                </div>
-                <div class="flex items-baseline gap-2 mb-4">
-                    <span class="text-5xl font-black text-black tracking-tight">66</span>
-                    <span class="text-xl font-bold text-zinc-400">%</span>
-                </div>
-                <div class="mt-auto w-full bg-zinc-100 rounded-full h-2">
-                    <div class="bg-emerald-500 h-2 rounded-full" style="width: 66%"></div>
-                </div>
-                <p class="mt-4 text-sm font-semibold text-zinc-500">2 of 3 quizzes passed</p>
-            </div>
-
-            <!-- Metric 2: Pending Tasks -->
-            <div class="bg-white border border-zinc-200 rounded-3xl p-6 md:p-8 flex flex-col transition-colors hover:border-zinc-300">
-                <div class="flex items-center justify-between mb-6">
-                    <h3 class="text-xs font-bold text-zinc-400 uppercase tracking-[0.2em]">To Do</h3>
-                    <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 border border-blue-100">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    </span>
-                </div>
-                <div class="flex items-baseline gap-2 mb-4">
-                    <span class="text-5xl font-black text-black tracking-tight">1</span>
-                </div>
-                <p class="mt-auto text-sm font-semibold text-zinc-500 pt-4">Assessments left to complete</p>
-            </div>
-
-            <!-- Metric 3: Module Status -->
-            <div class="bg-white border border-zinc-200 rounded-3xl p-6 md:p-8 flex flex-col transition-colors hover:border-zinc-300">
-                <div class="flex items-center justify-between mb-6">
-                    <h3 class="text-xs font-bold text-zinc-400 uppercase tracking-[0.2em]">Status</h3>
-                    <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-purple-50 text-purple-600 border border-purple-100">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                    </span>
-                </div>
-                <div class="flex items-baseline gap-2 mb-2">
-                    <span class="text-2xl font-black text-black tracking-tight truncate">Keep Going!</span>
-                </div>
-                <p class="mt-auto text-sm font-medium text-zinc-600 leading-relaxed pt-2">Review your notes and tackle the next assessment to clear this module.</p>
-            </div>
-
-        </section>
-
-        <!-- ========================================== -->
-        <!-- PROJECT PROGRESS & TO-DO CONTAINER         -->
-        <!-- ========================================== -->
-        <div class="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6 mt-4 items-stretch">
-            
-            <!-- Project Progress -->
-            <section class="flex flex-col h-full">
-                <h2 class="text-2xl font-black text-black tracking-tight mb-4">Project Progress</h2>
-                <div class="bg-zinc-100 border border-zinc-200 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 transition-all hover:border-zinc-300 h-full">
-                    <div class="flex-1">
-                        <div class="inline-flex items-center gap-2 mb-3">
-                            <span class="w-2 h-2 rounded-full bg-[#245F73] animate-pulse"></span>
-                            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#245F73]">Active Handover</span>
-                        </div>
-                        <h3 class="text-3xl font-black text-black mb-3 tracking-tight">Banking System Console</h3>
-                        <p class="text-zinc-600 text-[1.05rem] font-medium max-w-2xl leading-relaxed">
-                            Apply control flow, loops, and arrays to build a functional console-based banking application. Handover to GitHub upon completion.
-                        </p>
-                    </div>
-                    <div class="w-full md:w-64 shrink-0 flex flex-col gap-5">
-                        <div>
-                            <div class="flex justify-between text-xs font-bold text-zinc-500 mb-2 uppercase tracking-[0.1em]">
-                                <span>Progress</span>
-                                <span class="text-black">45%</span>
-                            </div>
-                            <div class="w-full bg-zinc-200 rounded-full h-2.5">
-                                <div class="bg-[#245F73] h-2.5 rounded-full" style="width: 45%"></div>
-                            </div>
-                        </div>
-                        <a href="/project" class="w-full inline-flex justify-center items-center px-6 py-4 text-xs font-bold uppercase tracking-[0.15em] text-white bg-black rounded-full hover:bg-zinc-800 transition-colors">
-                            Continue Building
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- To-Do Container -->
-            <section class="flex flex-col h-full">
-                <h2 class="text-2xl font-black text-black tracking-tight mb-4">Your To-Do List</h2>
-                <div class="bg-white border border-zinc-200 rounded-3xl p-6 flex flex-col gap-4 h-full">
-                    
-                    <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-zinc-50 transition-colors border border-transparent hover:border-zinc-100 cursor-pointer group">
-                        <div class="mt-0.5">
-                            <input type="checkbox" class="w-5 h-5 rounded border-zinc-300 text-[#245F73] focus:ring-[#245F73] cursor-pointer">
-                        </div>
-                        <div>
-                            <span class="block text-zinc-700 font-medium text-[0.95rem] leading-snug group-hover:text-black">Complete <strong class="text-black">Milestone 1: Logic Gates</strong></span>
-                        </div>
-                    </div>
-                    
-                    <div class="flex items-start gap-3 p-3 rounded-xl hover:bg-zinc-50 transition-colors border border-transparent hover:border-zinc-100 cursor-pointer group">
-                        <div class="mt-0.5">
-                            <input type="checkbox" class="w-5 h-5 rounded border-zinc-300 text-[#245F73] focus:ring-[#245F73] cursor-pointer">
-                        </div>
-                        <div>
-                            <span class="block text-zinc-700 font-medium text-[0.95rem] leading-snug group-hover:text-black">Complete <strong class="text-black">Arrays Quiz</strong></span>
-                            <span class="block text-xs font-bold text-red-500 uppercase tracking-widest mt-1.5">Before Sept 15</span>
-                        </div>
-                    </div>
-
-                </div>
-            </section>
-        </div>
-
-        <!-- ========================================== -->
-        <!-- ALL ASSESSMENTS GRID                       -->
-        <!-- ========================================== -->
-        <section class="flex flex-col gap-6 mt-8 mb-16">
-
-            <div class="flex items-end justify-between mb-2 border-b border-zinc-200 pb-4">
-                <h2 class="text-2xl font-black text-black tracking-tight">Recent Assessments</h2>
-                <a href="/quizzes" class="text-xs font-bold uppercase tracking-[0.15em] text-[#245F73] hover:text-[#1B4A5A] transition-colors flex items-center gap-1">
-                    View All <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                </a>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                <!-- Card 1: Passed -->
-                <div class="bg-white border border-zinc-200 rounded-3xl p-6 md:p-8 flex flex-col transition-colors hover:border-zinc-300 group">
-                    <div class="flex justify-between items-start gap-4 mb-6">
-                        <h3 class="font-black text-xl text-black leading-tight">Java Overview Quiz</h3>
-                        <span class="shrink-0 inline-flex items-center rounded-md bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 ring-1 ring-inset ring-emerald-600/20">Passed</span>
-                    </div>
-                    
-                    <div class="space-y-4 mb-8 mt-2 grow">
-                        <div class="flex items-center justify-between text-sm">
-                            <span class="text-zinc-500 font-semibold">Total Marks</span>
-                            <span class="font-black text-black text-base">10</span>
-                        </div>
-                        <div class="flex items-center justify-between text-sm pt-4 border-t border-zinc-100">
-                            <span class="text-zinc-500 font-semibold">Highest Score</span>
-                            <span class="font-black text-emerald-600 text-base">10</span>
-                        </div>
-                        <div class="flex items-center justify-between text-sm pt-4 border-t border-zinc-100">
-                            <span class="text-zinc-500 font-semibold">Attempts Taken</span>
-                            <span class="font-black text-black text-base">1</span>
-                        </div>
-                    </div>
-
-                    <div class="mt-auto">
-                        <div class="w-full flex items-center justify-center px-4 py-3 text-[10px] sm:text-xs font-bold uppercase tracking-[0.1em] text-emerald-700 bg-emerald-50 rounded-xl border border-emerald-200">
-                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-                            60% Requirement Met
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 2: In Progress / Failed -->
-                <div class="bg-white border border-zinc-200 rounded-3xl p-6 md:p-8 flex flex-col transition-colors hover:border-zinc-300 group">
-                    <div class="flex justify-between items-start gap-4 mb-6">
-                        <h3 class="font-black text-xl text-black leading-tight">Control Flow Quiz</h3>
-                        <span class="shrink-0 inline-flex items-center rounded-md bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-700 ring-1 ring-inset ring-blue-600/20">In Progress</span>
-                    </div>
-                    
-                    <div class="space-y-4 mb-8 mt-2 grow">
-                        <div class="flex items-center justify-between text-sm">
-                            <span class="text-zinc-500 font-semibold">Total Marks</span>
-                            <span class="font-black text-black text-base">15</span>
-                        </div>
-                        <div class="flex items-center justify-between text-sm pt-4 border-t border-zinc-100">
-                            <span class="text-zinc-500 font-semibold">Highest Score</span>
-                            <span class="font-black text-black text-base">5</span>
-                        </div>
-                        <div class="flex items-center justify-between text-sm pt-4 border-t border-zinc-100">
-                            <span class="text-zinc-500 font-semibold">Attempts Taken</span>
-                            <span class="font-black text-black text-base">2</span>
-                        </div>
-                    </div>
-
-                    <div class="mt-auto">
-                        <form action="#" method="POST">
-                            <button type="button" class="w-full inline-flex justify-center items-center px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-white bg-[#245F73] rounded-xl hover:bg-[#1B4A5A] transition-colors">
-                                Retry Quiz
-                            </button>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- Card 3: Not Started -->
-                <div class="bg-white border border-zinc-200 rounded-3xl p-6 md:p-8 flex flex-col transition-colors hover:border-zinc-300 group">
-                    <div class="flex justify-between items-start gap-4 mb-6">
-                        <h3 class="font-black text-xl text-black leading-tight">Arrays Fundamentals Quiz</h3>
-                        <span class="shrink-0 inline-flex items-center rounded-md bg-zinc-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-600 ring-1 ring-inset ring-zinc-500/20">Not Started</span>
-                    </div>
-                    
-                    <div class="space-y-4 mb-8 mt-2 grow">
-                        <div class="flex items-center justify-between text-sm">
-                            <span class="text-zinc-500 font-semibold">Total Marks</span>
-                            <span class="font-black text-black text-base">20</span>
-                        </div>
-                    </div>
-
-                    <div class="mt-auto pt-4 border-t border-zinc-100">
-                        <form action="#" method="POST">
-                            <button type="button" class="w-full inline-flex justify-center items-center px-4 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-black bg-zinc-100 border border-zinc-200 rounded-xl hover:bg-zinc-200 hover:border-zinc-300 transition-colors">
-                                Start Quiz
-                            </button>
-                        </form>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-</div> <!-- End Main Flex Wrapper -->
-
-<!-- ========================================================= -->
-<!-- MODALS -->
-<!-- ========================================================= -->
-<div id="signOutModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
-    <div class="fixed inset-0 bg-zinc-900/40 backdrop-blur-sm transition-opacity" onclick="toggleSignOutModal()"></div>
-    <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:w-full sm:max-w-sm border border-zinc-200">
-        <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
-            <div class="sm:flex sm:items-start">
-                <div class="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
-                    <svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg>
-                </div>
-                <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left">
-                    <h3 class="text-base font-bold leading-6 text-black">Sign out of KATCODE</h3>
-                    <div class="mt-2">
-                        <p class="text-sm font-medium text-zinc-600">Are you sure you want to sign out? You will need to log back in to access your dashboard.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="bg-zinc-50 flex-col px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 border-t border-zinc-200">
-            <form action="/logout" method="POST" class="m-0 p-0">
-                <button type="submit" class="inline-flex w-full justify-center rounded-lg bg-red-600 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-red-700 sm:ml-3 sm:w-auto transition-colors">Sign Out</button>
-            </form>
-            <button type="button" onclick="toggleSignOutModal()" class="mt-3 inline-flex w-full justify-center rounded-lg bg-white px-4 py-2 text-sm font-bold text-zinc-700 shadow-sm ring-1 ring-inset ring-zinc-300 hover:bg-zinc-50 sm:mt-0 sm:w-auto transition-colors">Cancel</button>
-        </div>
+    <div class="nav-actions">
+      <a class="sign" href="https://app.katcode.co.za/auth/login">Sign in</a>
+      <a class="btn btn-primary" href="#featured-project"><span class="nav-cta-desktop">Explore project</span><span class="nav-cta-mobile">Project</span><span class="btn-symbol" aria-hidden="true">↗</span></a>
+      <button class="hamburger" id="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
     </div>
-</div>
-
-<!-- ========================================================= -->
-<!-- FULL WIDTH FOOTER -->
-<!-- ========================================================= -->
-<footer class="w-full pt-20 pb-10 px-6 bg-zinc-200 border-t border-zinc-300 mt-auto relative z-10">
-    <div class="max-w-7xl mx-auto">
-        <div class="grid lg:grid-cols-5 gap-12 mb-16">
-            <div class="lg:col-span-2">
-                <div class="flex items-center gap-4 mb-6">
-                    <img src="/images/katcode-logo.png" alt="KATCODE Logo" class="w-12 h-12 rounded-full shadow-sm bg-zinc-200 p-0.5">
-                    <div>
-                        <h2 class="text-xl font-black tracking-tight text-black">KATCODE</h2>
-                        <p class="text-[0.6rem] uppercase tracking-[0.2em] font-bold text-[#245F73]">Logic Precedes Code</p>
-                    </div>
-                </div>
-                <p class="font-medium leading-relaxed max-w-sm text-sm text-zinc-600">
-                    A programming education platform built to develop logical thinking, practical development skills, and a verifiable engineering portfolio.
-                </p>
-                <p class="mt-5 text-xs text-zinc-500 leading-relaxed max-w-sm">
-                    KATCODE is a product of <span class="font-bold text-zinc-700">Tovan Technologies (Pty) Ltd</span>.
-                </p>
-            </div>
-            <div>
-                <h3 class="font-bold uppercase tracking-[0.1em] text-xs mb-6 text-black">Platform</h3>
-                <ul class="space-y-4 text-sm font-medium">
-                    <li><a href="/#learning-paths" class="text-zinc-600 hover:text-[#245F73] transition-colors">Learning Paths</a></li>
-                    <li><a href="/project" class="text-zinc-600 hover:text-[#245F73] transition-colors">Projects</a></li>
-                    <li><a href="https://app.katcode.co.za/auth/register" class="text-zinc-600 hover:text-[#245F73] transition-colors">Get started</a></li>
-                    <li><a href="/faq" class="text-zinc-600 hover:text-[#245F73] transition-colors">FAQ</a></li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="font-bold uppercase tracking-[0.1em] text-xs mb-6 text-black">Community</h3>
-                <ul class="space-y-4 text-sm font-medium">
-                    <li><a href="/hackathons" class="text-zinc-600 hover:text-[#245F73] transition-colors">Hackathons</a></li>
-                    <li><a href="/about" class="text-zinc-600 hover:text-[#245F73] transition-colors">About Us</a></li>
-                    <li><a href="mailto:support@katcode.co.za" class="text-zinc-600 hover:text-[#245F73] transition-colors">Contact Support</a></li>
-                </ul>
-            </div>
-            <div>
-                <h3 class="font-bold uppercase tracking-[0.1em] text-xs mb-6 text-black">Legal</h3>
-                <ul class="space-y-4 text-sm font-medium">
-                    <li><a href="/terms" class="text-zinc-600 hover:text-[#245F73] transition-colors">Terms of Service</a></li>
-                    <li><a href="/privacy" class="text-zinc-600 hover:text-[#245F73] transition-colors">Privacy Policy</a></li>
-                </ul>
-            </div>
+  </nav>
+  <div class="mobile-menu container" id="mobile-menu" hidden>
+    <a href="/">Home</a><a href="/#learning-paths">Learn</a><a href="/project" aria-current="page">Projects</a><a href="/hackathons">Hackathons</a><a href="/about">About</a><a href="https://app.katcode.co.za/auth/login">Sign in</a><a href="#featured-project">Explore Java Foundations ↗</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="hero-label"><span class="micro teal"><span class="dot"></span>KATCODE / PROJECTS</span><span class="line" aria-hidden="true"></span><span class="micro muted">Learn by making</span></div>
+        <h1 id="hero-title">Don't just<br>learn.<br><span class="build">Build.</span></h1>
+        <p class="lead">Knowing the syntax is one thing. Turning a problem into working software is another. Build with purpose, work through the decisions, and create something you can actually explain.</p>
+        <div class="hero-buttons"><a class="btn btn-primary" href="#featured-project">Explore Java Foundations <span class="btn-symbol" aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="#workspace-preview">See how it works <span class="btn-symbol" aria-hidden="true">→</span></a></div>
+        <div class="hero-small"><span>Requirements first</span><span class="sep"></span><span>Build in increments</span><span class="sep"></span><span>Understand your code</span></div>
+      </div>
+      <figure class="showcase" aria-label="Illustrative example of a project workspace">
+        <span class="showcase-ticket">From idea → code</span>
+        <div class="app-window">
+          <div class="app-bar"><span class="micro">KATCODE / Project workspace</span><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div></div>
+          <div class="app-content">
+            <div class="app-sidebar" aria-hidden="true"><span class="micro">Project</span><div class="side-block active"></div><div class="side-block"></div><div class="side-block short"></div><div class="side-block"></div><div class="side-block short"></div></div>
+            <div class="app-main"><div class="app-topline"><span class="micro teal">Milestone / 01</span><span class="app-status">REQUIREMENT</span></div><h2>Build a feature.<br>Not just a function.</h2><p>Start with the problem. Define what the software needs to do.</p><div class="app-prompt"><strong>Example user need</strong><span>“I want to record an expense and see how much I've spent.”</span></div><div class="app-checks"><span class="micro">Acceptance criteria</span><div class="check-row"><i class="done"></i><span>An amount can be recorded</span></div><div class="check-row"><i class="done"></i><span>A total can be calculated</span></div><div class="check-row"><i class="todo"></i><span>Invalid input is handled</span></div></div><div class="app-bottom"><span>01 / Read the brief</span><b>PLAN → BUILD → CHECK</b></div></div>
+          </div>
         </div>
-        <div class="pt-8 border-t border-zinc-300 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <p class="text-xs font-medium text-zinc-500">
-                © 2026 <span class="font-bold text-zinc-700">KATCODE</span>. All rights reserved.
-            </p>
-            <p class="text-xs font-black tracking-[0.2em] text-zinc-700">
-                LOGIC PRECEDES CODE.
-            </p>
-        </div>
+        <figcaption>Illustrative interface concept. Not a screenshot of the live platform.</figcaption>
+      </figure>
     </div>
-</footer>
+  </section>
 
+  <div class="process-band" aria-label="The building process"><div class="container process-band-inner"><div><b>01 /</b> Understand</div><div><b>02 /</b> Plan</div><div><b>03 /</b> Build + check</div><div><b>04 /</b> Explain</div></div></div>
+
+  <section class="section featured" id="featured-project" aria-labelledby="featured-title">
+    <div class="container">
+      <div class="split-heading"><div><p class="micro teal kicker">01 / Your starting point</p><h2 class="section-title" id="featured-title">A project worth<br>thinking about.</h2></div><p class="vertical-note">One featured project. A clear starting point. No wall of unrelated courses.</p></div>
+      <div class="project-feature">
+        <div class="feature-content"><div class="feature-index"><span class="pill filled">Java</span><span class="pill">Project 01</span><strong>FOUNDATIONS</strong></div><h3>Build your first <em>Java application.</em></h3><p class="lead">Go beyond small disconnected exercises. Practise taking a problem, making implementation decisions, and building a complete application in manageable steps.</p><div class="feature-tags"><span class="pill">Requirements</span><span class="pill">Problem solving</span><span class="pill">Incremental development</span></div><div class="feature-cta"><a class="btn btn-primary" href="#workspace-preview">Preview the approach <span class="btn-symbol" aria-hidden="true">↗</span></a><a class="link-underline" href="#project-details">Project details →</a></div></div>
+        <aside class="feature-dossier" aria-label="Java Foundations overview"><div class="dossier-top"><span class="micro light">KATCODE / PROJECT FILE</span><span class="pill">Preview</span></div><div class="dossier-num" aria-hidden="true">01<span style="color:var(--yellow);font-size:.5em">.</span></div><h4>Java Foundations</h4><p>Application-building practice with structure, decisions and a result you can reason about.</p><div class="dossier-rows"><div><span>Language</span><strong>Java</strong></div><div><span>Approach</span><strong>Project-based practice</strong></div><div><span>Project brief</span><strong>Details to be confirmed</strong></div><div><span>Price &amp; access</span><strong>Enquire for current terms</strong></div></div></aside>
+      </div>
+      <div class="roadmap"><div class="roadmap-title">Also on the roadmap <span style="color:var(--teal)">↗</span><p class="muted" style="font:500 12px/1.6 var(--body);text-transform:none;letter-spacing:0;margin-top:7px">Future directions, not products available to purchase.</p></div><div class="roadmap-item"><b>02</b><div><strong>Architecture</strong><p>In development</p></div></div><div class="roadmap-item"><b>03</b><div><strong>Capstone</strong><p>In development</p></div></div></div>
+    </div>
+  </section>
+
+  <section class="section preview" id="workspace-preview" aria-labelledby="preview-title">
+    <div class="container">
+      <div class="preview-intro"><div><p class="micro teal kicker">02 / Inside the process</p><h2 class="section-title" id="preview-title">A requirement.<br>Your logic.<br>A result.</h2></div><p>See the kind of thinking involved in a project milestone. Explore an illustrative example below.</p></div>
+      <div class="preview-frame"><div class="preview-toolbar"><span class="micro">↗ &nbsp; SAMPLE MILESTONE / EXPENSE TRACKER</span><span class="micro">ILLUSTRATION ONLY</span></div><div class="preview-layout">
+        <div class="preview-side"><p class="micro teal">Explore the example</p><h3>Think before you type.</h3><p>A small feature has a user need, decisions to make, and behaviour to check.</p><div class="preview-tabs" role="tablist" aria-label="Sample milestone views"><button id="tab-brief" role="tab" aria-selected="true" aria-controls="panel-brief" tabindex="0">01 Brief <span>↗</span></button><button id="tab-build" role="tab" aria-selected="false" aria-controls="panel-build" tabindex="-1">02 Build <span>↗</span></button><button id="tab-result" role="tab" aria-selected="false" aria-controls="panel-result" tabindex="-1">03 Check <span>↗</span></button></div></div>
+        <div class="preview-main">
+          <div class="tab-panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief"><p class="micro">01 / Understand the requirement</p><h3>Record a new expense.</h3><p>A user needs a simple way to record spending and keep an accurate total. What behaviours should the application support?</p><ul class="criteria"><li>Accept an expense amount from the user.</li><li>Add valid amounts to a running total.</li><li>Handle invalid amounts without corrupting the total.</li></ul></div>
+          <div class="tab-panel" id="panel-build" role="tabpanel" aria-labelledby="tab-build" hidden><p class="micro">02 / Make implementation decisions</p><h3>You write the logic.</h3><p>Decide how to represent the amounts, validate input, and keep the running total correct. This code is just illustrative pseudocode — not a finished solution.</p><pre class="sample-code"><span class="comment">// Example logic, not a complete implementation</span>
+<span class="accent">if</span> (amount is valid) {
+    total = total + amount;
+    show updated total;
+} <span class="accent">else</span> {
+    explain the invalid input;
+}</pre></div>
+          <div class="tab-panel" id="panel-result" role="tabpanel" aria-labelledby="tab-result" hidden><p class="micro">03 / Compare behaviour to the brief</p><h3>Check the outcome.</h3><p>Try valid and invalid inputs. Does the result match the requirement, or do you need to revisit your implementation?</p><pre class="sample-code"><span class="comment">// Illustrative sample output</span>
+Enter amount: <span class="accent">125.00</span>
+Expense recorded.
+Total: 125.00
+
+Enter amount: <span class="accent">-4</span>
+Invalid amount. Total: 125.00</pre></div>
+          <div class="preview-foot">This is a read-only illustration of the workflow, not a live coding environment, actual project milestone, or validation service.</div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="section method" id="workflow" aria-labelledby="method-title">
+    <div class="container method-grid">
+      <div class="method-heading"><p class="micro teal kicker">03 / The method</p><h2 class="section-title" id="method-title">Think first.<br>Build in<br>increments.</h2><p class="section-desc">Building software is a series of decisions, not one giant leap. An Agile-inspired process gives each increment a purpose.</p><div class="method-tag"><b aria-hidden="true"></b> Git belongs throughout the process</div></div>
+      <div class="method-list">
+        <div class="method-step"><div class="number">01</div><div><h3>Define the problem</h3><p>Understand the need, constraints and observable acceptance criteria before you start typing.</p></div><span class="glyph" aria-hidden="true">↗</span></div>
+        <div class="method-step"><div class="number">02</div><div><h3>Make a plan</h3><p>Break the work into manageable features and decide what the next increment will deliver.</p></div><span class="glyph" aria-hidden="true">↗</span></div>
+        <div class="method-step"><div class="number">03</div><div><h3>Build and check</h3><p>Implement behaviour, run the checks available to you, and investigate what doesn't work.</p></div><span class="glyph" aria-hidden="true">↗</span></div>
+        <div class="method-step"><div class="number">04</div><div><h3>Review and integrate</h3><p>Refine your implementation and keep a meaningful development history through the supported Git workflow.</p></div><span class="glyph" aria-hidden="true">↗</span></div>
+        <div class="method-step"><div class="number">05</div><div><h3>Finish and explain</h3><p>Document what you built and be ready to talk through the decisions behind it.</p></div><span class="glyph" aria-hidden="true">↗</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section evidence" id="repository" aria-labelledby="evidence-title">
+    <div class="container evidence-layout"><div><p class="micro light kicker">04 / Own the thinking</p><h2 class="section-title" id="evidence-title">Show the work.<br>Not just the<br>screenshots.</h2><p class="section-desc">Good project evidence helps you explain the problem, the implementation, and how your thinking evolved.</p><p class="evidence-note">Repository access, ownership and included completion records depend on the actual project offer. Confirm the supported workflow before purchasing.</p></div><div class="repo-window" aria-label="Illustration of a project repository"><div class="repo-header"><strong>example / my-java-project</strong><span class="pill">Sample structure</span></div><div class="repo-path">⌁ &nbsp; main &nbsp; / &nbsp; project</div><div class="repo-files"><div class="repo-file"><span class="fileicon">{ }</span><b>src/</b><small>Application code</small></div><div class="repo-file"><span class="fileicon">✓</span><b>tests/</b><small>Behaviour checks</small></div><div class="repo-file"><span class="fileicon">≡</span><b>README.md</b><small>Setup + explanation</small></div><div class="repo-file"><span class="fileicon">↗</span><b>commits</b><small>Development history</small></div></div><p class="repo-footer">Illustrative repository structure — not a claimed learner project or guaranteed deliverable.</p></div></div>
+  </section>
+
+  <section class="section fit" id="prerequisites" aria-labelledby="fit-title"><div class="container"><div class="fit-header"><div><p class="micro teal kicker">05 / Check your fit</p><h2 class="section-title" id="fit-title">Know some code?<br>Now connect the dots.</h2></div><p>Projects are meant for applying what you've learned. They don't replace an introductory programming course.</p></div><div class="fit-panels"><div class="fit-panel"><span class="pill filled">A good fit</span><h3>You're ready to apply.</h3><ul><li>You already know some programming fundamentals.</li><li>You want to translate user needs into working features.</li><li>You're willing to debug, revise and explain your decisions.</li><li>You want to practise building, rather than copying code.</li></ul></div><div class="fit-panel"><span class="pill">Start here instead</span><h3>Still learning the basics?</h3><ul><li>Start with introductory programming lessons.</li><li>Get comfortable with variables, conditions, loops and methods.</li><li>Build confidence reading and debugging simple programs.</li><li>Check the exact project prerequisites once they're published.</li></ul><a class="link-underline" href="/#learning-paths">Explore learning paths ↗</a></div></div></div></section>
+
+  <section class="section details" id="project-details" aria-labelledby="details-title"><div class="container details-layout"><div><p class="micro teal kicker">06 / Know before you commit</p><h2 class="section-title" id="details-title">Clarity over hype.</h2><p class="section-desc">A project offer should tell you what you'll build, what support you can expect, and what it costs. No mystery details.</p><a class="btn btn-primary" href="mailto:support@katcode.co.za?subject=Java%20Foundations%20project%20details">Ask about Java Foundations <span class="btn-symbol" aria-hidden="true">↗</span></a><p class="smallnote">No purchase is processed on this page. Project-specific features, pricing, access and payment terms have not been verified in the supplied materials.</p></div><div class="info-list"><div class="info-item"><strong>What you'll build</strong><span>Final application name, functional scope and milestone outline are to be confirmed.</span></div><div class="info-item"><strong>Starting knowledge</strong><span>Exact prerequisites for Java Foundations are to be published with the brief.</span></div><div class="info-item"><strong>How you'll work</strong><span>Supported IDE, browser, submission and Git workflows must be confirmed.</span></div><div class="info-item"><strong>Checks and feedback</strong><span>Any automated checks, hints or human review will be described in the actual offer.</span></div><div class="info-item"><strong>Price and access</strong><span>Current price, taxes, duration, limits and activation terms to be confirmed before payment.</span></div><div class="info-item"><strong>Support and policies</strong><span>Support scope, refund terms and applicable conditions should be available before checkout.</span></div></div></div></section>
+
+  <section class="section faq" id="faq" aria-labelledby="faq-title"><div class="container faq-layout"><div><p class="micro teal kicker">07 / Useful answers</p><h2 class="section-title" id="faq-title">A few things<br>worth asking.</h2></div><div class="faq-list"><details><summary>Do I need to know Java already?</summary><p>Java Foundations is positioned as application-building practice rather than a first introduction to programming. Exact prerequisites need confirmation in the final project brief. New learners can begin with <a class="link-underline" href="/#learning-paths">KATCODE Learning</a>.</p></details><details><summary>Is this another tutorial with code to copy?</summary><p>The intended approach starts with requirements and asks you to make implementation decisions. Specific starter files, examples and hints will depend on the confirmed project offer.</p></details><details><summary>Will I use my own IDE and GitHub?</summary><p>The supported local/browser workflow, repository ownership and any export process will be stated in the project-specific details. These integrations aren't assumed to be available without confirmation.</p></details><details><summary>How is work assessed?</summary><p>The actual project offer should explain which behaviours can be checked, which checks are automated and whether any human review is included. An automated result does not certify authorship, security or employment readiness.</p></details><details><summary>Can I get help if I'm stuck?</summary><p>Available hints and support arrangements depend on the project. For now, send questions to <a class="link-underline" href="mailto:support@katcode.co.za">support@katcode.co.za</a>.</p></details><details><summary>Is this a subscription? Does it guarantee a job?</summary><p>The proposed project model uses individual purchases, with final terms to be confirmed. Building a project provides practical experience; it does not guarantee a job or accredited qualification.</p></details></div></div></section>
+
+  <section class="closing" aria-labelledby="closing-title"><div class="container closing-layout"><div><p class="micro light kicker">Make something that makes sense</p><h2 id="closing-title">Your next project<br>starts with <em>why.</em></h2><p>Understand the problem. Think through the behaviour. Build something you can explain. That's where the real learning starts.</p></div><div class="closing-actions"><a class="btn btn-primary" href="#featured-project">Explore the project <span class="btn-symbol" aria-hidden="true">↗</span></a><a class="link-underline" href="mailto:support@katcode.co.za?subject=Question%20about%20KATCODE%20Projects">Ask a question →</a></div></div></section>
+</main>
+<footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="wordmark" href="/" aria-label="KATCODE home"><span class="mark" aria-hidden="true">K</span><span>KAT<em>CODE</em></span></a><p>Logic Precedes Code. A platform for logical thinking, practical programming and demonstrable project work.</p><p>A product of Tovan Technologies (Pty) Ltd.</p></div><div><h3>Platform</h3><ul><li><a href="/#learning-paths">Learning</a></li><li><a href="/project" aria-current="page">Projects</a></li><li><a href="/hackathons">Hackathons</a></li></ul></div><div><h3>KATCODE</h3><ul><li><a href="/about">About</a></li><li><a href="https://app.katcode.co.za/auth/login">Sign in</a></li><li><a href="mailto:support@katcode.co.za">Contact support</a></li></ul></div><div><h3>Legal</h3><ul><li><a href="/terms">Terms of Service</a></li><li><a href="/privacy">Privacy Policy</a></li></ul></div></div><div class="footer-base"><span>© 2026 KATCODE. All rights reserved.</span><span class="micro">Logic precedes code.</span></div></div></footer>
 <script>
-    // Theme Toggle Logic
-    const themeBtn = document.getElementById('theme-toggle');
-    const darkIcon = document.getElementById('theme-toggle-dark-icon');
-    const lightIcon = document.getElementById('theme-toggle-light-icon');
-
-    if (themeBtn) {
-        themeBtn.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
-            if (document.documentElement.classList.contains('dark')) {
-                darkIcon.classList.add('hidden');
-                lightIcon.classList.remove('hidden');
-            } else {
-                lightIcon.classList.add('hidden');
-                darkIcon.classList.remove('hidden');
-            }
-        });
-    }
-
-    // Profile Dropdown Toggle Logic
-    const profileBtn = document.getElementById('profile-btn');
-    const profileMenu = document.getElementById('profile-menu');
-    const profileChevron = document.getElementById('profile-chevron');
-    
-    if (profileBtn && profileMenu) {
-        profileBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            profileMenu.classList.toggle('hidden');
-            setTimeout(() => {
-                profileMenu.classList.toggle('opacity-0');
-                profileMenu.classList.toggle('scale-95');
-                if(profileChevron) profileChevron.classList.toggle('rotate-180');
-            }, 10);
-        });
-        document.addEventListener('click', (e) => {
-            if (!profileBtn.contains(e.target) && !profileMenu.contains(e.target)) {
-                profileMenu.classList.add('opacity-0', 'scale-95');
-                if(profileChevron) profileChevron.classList.remove('rotate-180');
-                setTimeout(() => profileMenu.classList.add('hidden'), 200);
-            }
-        });
-    }
-
-    // Modal Toggle
-    function toggleSignOutModal() {
-        const modal = document.getElementById('signOutModal');
-        modal.classList.toggle('hidden');
-    }
-
-    // Desktop Navbar Sliding Highlight Logic
-    document.addEventListener("DOMContentLoaded", () => {
-        const navContainer = document.getElementById('nav-container');
-        const navLinks = document.querySelectorAll('.nav-link');
-        const highlight = document.getElementById('nav-highlight');
-
-        if (navContainer && navLinks.length > 0 && highlight) {
-            navLinks.forEach(link => {
-                link.addEventListener('mouseenter', (e) => {
-                    const linkRect = e.target.getBoundingClientRect();
-                    const containerRect = navContainer.getBoundingClientRect();
-                    highlight.style.width = `${linkRect.width}px`;
-                    highlight.style.transform = `translateX(${linkRect.left - containerRect.left}px)`;
-                    highlight.style.opacity = '1';
-                });
-            });
-            navContainer.addEventListener('mouseleave', () => {
-                highlight.style.opacity = '0';
-            });
-        }
+(function () {
+  const button = document.getElementById('menu-button');
+  const menu = document.getElementById('mobile-menu');
+  function closeMenu() { button.setAttribute('aria-expanded','false'); button.setAttribute('aria-label','Open navigation menu'); menu.hidden = true; menu.classList.remove('is-open'); }
+  button.addEventListener('click', function () {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    menu.hidden = !open;
+    menu.classList.toggle('is-open',open);
+  });
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  window.addEventListener('resize', () => { if (window.innerWidth > 950) closeMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { closeMenu(); button.focus(); } });
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  function selectTab(tab, moveFocus) {
+    tabs.forEach(item => {
+      const active = item === tab;
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+      document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
     });
-
-    // Mobile Sidebar Logic
-    const openSidebarBtn = document.getElementById('open-sidebar-btn');
-    const closeSidebarBtn = document.getElementById('close-sidebar-btn');
-    const sidebar = document.getElementById('sidebar-menu');
-    const sidebarOverlay = document.getElementById('sidebar-overlay');
-
-    function openSidebar() {
-        sidebar.classList.remove('-translate-x-full');
-        sidebarOverlay.classList.remove('hidden');
-        setTimeout(() => sidebarOverlay.classList.remove('opacity-0'), 10);
-        if(openSidebarBtn) openSidebarBtn.classList.add('-translate-x-full');
-    }
-
-    function closeSidebar() {
-        sidebar.classList.add('-translate-x-full');
-        sidebarOverlay.classList.add('opacity-0');
-        setTimeout(() => sidebarOverlay.classList.add('hidden'), 300);
-        if(openSidebarBtn) openSidebarBtn.classList.remove('-translate-x-full');
-    }
-
-    if (openSidebarBtn) openSidebarBtn.addEventListener('click', openSidebar);
-    if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSidebar);
-    if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
+    if (moveFocus) tab.focus();
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTab(tab, false));
+    tab.addEventListener('keydown', e => {
+      let i = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') i = (index + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') i = (index - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') i = 0;
+      else if (e.key === 'End') i = tabs.length - 1;
+      if (i !== null) { e.preventDefault(); selectTab(tabs[i], true); }
+    });
+  });
+})();
 </script>
-
+<script src="/js/app.js" defer></script>
 </body>
 </html>

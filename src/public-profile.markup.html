@@ -1,0 +1,457 @@
+<helmet><!--KATCODE_STYLES--></helmet>
+<div class="db-root pp-page" data-theme="{{ themeNow }}"
+  ><sc-if value="{{ ownerBar }}" hint-placeholder-val="{{ true }}"
+    ><div class="pp-owner" role="region" aria-label="Your public profile"
+      ><span
+        ><svg
+          width="16"
+          height="16"
+          sc-camel-view-box="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          style="flex: 0 0 16px"
+        >
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"></path></svg
+        >This is how other people see your profile. Only what is shown here is
+        public.</span
+      ><span class="pp-ownact"
+        ><a href="#" class="pp-olink">Edit profile</a
+        ><button
+          type="button"
+          sc-camel-on-click="{{ hideOwner }}"
+          aria-label="Hide this message"
+          class="pp-ox"
+          ><svg
+            width="16"
+            height="16"
+            sc-camel-view-box="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          >
+            <path
+              d="M6 6l12 12M18 6L6 18"
+            ></path></svg></button></span></div></sc-if
+  ><!--KATCODE_PUBLIC_HEADER--><main
+    class="pp-main"
+    style="width: 1119px; height: 1484px"
+    ><section class="pp-hero" aria-labelledby="pp-name"
+      ><div class="pp-ava" aria-hidden="true" style="color: #ececf6">TM</div
+      ><div class="pp-meta"
+        ><h1 id="pp-name" class="pp-name">Thabo Mokoena</h1
+        ><span class="pp-handle"
+          >@thabo.m<span class="pf-sep" aria-hidden="true"></span>Learning on
+          KATCODE since March 2026</span
+        ><p class="pp-bio"
+          >Learning Java to pass my first-year module, then building an app for
+          my mom’s shop.</p
+        ><div class="pf-chips"
+          ><span class="db-chip">UNISA, 1st year</span
+          ><span class="db-chip">Java Foundations</span
+          ><span class="db-chip">Beginner</span></div
+        ></div
+      ></section
+    ><section class="pp-sec" aria-labelledby="pp-bd"
+      ><div class="pp-sechead"
+        ><h2 id="pp-bd" class="pp-h2">Badges</h2
+        ><p class="pp-sub"
+          >6 earned. Point at one, or tap it, to see what it is for.</p
+        ></div
+      ><div class="pp-bdwrap" style="background-color: transparent"
+        ><ul class="bd-list"
+          ><li class="bd" data-earned="true"
+            ><button type="button" class="bd-btn" aria-describedby="pp-bd0"
+              ><svg
+                sc-camel-view-box="0 0 56 56"
+                class="bd-sym"
+                aria-hidden="true"
+              >
+                <ellipse
+                  cx="28"
+                  cy="28"
+                  rx="26"
+                  ry="19"
+                  class="bd-shape"
+                  style="fill: var(--ink)"
+                ></ellipse>
+                <svg
+                  x="16"
+                  y="16"
+                  width="24"
+                  height="24"
+                  sc-camel-view-box="0 0 24 24"
+                  fill="none"
+                  stroke="var(--on-ink)"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"></path>
+                </svg></svg
+              ><span class="db-sr">First steps</span></button
+            ><span role="tooltip" id="pp-bd0" class="bd-tip"
+              ><strong>First steps</strong
+              ><span
+                >Finished your first lesson. Every program starts here.</span
+              ><em>Earned 3 March 2026</em></span
+            ></li
+          ><li class="bd" data-earned="true"
+            ><button type="button" class="bd-btn" aria-describedby="pp-bd1"
+              ><svg
+                sc-camel-view-box="0 0 56 56"
+                class="bd-sym"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="28"
+                  cy="28"
+                  r="25"
+                  class="bd-shape"
+                  style="fill: #e6a01a"
+                ></circle>
+                <svg
+                  x="16"
+                  y="16"
+                  width="24"
+                  height="24"
+                  sc-camel-view-box="0 0 24 24"
+                  fill="none"
+                  stroke="#12112A"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M12 3c1 4 6 5 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-9z"
+                  ></path>
+                </svg></svg
+              ><span class="db-sr">Longest streak: 12 days</span></button
+            ><span role="tooltip" id="pp-bd1" class="bd-tip"
+              ><strong>Longest streak: 12 days</strong
+              ><span>Your best run: you learned 12 days in a row.</span
+              ><em>Earned 28 October 2026</em></span
+            ></li
+          ><li class="bd" data-earned="true"
+            ><button type="button" class="bd-btn" aria-describedby="pp-bd2"
+              ><svg
+                sc-camel-view-box="0 0 56 56"
+                class="bd-sym"
+                aria-hidden="true"
+              >
+                <path
+                  d="M16 6 H40 L54 28 L40 50 H16 L2 28 Z"
+                  class="bd-shape"
+                  style="fill: #d23b32"
+                ></path>
+                <svg
+                  x="16"
+                  y="16"
+                  width="24"
+                  height="24"
+                  sc-camel-view-box="0 0 24 24"
+                  fill="none"
+                  stroke="#F4F4FA"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path
+                    d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"
+                  ></path>
+                  <path
+                    d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"
+                  ></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg></svg
+              ><span class="db-sr">Hackathon finisher</span></button
+            ><span role="tooltip" id="pp-bd2" class="bd-tip"
+              ><strong>Hackathon finisher</strong
+              ><span>Finished Spring Hack 2026 with your team, 5th of 38.</span
+              ><em>Earned 12 October 2026</em></span
+            ></li
+          ><li class="bd" data-earned="true"
+            ><button type="button" class="bd-btn" aria-describedby="pp-bd3"
+              ><svg
+                sc-camel-view-box="0 0 56 56"
+                class="bd-sym"
+                aria-hidden="true"
+              >
+                <path
+                  d="M15 9 H54 L41 47 H2 Z"
+                  class="bd-shape"
+                  style="fill: #2f55d4"
+                ></path>
+                <svg
+                  x="16"
+                  y="16"
+                  width="24"
+                  height="24"
+                  sc-camel-view-box="0 0 24 24"
+                  fill="none"
+                  stroke="#F4F4FA"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"
+                  ></path>
+                </svg></svg
+              ><span class="db-sr">Perfect quiz</span></button
+            ><span role="tooltip" id="pp-bd3" class="bd-tip"
+              ><strong>Perfect quiz</strong
+              ><span>Scored 5 of 5 on the Sequence quiz.</span
+              ><em>Earned 12 November 2026</em></span
+            ></li
+          ><li class="bd" data-earned="true"
+            ><button type="button" class="bd-btn" aria-describedby="pp-bd4"
+              ><svg
+                sc-camel-view-box="0 0 56 56"
+                class="bd-sym"
+                aria-hidden="true"
+              >
+                <rect
+                  x="3"
+                  y="10"
+                  width="50"
+                  height="36"
+                  rx="8"
+                  class="bd-shape"
+                  style="fill: var(--ink)"
+                ></rect>
+                <svg
+                  x="16"
+                  y="16"
+                  width="24"
+                  height="24"
+                  sc-camel-view-box="0 0 24 24"
+                  fill="none"
+                  stroke="var(--on-ink)"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m16 18 6-6-6-6"></path>
+                  <path d="m8 6-6 6 6 6"></path>
+                </svg></svg
+              ><span class="db-sr">First project</span></button
+            ><span role="tooltip" id="pp-bd4" class="bd-tip"
+              ><strong>First project</strong
+              ><span>Built and finished Shop till.</span
+              ><em>Earned 17 November 2026</em></span
+            ></li
+          ><li class="bd" data-earned="true"
+            ><button type="button" class="bd-btn" aria-describedby="pp-bd5"
+              ><svg
+                sc-camel-view-box="0 0 56 56"
+                class="bd-sym"
+                aria-hidden="true"
+              >
+                <path
+                  d="M28 2 L54 28 L28 54 L2 28 Z"
+                  class="bd-shape"
+                  style="fill: #1e9e62"
+                ></path>
+                <svg
+                  x="16"
+                  y="16"
+                  width="24"
+                  height="24"
+                  sc-camel-view-box="0 0 24 24"
+                  fill="none"
+                  stroke="#F4F4FA"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg></svg
+              ><span class="db-sr">Topic 1 passed</span></button
+            ><span role="tooltip" id="pp-bd5" class="bd-tip"
+              ><strong>Topic 1 passed</strong
+              ><span>Passed the Topic 1 test on decisions with 67%.</span
+              ><em>Earned 19 November 2026</em></span
+            ></li
+          ></ul
+        ></div
+      ></section
+    ><ul class="pp-stats" aria-label="Highlights"
+      ><li><strong>{{ points }}</strong><span>points</span></li
+      ><li><strong>#12</strong><span>at UNISA</span></li
+      ><li><strong>4 days</strong><span>learning streak</span></li
+      ><li><strong>9</strong><span>lessons finished</span></li></ul
+    ><section class="pp-sec" aria-labelledby="pp-sk"
+      ><div class="pp-sechead"></div></section
+    ><section class="pp-sec" aria-labelledby="pp-hk"
+      ><div class="pp-sechead"
+        ><h2 id="pp-hk" class="pp-h2">Hackathons</h2
+        ><p class="pp-sub"
+          >Where Thabo has competed, and where to find him next.</p
+        ></div
+      ><div class="pp-hk"
+        ><div class="hk-group"
+          ><h3 class="hk-h">Going to</h3
+          ><ul class="hk-list"
+            ><li class="hk"
+              ><span class="hk-date" aria-hidden="true"
+                ><strong>29</strong><span>Nov</span></span
+              ><span class="hk-body"
+                ><strong>KATCODE Summer Hack</strong
+                ><span>Online, Saturday 29 November, 09:00 to 17:00</span
+                ><span class="hk-what"
+                  >Build a tool for a small business in one day, in teams of up
+                  to four.</span
+                ></span
+              ><span class="hk-side"
+                ><span class="hk-chip">Registered</span
+                ><span class="hk-when">{{ hkIn0 }}</span></span
+              ></li
+            ></ul
+          ></div
+        ><div class="hk-group"
+          ><h3 class="hk-h">Attended</h3
+          ><ul class="hk-list"
+            ><li class="hk"
+              ><span class="hk-date" aria-hidden="true"
+                ><strong>1</strong><span>Nov</span></span
+              ><span class="hk-body"
+                ><strong>Logic Sprint: Decisions</strong><span>Solo</span
+                ><span class="hk-what">Solved 4 of 5 puzzles.</span></span
+              ><span class="hk-place"
+                ><svg
+                  sc-camel-view-box="0 0 56 56"
+                  aria-hidden="true"
+                  style="fill: #6814a0"
+                >
+                  <path d="M16 6 H40 L54 28 L40 50 H16 L2 28 Z"></path>
+                  <text x="28" y="33" text-anchor="middle">12th</text></svg
+                ><span>12th of 64</span></span
+              ></li
+            ><li class="hk"
+              ><span class="hk-date" aria-hidden="true"
+                ><strong>12</strong><span>Oct</span></span
+              ><span class="hk-body"
+                ><strong>Spring Hack 2026</strong><span>Team Null Pointers</span
+                ><span class="hk-what"
+                  >Built Taxi fare splitter, a tool that splits a taxi fare
+                  between passengers.</span
+                ></span
+              ><span class="hk-place"
+                ><svg sc-camel-view-box="0 0 56 56" aria-hidden="true">
+                  <path d="M16 6 H40 L54 28 L40 50 H16 L2 28 Z"></path>
+                  <text x="28" y="33" text-anchor="middle">5th</text></svg
+                ><span>5th of 38 teams</span></span
+              ></li
+            ></ul
+          ></div
+        ></div
+      ></section
+    ><section class="pp-sec" aria-labelledby="pp-pr"
+      ><div class="pp-sechead"
+        ><h2 id="pp-pr" class="pp-h2">Projects</h2
+        ><p class="pp-sub">Things Thabo built while learning.</p></div
+      ><ul class="pp-projects"
+        ><li class="pp-proj" data-state="done"
+          ><svg
+            sc-camel-view-box="0 0 214 46"
+            class="pp-pflow"
+            aria-hidden="true"
+          >
+            <path d="M60 23 H74 M134 23 H148" class="pp-pedge"></path>
+            <rect x="4" y="10" width="56" height="26" rx="5"></rect>
+            <path d="M104 2 L134 23 L104 44 L74 23 Z"></path>
+            <rect x="148" y="10" width="56" height="26" rx="5"></rect></svg
+          ><h3>Shop till</h3
+          ><p
+            >A console app that adds up a basket and takes 10% off totals of
+            R500 or more.</p
+          ><div class="pf-chips"
+            ><span class="db-chip">Java</span
+            ><span class="db-chip">Decisions</span
+            ><span class="db-chip">Loops</span></div
+          ><div class="pp-pfoot"
+            ><span>Finished 17 November</span
+            ><a href="#" class="pf-link">View project</a></div
+          ></li
+        ><li class="pp-proj" data-state="done"
+          ><svg
+            sc-camel-view-box="0 0 214 46"
+            class="pp-pflow"
+            aria-hidden="true"
+          >
+            <path d="M62 23 H78 M134 23 H150" class="pp-pedge"></path>
+            <path d="M16 10 H68 L56 36 H4 Z"></path>
+            <rect x="78" y="10" width="56" height="26" rx="5"></rect>
+            <path d="M180 2 L210 23 L180 44 L150 23 Z"></path></svg
+          ><h3>Marks report</h3
+          ><p
+            >Reads a list of marks, works out the average and prints Pass or
+            Fail.</p
+          ><div class="pf-chips"
+            ><span class="db-chip">Java</span
+            ><span class="db-chip">Sequence</span
+            ><span class="db-chip">Decisions</span></div
+          ><div class="pp-pfoot"
+            ><span>Finished 12 November</span
+            ><a href="#" class="pf-link">View project</a></div
+          ></li
+        ><li class="pp-proj" data-state="wip"
+          ><svg
+            sc-camel-view-box="0 0 214 46"
+            class="pp-pflow"
+            aria-hidden="true"
+          >
+            <path d="M60 23 H72 M140 23 H152" class="pp-pedge"></path>
+            <rect x="4" y="10" width="56" height="26" rx="5"></rect>
+            <path d="M86 10 H126 L140 23 L126 36 H86 L72 23 Z"></path>
+            <rect
+              x="152"
+              y="10"
+              width="52"
+              height="26"
+              rx="5"
+              class="pp-ghost"
+            ></rect></svg
+          ><h3>Tuck shop stock</h3
+          ><p>Keeps count of stock and warns when an item runs low.</p
+          ><div class="pf-chips"
+            ><span class="db-chip">Java</span
+            ><span class="db-chip">Loops</span></div
+          ><div class="pp-pfoot"
+            ><span>In progress</span
+            ><a href="#" class="pf-link">Continue</a></div
+          ></li
+        ></ul
+      ></section
+    ></main
+  ><!--KATCODE_PUBLIC_FOOTER--><div
+    class="pf-toast"
+    role="status"
+    aria-live="polite"
+    data-show="{{ toastOn }}"
+    ><svg
+      width="16"
+      height="16"
+      sc-camel-view-box="0 0 24 24"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M20 6 9 17l-5-5"></path></svg
+    >{{ toastText }}</div
+  ></div
+>

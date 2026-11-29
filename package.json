@@ -5,16 +5,20 @@
   "main": "index.js",
   "scripts": {
     "yokha": "npx @tailwindcss/cli -i ./main.css -o ./src/main.css",
-    "jonga": "npx @tailwindcss/cli -i ./main.css  -o ./src/main.css --watch",
-    "myserver": "live-server"
+    "jonga": "npx @tailwindcss/cli -i ./main.css  -o ./_src/main.css --watch",
+    "myserver": "live-server",
+    "build:site": "eleventy --input=src --output=_site"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
     "@tailwindcss/cli": "^4.3.2",
     "@tailwindcss/oxide-linux-x64-gnu": "^4.3.2",
     "live-server": "^1.2.0",
+    "parse5": "^8.1.1",
+    "prettier": "^3.10.1",
     "tailwindcss": "^4.3.2"
   }
 }

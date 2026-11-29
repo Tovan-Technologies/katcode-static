@@ -1,0 +1,115 @@
+/* One system palette for all five public pages. Values match the existing
+   Learn / Projects / Hackathons light/dark palettes. */
+:root {
+  color-scheme: light;
+  --bg: #ecedf3;
+  --bg2: #e4e5ee;
+  --ink: #12112a;
+  --ink2: #2e2d48;
+  --muted: #5a5a75;
+  --faint: #8a8aa0;
+  --card: #fcfcfe;
+  --card2: #f5f5fa;
+  --line: rgba(18, 17, 42, 0.08);
+  --line2: rgba(18, 17, 42, 0.16);
+  --link: #2f55d4;
+  --btn: #12112a;
+  --btn-ink: #fcfcfe;
+  --kc-theme-header-bg: rgba(236, 237, 243, 0.94);
+  --kc-landing-surface: #ffffff;
+  --kc-landing-surface-2: #f4f4f9;
+  --kc-landing-surface-3: #f8f8fc;
+  --kc-landing-subtle: #6b6b85;
+  --kc-landing-body-muted: #55556e;
+  --kc-landing-soft-button: rgba(255, 255, 255, 0.6);
+  --kc-landing-badge: rgba(255, 255, 255, 0.85);
+  --kc-landing-green-soft: #e2f5eb;
+  --kc-landing-green: #127a4a;
+  --kc-landing-amber-panel: #fbf7ef;
+  --kc-landing-amber-track: #f3ebdd;
+  --kc-landing-amber: #a86a00;
+  --kc-landing-glow-centre: rgba(255, 255, 255, 0.85);
+  --kc-landing-glow-edge: rgba(18, 17, 42, 0.07);
+  --kc-landing-faq-line: rgba(18, 17, 42, 0.12);
+  --kc-landing-grid-dot: #e3e3ee;
+  --kc-flow-node: #ffffff;
+  --kc-flow-ink: #12112a;
+  --kc-flow-connector: #77768c;
+  /* Landing hero flowchart: solid nodes, theme-aware arrows. */
+  --kc-hero-node-fill: #ffffff;
+  --kc-hero-node-ink: #12112a;
+  --kc-hero-connector: #12112a;
+  --kc-hero-connector-soft-opacity: 0.35;
+  --kc-hero-connector-branch-opacity: 0.45;
+  --kc-hero-note: #5a5a75;
+  --kc-demo-divider: rgba(18, 17, 42, 0.11);
+  --kc-demo-outline: rgba(18, 17, 42, 0.13);
+  --kc-demo-shadow:
+    0 42px 84px -45px rgba(30, 28, 70, 0.36), 0 0 0 1px var(--kc-demo-divider);
+  --kc-demo-selected-bg: #eef1fd;
+  --kc-demo-disabled: #71718a;
+  --kc-demo-track: #eeeef4;
+  --kc-action-secondary-bg: rgba(255, 255, 255, 0.62);
+  --kc-action-secondary-hover: #ffffff;
+  --kc-action-secondary-border: rgba(18, 17, 42, 0.18);
+  --kc-action-shadow: 0 12px 24px -12px rgba(18, 17, 42, 0.5);
+  --kc-chip-bg: rgba(255, 255, 255, 0.62);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0d20;
+  --bg2: #141330;
+  --ink: #ececf6;
+  --ink2: #d2d2e4;
+  --muted: #a2a2bc;
+  --faint: #76768f;
+  --card: #1a1934;
+  --card2: #22213f;
+  --line: rgba(255, 255, 255, 0.08);
+  --line2: rgba(255, 255, 255, 0.18);
+  --link: #9db2ff;
+  --btn: #ececf6;
+  --btn-ink: #12112a;
+  --kc-theme-header-bg: rgba(14, 13, 32, 0.94);
+  --kc-landing-surface: #1a1934;
+  --kc-landing-surface-2: #22213f;
+  --kc-landing-surface-3: #242342;
+  --kc-landing-subtle: #a2a2bc;
+  --kc-landing-body-muted: #a2a2bc;
+  --kc-landing-soft-button: rgba(255, 255, 255, 0.09);
+  --kc-landing-badge: rgba(255, 255, 255, 0.13);
+  --kc-landing-green-soft: #18382d;
+  --kc-landing-green: #8fe0b5;
+  --kc-landing-amber-panel: #332b25;
+  --kc-landing-amber-track: #393129;
+  --kc-landing-amber: #f0bb65;
+  --kc-landing-glow-centre: rgba(91, 86, 160, 0.1);
+  --kc-landing-glow-edge: rgba(2, 2, 15, 0.2);
+  --kc-landing-faq-line: rgba(255, 255, 255, 0.16);
+  --kc-landing-grid-dot: rgba(255, 255, 255, 0.14);
+  --kc-flow-node: #292843;
+  --kc-flow-ink: #f0f0fa;
+  --kc-flow-connector: #bdc1e0;
+  --kc-hero-node-fill: #ffffff;
+  --kc-hero-node-ink: #12112a;
+  --kc-hero-connector: #ffffff;
+  --kc-hero-connector-soft-opacity: 0.92;
+  --kc-hero-connector-branch-opacity: 0.92;
+  --kc-hero-note: #ffffff;
+  --kc-demo-divider: rgba(236, 236, 246, 0.1);
+  --kc-demo-outline: rgba(236, 236, 246, 0.15);
+  --kc-demo-shadow:
+    0 42px 84px -45px rgba(0, 0, 0, 0.48), 0 0 0 1px var(--kc-demo-divider);
+  --kc-demo-selected-bg: #282d50;
+  --kc-demo-disabled: #9191af;
+  --kc-demo-track: rgba(236, 236, 246, 0.12);
+  --kc-action-secondary-bg: rgba(255, 255, 255, 0.075);
+  --kc-action-secondary-hover: rgba(255, 255, 255, 0.13);
+  --kc-action-secondary-border: rgba(236, 236, 246, 0.25);
+  --kc-action-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.45);
+  --kc-chip-bg: rgba(255, 255, 255, 0.085);
+}
+/* Only the actual page canvas, never intentional editor/video colours. */
+html[data-theme] body {
+  background: var(--bg);
+}

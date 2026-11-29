@@ -1,0 +1,520 @@
+/*KATCODE_CSS:_includes/fragments/css/shared-9f23beecf10b.css*/
+
+/*KATCODE_CSS:_includes/fragments/css/shared-8bb06c2de64c.css*/
+
+.pp-badge[data-kind="dev"] {
+  background: var(--cv-decision);
+  color: var(--ink-decision);
+}
+.pp-badge[data-kind="soon"] {
+  background: var(--glass);
+  color: var(--muted);
+}
+/* module 1: the full course, with its topics and lessons */
+.lp-mods .pp-chead {
+  margin-bottom: 32px;
+}
+.lp-m1,
+.lp-m2 {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  background: var(--card);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 var(--line),
+    0 40px 70px -50px var(--shadow);
+  margin-bottom: 20px;
+  animation: kcIn 0.6s ease both;
+}
+.lp-m2 {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+.lp-cover {
+  position: relative;
+  min-height: 280px;
+  overflow: hidden;
+}
+.lp-cshape {
+  width: 190px;
+  left: 50%;
+  top: 50%;
+  margin: -110px 0 0 -95px;
+}
+.lp-m2 .lp-cshape {
+  width: 130px;
+  margin: -74px 0 0 -65px;
+}
+.lp-ccode {
+  position: absolute;
+  left: 22px;
+  bottom: 20px;
+  right: 22px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+.lp-mbody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px 34px;
+}
+.lp-m2 .lp-mbody {
+  padding: 26px 30px;
+}
+.lp-mnum {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--acc-ink);
+}
+.lp-m2 .lp-mnum {
+  color: var(--ink-process);
+}
+.lp-mtitle {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.lp-m2 .lp-mtitle {
+  font-size: 26px;
+}
+.lp-mblurb {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink2);
+}
+.lp-mlearn {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.lp-mmeta {
+  font-size: 14px;
+}
+.lp-topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.lp-topic {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line2);
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.lp-topic:hover {
+  background: var(--card2);
+}
+.lp-topic[aria-selected="true"] {
+  border-color: var(--acc);
+  background: var(--acc-soft);
+  box-shadow: inset 0 0 0 1px var(--acc);
+}
+.lp-topic span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.lp-topic b {
+  font-size: 14.5px;
+}
+.lp-topic em {
+  font-style: normal;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.lp-lessons {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--card2);
+  animation: kcIn 0.35s ease both;
+}
+.lp-lhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.lp-lhead b {
+  font-size: 15px;
+}
+.lp-lhead span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.lp-lessons ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 18px;
+}
+.lp-lessons li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 14.5px;
+}
+.lp-lessons li span {
+  flex: 0 0 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.lp-mfoot {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.lp-free {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ok);
+}
+.lp-dev {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-decision);
+}
+.lp-mfoot .kc-btn {
+  min-height: 48px;
+  font-size: 15px;
+}
+.lp-ask[data-on="true"] {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+/* coming soon */
+.lp-soonhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 52px 0 18px;
+}
+.lp-soonhead h3 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.025em;
+}
+.lp-soonhead span {
+  font-size: 15px;
+  color: var(--muted);
+}
+.lp-soon {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.lp-scover {
+  cursor: default;
+}
+.lp-stitle {
+  font-size: 20px;
+}
+.lp-notify {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding: 22px 64px 22px 26px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 2px var(--acc),
+    0 30px 60px -40px var(--shadow);
+  animation: kcIn 0.35s ease both;
+}
+.lp-ntext {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 260px;
+}
+.lp-ntext b {
+  font-size: 17px;
+}
+.lp-ntext span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.lp-notify .hk-nform {
+  flex: 1 1 360px;
+}
+.lp-nx {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
+/* logic first */
+.lp-ls1 {
+  width: 150px;
+  right: -30px;
+  top: 30px;
+  opacity: 0.5;
+}
+.lp-lgrid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 64px;
+  align-items: center;
+}
+.lp-lcopy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.lp-lvis {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 14px;
+  align-items: stretch;
+}
+.lp-flowcard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+.lp-fl {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #b9b6e6;
+}
+.lp-mini {
+  width: 100%;
+  height: auto;
+  margin: auto 0;
+}
+.lp-mini .lt {
+  font-family: "Geist", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  fill: #ececf6;
+  text-anchor: middle;
+}
+.lp-mini .ll {
+  font-size: 10.5px;
+  fill: #9e9cc6;
+}
+.lp-codes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lp-code {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1e1e1e;
+  box-shadow:
+    0 30px 60px -30px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.lp-chead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  background: #2a2a2a;
+  font-size: 12.5px;
+  color: #c8c8c8;
+}
+.lp-chead em {
+  font-style: normal;
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #b9b6e6;
+}
+.lp-chead em.lp-on {
+  background: rgba(30, 158, 98, 0.25);
+  color: #7fe3b0;
+}
+.lp-code .kw-pre {
+  padding: 12px 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+/* six skills */
+.lp-sgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.lp-skill {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow:
+    0 1px 0 var(--line),
+    0 24px 48px -40px var(--shadow);
+}
+.lp-skill .kc-num {
+  margin-bottom: 6px;
+}
+.lp-skill b {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.lp-skill span {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.lp-faq {
+  padding-top: 0;
+}
+@media (max-width: 1100px) {
+  .lp-m1,
+  .lp-m2 {
+    grid-template-columns: 1fr;
+  }
+  .lp-cover {
+    min-height: 220px;
+  }
+  .lp-lgrid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .lp-soon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .lp-topics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lp-lessons ol {
+    grid-template-columns: 1fr;
+  }
+  .lp-mbody {
+    padding: 24px 20px;
+  }
+  .lp-mtitle {
+    font-size: 28px;
+  }
+  .lp-soon,
+  .lp-sgrid,
+  .lp-lvis {
+    grid-template-columns: 1fr;
+  }
+  .lp-notify {
+    padding: 20px 20px 20px;
+  }
+  .lp-cshape {
+    width: 140px;
+    margin: -80px 0 0 -70px;
+  }
+}
+
+/* Module 1 now matches the existing compact Module 2 card, not a hero. */
+.lp-m1 .lp-cshape {
+  width: 130px;
+  margin: -74px 0 0 -65px;
+}
+.lp-m1 .lp-mbody {
+  padding: 26px 30px;
+}
+.lp-m1 .lp-mtitle {
+  font-size: 26px;
+}
+/* Keep topic/lesson explorer available, but never inside the card. */
+.lp-course-outline {
+  margin: -4px 0 20px;
+  background: var(--card);
+  border: 1px solid var(--line2);
+  border-radius: 16px;
+  color: var(--ink);
+}
+.lp-course-outline summary {
+  padding: 15px 22px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+.lp-course-outline summary span {
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--muted);
+}
+.lp-course-outline summary:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+.lp-course-outline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0 22px 22px;
+}
+.lp-course-outline .lp-mlearn {
+  font-size: 14px;
+  line-height: 1.55;
+}
+@media (max-width: 1100px) {
+  .lp-m1 .lp-mbody {
+    padding: 24px 20px;
+  }
+}
+@media (max-width: 760px) {
+  .lp-m1 .lp-cshape {
+    width: 130px;
+    margin: -74px 0 0 -65px;
+  }
+  .lp-course-outline summary {
+    padding: 14px 16px;
+  }
+  .lp-course-outline-content {
+    padding: 0 16px 18px;
+  }
+}

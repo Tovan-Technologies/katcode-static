@@ -1,0 +1,162 @@
+html,body,*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}
+
+*{box-sizing:border-box}
+body{margin:0}
+.ka-in:focus{border-color:#2F55D4 !important;box-shadow:0 0 0 4px rgba(47,85,212,0.14);background:rgba(255,255,255,0.95) !important}
+.ka-in:hover{background:rgba(255,255,255,0.9)}
+.ka-in[aria-invalid="true"]{background:rgba(255,246,245,0.85)}
+.ka-check{width:18px;height:18px;margin:1px 0 0;flex:0 0 18px;accent-color:#12112A}
+button:focus-visible,a:focus-visible,.ka-check:focus-visible{outline:2px solid #2F55D4;outline-offset:2px}
+@keyframes kaFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+.ka-float{animation:kaFloat 7s ease-in-out infinite}
+@keyframes kaMini{0%{opacity:0;transform:var(--t,none) translateX(8px)}8%,20%{opacity:1;transform:var(--t,none)}26%,100%{opacity:0;transform:var(--t,none) translateX(-8px)}}
+.ka-mini{position:absolute;inset:0;opacity:0;animation:kaMini 1.6s ease-in-out infinite both}
+.ka-mini-1{animation-delay:0.4s}.ka-mini-2{animation-delay:0.8s;width:12px;height:12px;margin:2px}.ka-mini-3{animation-delay:1.2s}
+@keyframes kaPop{0%{transform:scale(0.4);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.ka-pop{animation:kaPop 0.6s cubic-bezier(0.2,0.8,0.2,1) both}
+@media (max-width: 960px){.ka-root{flex-direction:column}.ka-brand{flex:0 0 auto !important;padding:20px 24px 8px !important}.ka-copy{margin:28px 0 0 !important;gap:10px !important}.ka-h1{font-size:40px !important;width:auto !important}.ka-copy p{width:auto !important}.ka-extra,.ka-legal{display:none}.ka-slide{gap:10px !important}.ka-shapes img{width:56px !important}.ka-sc-process,.ka-sc-end,.ka-sc-decision{display:none}.ka-sc-start{left:auto !important;right:24px;top:18px !important}.ka-sc-decision{left:auto !important;right:16%;top:110px !important}.ka-main{flex:1 1 auto !important;padding:16px 16px 32px !important;align-items:flex-start !important}.ka-card{padding:8px 4px 0 !important}}
+@keyframes kaRedir{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ka-redir{display:block;height:100%;border-radius:3px;background:#12112A;transform-origin:left center;animation:kaRedir 4.5s linear both}
+@media (prefers-reduced-motion: reduce){.ka-redir{animation:none;transform:scaleX(1)}}
+@keyframes kaPush{0%{transform:translateX(130px) rotate(var(--r)) scale(calc(var(--s) * 1), calc(var(--s) * 1));opacity:0;animation-timing-function:cubic-bezier(0.4,0,0.9,0.6)}7.50%{transform:translateX(44px) rotate(var(--r)) scale(calc(var(--s) * 0.94), calc(var(--s) * 1.05));opacity:1;animation-timing-function:cubic-bezier(0.45,0,0.55,1)}17.50%{transform:translateX(11px) rotate(var(--r)) scale(calc(var(--s) * 1), calc(var(--s) * 1));opacity:1;animation-timing-function:cubic-bezier(0.2,0.7,0.3,1)}23.75%{transform:translateX(0px) rotate(var(--r)) scale(calc(var(--s) * 1), calc(var(--s) * 1));opacity:1}30.00%{transform:translateX(0px) rotate(var(--r)) scale(calc(var(--s) * 1), calc(var(--s) * 1));opacity:1;animation-timing-function:cubic-bezier(0.45,0,0.55,1)}40.00%{transform:translateX(-33px) rotate(var(--r)) scale(calc(var(--s) * 1), calc(var(--s) * 1));opacity:1;animation-timing-function:ease-out}46.25%,100%{transform:translateX(-33px) rotate(var(--r)) scale(calc(var(--s) * 0.92), calc(var(--s) * 0.92));opacity:0}}
+@keyframes kaMsg{0%{opacity:0;transform:translateY(6px)}5%,15%{opacity:1;transform:none}20%,100%{opacity:0;transform:translateY(-6px)}}
+.ka-run .ka-lsh-start{animation:kaPush 4.0s linear -0.95s infinite both}
+.ka-run .ka-lsh-process{animation:kaPush 4.0s linear 0.05s infinite both}
+.ka-run .ka-lsh-decision{animation:kaPush 4.0s linear 1.05s infinite both}
+.ka-run .ka-lsh-end{animation:kaPush 4.0s linear 2.05s infinite both}
+.ka-run .ka-msg-start{animation:kaMsg 4.0s cubic-bezier(0.4,0,0.2,1) -0.20s infinite both}
+.ka-run .ka-msg-process{animation:kaMsg 4.0s cubic-bezier(0.4,0,0.2,1) 0.80s infinite both}
+.ka-run .ka-msg-decision{animation:kaMsg 4.0s cubic-bezier(0.4,0,0.2,1) 1.80s infinite both}
+.ka-run .ka-msg-end{animation:kaMsg 4.0s cubic-bezier(0.4,0,0.2,1) 2.80s infinite both}
+.ka-lsh{position:absolute;left:50%;top:50%;margin:-22px 0 0 -22px;width:44px;height:44px;background:#12112A;opacity:0}
+.ka-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;font-size:15px;font-weight:500;color:#5A5A75;white-space:nowrap}
+@keyframes kaScreenIn{from{opacity:0}to{opacity:1}}
+.ka-redir-screen{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#ECEDF3;animation:kaScreenIn 0.45s ease both}
+@media (prefers-reduced-motion: reduce){.ka-lsh,.ka-msg,.ka-redir-screen{animation:none !important}.ka-lsh-start,.ka-msg-start{opacity:1}}
+.ka-prog{display:none}
+@media (max-width: 960px){.ka-copy{display:none !important}.ka-prog{display:flex}}
+@keyframes kaTick{to{stroke-dashoffset:0}}
+.ka-tick{stroke-dasharray:1;stroke-dashoffset:1;animation:kaTick 0.5s cubic-bezier(0.65,0,0.35,1) 0.4s forwards}
+@keyframes kaRing{0%{transform:scale(1);opacity:0.45}100%{transform:scale(1.7);opacity:0}}
+.ka-ring{position:absolute;inset:0;border-radius:50%;background:#1E9E62;animation:kaRing 0.9s ease-out 0.45s both}
+@media (prefers-reduced-motion: reduce){.ka-float,.ka-mini,.ka-pop{animation:none !important}.ka-mini-0{opacity:1}.ka-tick{animation:none !important;stroke-dashoffset:0}.ka-ring{display:none}}
+/* dark mode: follows the theme chosen in the app, or the device */
+.ka-root[data-theme="dark"]{color-scheme:dark}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: #12112A"]{color:#ECECF6 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: #5A5A75"]{color:#A2A2BC !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: #8A8AA0"]{color:#76768F !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: #4A4A64"]{color:#C7C7DB !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: #2F55D4"]{color:#9DB2FF !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: #127A4A"]{color:#5ADBA0 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: #B3261E"]{color:#FF8F86 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: #7C7C94"]{color:#8A8AA0 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: #0F6B43"]{color:#5ADBA0 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: #ECEDF3"]{background:#0E0D20 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: #FFFFFF"]{background:#262547 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: #F4F4FA"]{background:#1B1A34 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: #12112A"]{background:#ECECF6 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: #127A4A"]{background:#5ADBA0 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: #8A8AA0"]{background:#76768F !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: #E2F5EB"]{background:rgba(30,158,98,0.16) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: #FBF0DC"]{background:rgba(245,192,74,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: #FDECEA"]{background:rgba(255,120,110,0.12) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: #12112A"][style*="color: #FFFFFF"]{color:#12112A !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: #12112A"] [style*="background: #FFFFFF"]{background:#12112A !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(255,255,255,0.4)"]{background:rgba(255,255,255,0.06) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(255,255,255,0.5)"]{background:rgba(255,255,255,0.06) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(255,255,255,0.6)"]{background:rgba(255,255,255,0.06) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(255,255,255,0.7)"]{background:rgba(255,255,255,0.06) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(255,255,255,0.8)"]{background:rgba(255,255,255,0.06) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(255,255,255,0.9)"]{background:rgba(255,255,255,0.06) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18,17,42,0.04)"]{background:rgba(255,255,255,0.08) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18, 17, 42, 0.04)"]{background:rgba(255,255,255,0.08) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgba(18,17,42,0.04)"]{border-color:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18,17,42,0.06)"]{background:rgba(255,255,255,0.10) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18, 17, 42, 0.06)"]{background:rgba(255,255,255,0.10) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgba(18,17,42,0.06)"]{border-color:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18,17,42,0.08)"]{background:rgba(255,255,255,0.12) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18, 17, 42, 0.08)"]{background:rgba(255,255,255,0.12) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgba(18,17,42,0.08)"]{border-color:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18,17,42,0.1)"]{background:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18, 17, 42, 0.1)"]{background:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgba(18,17,42,0.1)"]{border-color:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18,17,42,0.12)"]{background:rgba(255,255,255,0.16) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18, 17, 42, 0.12)"]{background:rgba(255,255,255,0.16) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgba(18,17,42,0.12)"]{border-color:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18,17,42,0.14)"]{background:rgba(255,255,255,0.16) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18, 17, 42, 0.14)"]{background:rgba(255,255,255,0.16) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgba(18,17,42,0.14)"]{border-color:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18,17,42,0.16)"]{background:rgba(255,255,255,0.16) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18, 17, 42, 0.16)"]{background:rgba(255,255,255,0.16) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgba(18,17,42,0.16)"]{border-color:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgba(18,17,42,0.3)"]{border-color:rgba(255,255,255,0.35) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid #12112A"]{border-color:#ECECF6 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[stroke="#12112A"]{stroke:#ECECF6}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[fill="#12112A"]{fill:#ECECF6}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[stroke="#5A5A75"]{stroke:#A2A2BC}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[fill="#5A5A75"]{fill:#A2A2BC}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[fill="#ECEDF3"]{fill:#0E0D20}
+.ka-root[data-theme="dark"] .ka-in{background:rgba(255,255,255,0.06) !important;color:#ECECF6 !important}
+.ka-root[data-theme="dark"] .ka-in:focus{background:rgba(255,255,255,0.08) !important;box-shadow:0 0 0 4px rgba(157,178,255,0.2)}
+.ka-root[data-theme="dark"] .ka-in:hover{background:rgba(255,255,255,0.08) !important}
+.ka-root[data-theme="dark"] .ka-check{accent-color:#ECECF6}
+.ka-root[data-theme="dark"] .ka-lsh{background:#ECECF6}
+.ka-root[data-theme="dark"] .ka-redir-screen{background:#0E0D20}
+.ka-root[data-theme="dark"] .ka-msg{color:#A2A2BC}
+.ka-root[data-theme="dark"] .ka-redir{background:#ECECF6}
+.ka-root[data-theme="dark"] [style*="radial-gradient"][style*="rgba(255,255,255"]{background:none !important}
+.ka-root[data-theme="dark"] [style*="radial-gradient"][style*="rgba(255,255,255,0.85) 0%"]{background:radial-gradient(ellipse 70% 60% at 40% 45%, rgba(47,85,212,0.2) 0%, rgba(47,85,212,0) 70%) !important}
+.ka-root[data-theme="dark"] [style*="rgba(18,17,42,0) 55%"]{background:radial-gradient(ellipse 120% 90% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 100%) !important}
+/* the same rules in the spelling the browser uses for inline styles */
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: rgb(18, 17, 42)"]{color:#ECECF6 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: rgb(90, 90, 117)"]{color:#A2A2BC !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: rgb(138, 138, 160)"]{color:#76768F !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: rgb(74, 74, 100)"]{color:#C7C7DB !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: rgb(47, 85, 212)"]{color:#9DB2FF !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: rgb(18, 122, 74)"]{color:#5ADBA0 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: rgb(179, 38, 30)"]{color:#FF8F86 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: rgb(124, 124, 148)"]{color:#8A8AA0 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: rgb(15, 107, 67)"]{color:#5ADBA0 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="color: rgb(154, 154, 176)"]{color:#76768F !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgb(236, 237, 243)"]{background:#0E0D20 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgb(255, 255, 255)"]{background:#262547 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgb(244, 244, 250)"]{background:#1B1A34 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgb(247, 247, 251)"]{background:#17162F !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgb(18, 17, 42)"]{background:#ECECF6 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgb(18, 122, 74)"]{background:#5ADBA0 !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgb(138, 138, 160)"]{background:#76768F !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgb(226, 245, 235)"]{background:rgba(30,158,98,0.16) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgb(251, 240, 220)"]{background:rgba(245,192,74,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgb(253, 236, 234)"]{background:rgba(255,120,110,0.12) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgb(18, 17, 42)"][style*="color: rgb(255, 255, 255)"]{color:#12112A !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgb(18, 17, 42)"] [style*="background: rgb(255, 255, 255)"]{background:#12112A !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(255, 255, 255, 0.4)"]{background:rgba(255,255,255,0.06) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(255, 255, 255, 0.5)"]{background:rgba(255,255,255,0.06) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(255, 255, 255, 0.6)"]{background:rgba(255,255,255,0.06) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(255, 255, 255, 0.7)"]{background:rgba(255,255,255,0.06) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(255, 255, 255, 0.8)"]{background:rgba(255,255,255,0.06) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(255, 255, 255, 0.9)"]{background:rgba(255,255,255,0.06) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18, 17, 42, 0.04)"]{background:rgba(255,255,255,0.08) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgba(18, 17, 42, 0.04)"]{border-color:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18, 17, 42, 0.06)"]{background:rgba(255,255,255,0.10) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgba(18, 17, 42, 0.06)"]{border-color:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18, 17, 42, 0.08)"]{background:rgba(255,255,255,0.12) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgba(18, 17, 42, 0.08)"]{border-color:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18, 17, 42, 0.1)"]{background:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgba(18, 17, 42, 0.1)"]{border-color:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18, 17, 42, 0.12)"]{background:rgba(255,255,255,0.16) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgba(18, 17, 42, 0.12)"]{border-color:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18, 17, 42, 0.14)"]{background:rgba(255,255,255,0.16) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgba(18, 17, 42, 0.14)"]{border-color:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="background: rgba(18, 17, 42, 0.16)"]{background:rgba(255,255,255,0.16) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgba(18, 17, 42, 0.16)"]{border-color:rgba(255,255,255,0.14) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgba(18, 17, 42, 0.3)"]{border-color:rgba(255,255,255,0.35) !important}
+:is(.ka-root[data-theme="dark"], .ka-root[data-theme="dark"] *)[style*="solid rgb(18, 17, 42)"]{border-color:#ECECF6 !important}
+.ka-root[data-theme="dark"] [style*="radial-gradient"][style*="rgba(255, 255, 255,"]{background:none !important}
+.ka-root[data-theme="dark"] [style*="radial-gradient"][style*="rgba(255, 255, 255, 0.85) 0%"]{background:radial-gradient(ellipse 70% 60% at 40% 45%, rgba(47,85,212,0.2) 0%, rgba(47,85,212,0) 70%) !important}
+.ka-root[data-theme="dark"] [style*="rgba(18, 17, 42, 0) 55%"]{background:radial-gradient(ellipse 120% 90% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 100%) !important}
+.ka-theme{position:absolute;top:20px;right:20px;z-index:5;width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:#5A5A75;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s,transform 0.3s}
+.ka-theme:hover{background:rgba(18,17,42,0.06);transform:rotate(-15deg)}
+.ka-root[data-theme="dark"] .ka-theme{color:#A2A2BC}
+.ka-root[data-theme="dark"] .ka-theme:hover{background:rgba(255,255,255,0.08)}
+

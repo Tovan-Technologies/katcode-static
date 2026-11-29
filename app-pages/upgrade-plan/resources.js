@@ -1,0 +1,1 @@
+window.__resources = {"https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js":"../assets/5c8b80a0-73f8-47d3-8a7b-bcf82bc7e9b5.js","https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js":"../assets/219ef397-19d5-4e7d-bd41-0e2e2a90bb33.js"};

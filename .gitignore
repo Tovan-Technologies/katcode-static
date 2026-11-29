@@ -1,2 +1,11 @@
 node_modules/
-/main.css
+_src/
+_site/
+
+*.bak
+*.bak.*
+.katcode-backups/
+
+.env
+.env.*
+!.env.example

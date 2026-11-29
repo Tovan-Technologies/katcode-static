@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="./resources.js"></script>
+<meta charset="utf-8">
+<title>KATCODE: Decisions quiz</title>
+<script src="../assets/4f75c5b7-6c10-4dc3-8551-ae83ba4a0d1f.js"></script>
+<link rel="stylesheet" href="./fonts.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+
+
+</helmet>
+<div class="db-root qz-page" data-theme="{{ themeNow }}" sc-camel-on-key-down="{{ keys }}" tabindex="-1"><header class="qz-top"><div class="qz-lead"><sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}"><span class="qz-mark2" aria-hidden="true"><svg sc-camel-view-box="3 25 31 32" width="24" height="25" aria-hidden="true" fill="currentColor"><path d="M18.8722 26.0918C27.0338 26.092 33.6497 33.2208 33.6497 42.0143C33.6496 45.4019 32.6664 48.5413 30.9924 51.1224C30.688 50.7157 30.35 50.3047 29.9696 49.8904L29.9436 49.8612L29.9134 49.8366L29.3474 49.3964C28.7693 48.9652 28.1589 48.5611 27.5579 48.1655C26.7487 47.6329 25.9554 47.1141 25.2273 46.5403C23.8666 45.4681 22.7958 44.2498 22.3713 42.5284L22.2953 42.1767C22.2707 42.0459 22.2196 41.9308 22.1611 41.8317C22.1833 41.8342 22.2062 41.8358 22.2287 41.8384C22.587 41.8811 22.9572 41.9368 23.3056 41.9885C23.6473 42.0392 23.9775 42.0876 24.2357 42.1106L24.3804 42.124L24.5104 42.0568C25.2306 41.6846 25.7423 41.2816 26.1595 40.7721C26.5683 40.2727 26.866 39.6932 27.1833 39.0182L27.3904 38.5791L27.0189 38.2935C26.3343 37.7655 25.9237 37.3023 25.6383 36.8811C25.3479 36.4525 25.1762 36.0539 24.9609 35.5908C24.7473 35.1313 24.5007 34.6326 24.0755 34.1046C23.7015 33.6402 23.2022 33.1703 22.4888 32.6709C22.5299 32.3844 22.5814 32.0167 22.597 31.6942C22.6094 31.4384 22.6049 31.1561 22.5513 30.8912C22.4977 30.6271 22.3839 30.3272 22.1403 30.106L21.8968 29.8842L21.6003 30.0108C21.379 30.1054 21.1589 30.2992 20.9781 30.4711C20.7828 30.657 20.5614 30.8894 20.3393 31.1219C20.1364 31.3342 19.926 31.5505 19.714 31.7558C19.7237 31.034 19.7578 30.3027 19.7857 29.5572L19.8294 28.3744L18.9399 29.07C18.3755 29.5112 16.5852 31.207 14.8967 32.8871C14.0461 33.7334 13.2094 34.5876 12.5526 35.2929C12.2247 35.6451 11.9369 35.9645 11.714 36.2293C11.5042 36.4784 11.3136 36.7221 11.2166 36.9091C9.69119 39.8636 9.20049 42.5742 9.3584 45.3005C9.5135 47.9757 10.2927 50.6455 11.2749 53.5372V55.6731C6.97291 52.8896 4.09381 47.8145 4.09375 42.0143C4.09375 33.2206 10.7105 26.0918 18.8722 26.0918Z"></path></svg></span></sc-if><sc-if value="{{ free }}" hint-placeholder-val="{{ true }}"><a href="./Assessments.dc.html" sc-camel-on-click="{{ guardLeave }}" class="qz-back"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg><span>Assessments</span></a></sc-if></div><div class="qz-title"><span>Decisions quiz</span><em>{{ topSub }}</em></div><sc-if value="{{ notIntro }}" hint-placeholder-val="{{ true }}"><nav class="qz-prog" aria-label="Questions"><sc-for list="{{ segs }}" as="g" hint-placeholder-count="5"><button type="button" sc-camel-on-click="{{ g.jump }}" aria-label="{{ g.al }}" aria-current="{{ g.cur }}" aria-disabled="{{ g.dis }}" data-state="{{ g.st }}" data-view="{{ g.view }}" class="qz-seg"><span></span></button></sc-for></nav></sc-if><sc-if value="{{ inIntro }}" hint-placeholder-val="{{ false }}"><span></span></sc-if><div class="qz-right"><sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}"><span class="qz-time" role="timer" data-low="{{ timeLow }}" aria-label="{{ timeSr }}"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M9 2h6"></path></svg><span>{{ timeText }}</span></span><button type="button" sc-camel-on-click="{{ askSubmit }}" class="qz-submit">Submit</button></sc-if></div></header><main class="qz-main"><sc-if value="{{ inIntro }}" hint-placeholder-val="{{ false }}"><section class="qz-card qz-intro" aria-labelledby="qz-it"><span class="qz-ik">Topic 1: Decisions</span><h1 id="qz-it" class="qz-q">Decisions quiz</h1><p class="qz-ip">Five questions on if, else and comparing values.</p><ul class="qz-rules"><li><strong>5 questions, 8 minutes</strong><span>The timer starts when you press Start quiz.</span></li><li><strong>Stay on this page until you submit</strong><span>Leaving the quiz tab is recorded. The third time, your quiz is submitted as it is.</span></li><li><strong>The timer submits for you</strong><span>When time runs out, what you have answered is marked. Questions with no answer count as wrong.</span></li><li><strong>Look back, but no changes</strong><span>You can open an answered question again to read why, but you cannot change it.</span></li></ul><div class="qz-ibtns"><button type="button" sc-camel-on-click="{{ start }}" class="qz-primary">Start quiz</button><a href="./Assessments.dc.html" class="qz-btn2 qz-ilink">Not now</a></div></section></sc-if><sc-if value="{{ inQuiz }}" hint-placeholder-val="{{ true }}"><section class="qz-card" aria-labelledby="qz-q"><div class="qz-qhead"><span class="qz-count">Question {{ qn }} of 5</span><span class="qz-type">{{ qtype }}</span><sc-if value="{{ reviewing }}" hint-placeholder-val="{{ false }}"><span class="qz-look">Looking back</span></sc-if></div><h1 id="qz-q" class="qz-q">{{ qtext }}</h1><sc-if value="{{ on1 }}" hint-placeholder-val="{{ true }}"><div role="radiogroup" aria-labelledby="qz-q" class="qz-choices qz-shapes"><button type="button" role="radio" aria-checked="{{ q1_c0 }}" sc-camel-on-click="{{ q1_p0 }}" class="qz-choice" data-state="{{ q1_s0 }}"><span class="qz-key" aria-hidden="true">1</span><svg sc-camel-view-box="0 0 40 40" width="40" height="40" aria-hidden="true" class="qz-art"><circle cx="20" cy="20" r="14"></circle></svg><span class="qz-clab">Circle</span><span class="qz-mark" aria-hidden="true">{{ q1_m0 }}</span></button><button type="button" role="radio" aria-checked="{{ q1_c1 }}" sc-camel-on-click="{{ q1_p1 }}" class="qz-choice" data-state="{{ q1_s1 }}"><span class="qz-key" aria-hidden="true">2</span><svg sc-camel-view-box="0 0 40 40" width="40" height="40" aria-hidden="true" class="qz-art"><rect x="4" y="11" width="32" height="18" rx="4"></rect></svg><span class="qz-clab">Rectangle</span><span class="qz-mark" aria-hidden="true">{{ q1_m1 }}</span></button><button type="button" role="radio" aria-checked="{{ q1_c2 }}" sc-camel-on-click="{{ q1_p2 }}" class="qz-choice" data-state="{{ q1_s2 }}"><span class="qz-key" aria-hidden="true">3</span><svg sc-camel-view-box="0 0 40 40" width="40" height="40" aria-hidden="true" class="qz-art"><path d="M20 4 L36 20 L20 36 L4 20 Z"></path></svg><span class="qz-clab">Diamond</span><span class="qz-mark" aria-hidden="true">{{ q1_m2 }}</span></button><button type="button" role="radio" aria-checked="{{ q1_c3 }}" sc-camel-on-click="{{ q1_p3 }}" class="qz-choice" data-state="{{ q1_s3 }}"><span class="qz-key" aria-hidden="true">4</span><svg sc-camel-view-box="0 0 40 40" width="40" height="40" aria-hidden="true" class="qz-art"><path d="M8 28 V12 H30" fill="none" stroke-dasharray="4 3"></path><path d="M25 7 L31 12 L25 17" fill="none"></path></svg><span class="qz-clab">Arrow pointing back</span><span class="qz-mark" aria-hidden="true">{{ q1_m3 }}</span></button></div></sc-if><sc-if value="{{ on2 }}" hint-placeholder-val="{{ false }}"><div class="qz-code"><div class="qz-codebar"><span></span><span></span><span></span><em>Result.java</em></div><pre><span style="color: #569CD6">double</span> <span style="color: #9CDCFE">avg</span><span style="color: #D4D4D4"> = </span><span style="color: #B5CEA8">50.0</span><span style="color: #D4D4D4">;</span>
+<span style="color: #C586C0">if</span><span style="color: #D4D4D4"> (</span><span style="color: #9CDCFE">avg</span><span style="color: #D4D4D4"> &gt; </span><span style="color: #B5CEA8">50</span><span style="color: #D4D4D4">) {</span>
+    <span style="color: #4EC9B0">System</span><span style="color: #D4D4D4">.</span><span style="color: #9CDCFE">out</span><span style="color: #D4D4D4">.</span><span style="color: #DCDCAA">println</span><span style="color: #D4D4D4">(</span><span style="color: #CE9178">"Pass"</span><span style="color: #D4D4D4">);</span>
+<span style="color: #D4D4D4">} </span><span style="color: #C586C0">else</span><span style="color: #D4D4D4"> {</span>
+    <span style="color: #4EC9B0">System</span><span style="color: #D4D4D4">.</span><span style="color: #9CDCFE">out</span><span style="color: #D4D4D4">.</span><span style="color: #DCDCAA">println</span><span style="color: #D4D4D4">(</span><span style="color: #CE9178">"Fail"</span><span style="color: #D4D4D4">);</span>
+<span style="color: #D4D4D4">}</span></pre></div><div role="radiogroup" aria-labelledby="qz-q" class="qz-choices"><button type="button" role="radio" aria-checked="{{ q2_c0 }}" sc-camel-on-click="{{ q2_p0 }}" class="qz-choice" data-state="{{ q2_s0 }}"><span class="qz-key" aria-hidden="true">1</span><span class="qz-clab">Pass</span><span class="qz-mark" aria-hidden="true">{{ q2_m0 }}</span></button><button type="button" role="radio" aria-checked="{{ q2_c1 }}" sc-camel-on-click="{{ q2_p1 }}" class="qz-choice" data-state="{{ q2_s1 }}"><span class="qz-key" aria-hidden="true">2</span><span class="qz-clab">Fail</span><span class="qz-mark" aria-hidden="true">{{ q2_m1 }}</span></button><button type="button" role="radio" aria-checked="{{ q2_c2 }}" sc-camel-on-click="{{ q2_p2 }}" class="qz-choice" data-state="{{ q2_s2 }}"><span class="qz-key" aria-hidden="true">3</span><span class="qz-clab">Nothing is printed</span><span class="qz-mark" aria-hidden="true">{{ q2_m2 }}</span></button><button type="button" role="radio" aria-checked="{{ q2_c3 }}" sc-camel-on-click="{{ q2_p3 }}" class="qz-choice" data-state="{{ q2_s3 }}"><span class="qz-key" aria-hidden="true">4</span><span class="qz-clab">An error</span><span class="qz-mark" aria-hidden="true">{{ q2_m3 }}</span></button></div></sc-if><sc-if value="{{ on3 }}" hint-placeholder-val="{{ false }}"><div class="qz-flowwrap"><svg sc-camel-view-box="0 0 520 400" class="qz-flow" aria-hidden="true"><g class="qz-edge"><path d="M260 50 V78 M260 118 V140 M260 212 V234 M165 274 H110 V350 M355 274 H410 V350"></path><path d="M255 72 L260 78 L265 72 M255 134 L260 140 L265 134 M255 228 L260 234 L265 228 M105 344 L110 350 L115 344 M405 344 L410 350 L415 344"></path></g><text x="152" y="266" class="qz-yn" text-anchor="end">yes</text><text x="368" y="266" class="qz-yn">no</text><g class="qz-node" data-state="{{ fl_start }}"><ellipse cx="260" cy="30" rx="55" ry="20"></ellipse><text x="260" y="35" text-anchor="middle">START</text></g><g class="qz-node" data-state="{{ fl_read }}"><rect x="175" y="78" width="170" height="40" rx="7"></rect><text x="260" y="103" text-anchor="middle">Read marks</text></g><g class="qz-node" data-state="{{ fl_avg }}"><path d="M260 140 L355 176 L260 212 L165 176 Z"></path><text x="260" y="181" text-anchor="middle">Work out average</text></g><g class="qz-node" data-state="{{ fl_dec }}"><path d="M260 234 L355 274 L260 314 L165 274 Z"></path><text x="260" y="279" text-anchor="middle">Average ≥ 50?</text></g><g class="qz-node" data-state="{{ fl_pass }}"><rect x="35" y="350" width="150" height="40" rx="7"></rect><text x="110" y="375" text-anchor="middle">Print Pass</text></g><g class="qz-node" data-state="{{ fl_fail }}"><rect x="335" y="350" width="150" height="40" rx="7"></rect><text x="410" y="375" text-anchor="middle">Print Fail</text></g></svg><button type="button" class="qz-hit" sc-camel-on-click="{{ flp_read }}" aria-pressed="{{ fla_read }}" aria-label="Read marks" style="left: 32.50%; top: 18.00%; width: 35.00%; height: 13.00%"></button><button type="button" class="qz-hit" sc-camel-on-click="{{ flp_avg }}" aria-pressed="{{ fla_avg }}" aria-label="Work out average" style="left: 30.58%; top: 33.50%; width: 38.85%; height: 21.00%"></button><button type="button" class="qz-hit" sc-camel-on-click="{{ flp_dec }}" aria-pressed="{{ fla_dec }}" aria-label="Average at least 50?" style="left: 30.58%; top: 57.00%; width: 38.85%; height: 23.00%"></button><button type="button" class="qz-hit" sc-camel-on-click="{{ flp_pass }}" aria-pressed="{{ fla_pass }}" aria-label="Print Pass" style="left: 5.58%; top: 86.00%; width: 31.15%; height: 13.00%"></button><button type="button" class="qz-hit" sc-camel-on-click="{{ flp_fail }}" aria-pressed="{{ fla_fail }}" aria-label="Print Fail" style="left: 63.27%; top: 86.00%; width: 31.15%; height: 13.00%"></button></div></sc-if><sc-if value="{{ on4 }}" hint-placeholder-val="{{ false }}"><div class="qz-order"><ol class="qz-slots" aria-label="Your order"><sc-for list="{{ slots }}" as="s" hint-placeholder-count="4"><li><span class="qz-num">{{ s.n }}</span><button type="button" sc-camel-on-click="{{ s.pick }}" class="qz-slot" data-state="{{ s.st }}" aria-label="{{ s.al }}">{{ s.t }}</button></li></sc-for></ol><div class="qz-pool" role="group" aria-label="Steps to place"><sc-for list="{{ pool }}" as="p" hint-placeholder-count="4"><button type="button" sc-camel-on-click="{{ p.pick }}" class="qz-tile" data-used="{{ p.used }}" aria-disabled="{{ p.used }}">{{ p.t }}</button></sc-for></div></div></sc-if><sc-if value="{{ on5 }}" hint-placeholder-val="{{ false }}"><div class="qz-code"><div class="qz-codebar"><span></span><span></span><span></span><em>Result.java</em></div><pre><span style="color: #C586C0">if</span><span style="color: #D4D4D4"> (</span><span style="color: #9CDCFE">avg</span><span style="color: #D4D4D4"> </span><span class="qz-blank" style="color: {{ blankC }}; background: {{ blankBg }}">{{ blankText }}</span><span style="color: #D4D4D4"> </span><span style="color: #B5CEA8">50</span><span style="color: #D4D4D4">) {</span>
+    <span style="color: #4EC9B0">System</span><span style="color: #D4D4D4">.</span><span style="color: #9CDCFE">out</span><span style="color: #D4D4D4">.</span><span style="color: #DCDCAA">println</span><span style="color: #D4D4D4">(</span><span style="color: #CE9178">"Pass"</span><span style="color: #D4D4D4">);</span>
+<span style="color: #D4D4D4">}</span></pre></div><div role="radiogroup" aria-labelledby="qz-q" class="qz-chips"><button type="button" role="radio" aria-checked="{{ q5_c0 }}" sc-camel-on-click="{{ q5_p0 }}" class="qz-chip" data-state="{{ q5_s0 }}">&gt;</button><button type="button" role="radio" aria-checked="{{ q5_c1 }}" sc-camel-on-click="{{ q5_p1 }}" class="qz-chip" data-state="{{ q5_s1 }}">&gt;=</button><button type="button" role="radio" aria-checked="{{ q5_c2 }}" sc-camel-on-click="{{ q5_p2 }}" class="qz-chip" data-state="{{ q5_s2 }}">==</button><button type="button" role="radio" aria-checked="{{ q5_c3 }}" sc-camel-on-click="{{ q5_p3 }}" class="qz-chip" data-state="{{ q5_s3 }}">&lt;</button></div></sc-if></section></sc-if><sc-if value="{{ inResults }}" hint-placeholder-val="{{ false }}"><section class="qz-card qz-res" aria-labelledby="qz-rt"><div class="qz-ring"><svg sc-camel-view-box="0 0 128 128" width="128" height="128" aria-hidden="true"><circle cx="64" cy="64" r="54" class="qz-rtrack"></circle><circle cx="64" cy="64" r="54" class="qz-rfill" stroke-dasharray="339.3" style="stroke-dashoffset: {{ ringOff }}; stroke: {{ ringC }}"></circle></svg><span><strong>{{ score }}</strong>of 5</span></div><sc-if value="{{ hasHow }}" hint-placeholder-val="{{ false }}"><p class="qz-how">{{ howText }}</p></sc-if><h1 id="qz-rt" class="qz-q" style="text-align: center">{{ resHead }}</h1><p class="qz-rsub">{{ resSub }}</p><ol class="qz-review"><sc-for list="{{ review }}" as="r" hint-placeholder-count="5"><li data-ok="{{ r.ok }}"><span class="qz-rmark" aria-hidden="true">{{ r.m }}</span><span style="flex: 1; min-width: 0"><strong>{{ r.q }}</strong><em>{{ r.a }}</em></span><span class="qz-sr">{{ r.sr }}</span></li></sc-for></ol><div class="qz-ractions"><sc-if value="{{ anyWrong }}" hint-placeholder-val="{{ true }}"><button type="button" sc-camel-on-click="{{ retryWrong }}" class="qz-btn2">Retry the ones I missed</button></sc-if><button type="button" sc-camel-on-click="{{ restart }}" class="qz-btn2">Start again</button><a href="./Assessments.dc.html" class="qz-primary" style="text-decoration: none">Back to Assessments</a></div></section></sc-if></main><sc-if value="{{ inQuiz }}" hint-placeholder-val="{{ true }}"><footer class="qz-foot" data-state="{{ fState }}"><div class="qz-footin"><div class="qz-fb" role="status" aria-live="polite"><sc-if value="{{ showFb }}" hint-placeholder-val="{{ false }}"><span class="qz-fbic" aria-hidden="true">{{ fbIcon }}</span><span style="display: flex; flex-direction: column; gap: 4px"><strong>{{ fbHead }}</strong><span>{{ fbText }}</span></span></sc-if><sc-if value="{{ noFb }}" hint-placeholder-val="{{ true }}"><span class="qz-hint">{{ hintText }}</span></sc-if></div><div class="qz-btns"><sc-if value="{{ canPrev }}" hint-placeholder-val="{{ false }}"><button type="button" sc-camel-on-click="{{ prev }}" class="qz-btn2 qz-prev">Previous</button></sc-if><button type="button" sc-camel-on-click="{{ primary }}" aria-disabled="{{ primDis }}" class="qz-primary">{{ primText }}</button></div></div></footer></sc-if><sc-if value="{{ exitShow }}" hint-placeholder-val="{{ false }}"><div class="qz-scrim" sc-camel-on-click="{{ stay }}" aria-hidden="true"></div><div class="qz-modal" role="alertdialog" aria-modal="true" aria-labelledby="qz-et" aria-describedby="qz-ed"><h2 id="qz-et">Leave the quiz?</h2><p id="qz-ed">Your answers so far will not be saved.</p><div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap"><button type="button" id="qz-stay" sc-camel-on-click="{{ stay }}" class="qz-btn2">Keep going</button><a href="./Assessments.dc.html" class="qz-danger">Leave quiz</a></div></div></sc-if><sc-if value="{{ askShow }}" hint-placeholder-val="{{ false }}"><div class="qz-scrim" sc-camel-on-click="{{ keepGoing }}" aria-hidden="true"></div><div class="qz-modal" role="alertdialog" aria-modal="true" aria-labelledby="qz-st" aria-describedby="qz-sd"><h2 id="qz-st">Submit your quiz?</h2><p id="qz-sd">{{ askText }}</p><div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap"><button type="button" id="qz-keep" sc-camel-on-click="{{ keepGoing }}" class="qz-btn2">Keep going</button><button type="button" sc-camel-on-click="{{ doSubmit }}" class="qz-primary">Submit</button></div></div></sc-if><sc-if value="{{ warnShow }}" hint-placeholder-val="{{ false }}"><div class="qz-scrim" aria-hidden="true"></div><div class="qz-modal" role="alertdialog" aria-modal="true" aria-labelledby="qz-wt" aria-describedby="qz-wd"><div class="qz-wic" aria-hidden="true">!</div><h2 id="qz-wt">You left the quiz</h2><p id="qz-wd">{{ warnText }}</p><div style="display: flex; justify-content: flex-end"><button type="button" sc-camel-on-click="{{ closeWarn }}" class="qz-primary">Back to the quiz</button></div></div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+// KATCODE quiz: one question at a time, check, learn why, move on
+const POOL = ['Print the result', 'Read the marks', 'Check if the average is 50 or more', 'Work out the average'];
+const Q = [
+  { type: 'Choose one', text: 'Which shape do you use for a step that asks a yes or no question?', kind: 'mcq', key: 'q1', opts: ['Circle', 'Rectangle', 'Diamond', 'Arrow pointing back'], answer: 2,
+    right: 'A diamond is a decision. Its answer picks which path runs next.', wrong: 'A yes or no question is a decision, and decisions use the diamond.', short: 'Diamond', hint: 'Choose an answer, or press 1 to 4.' },
+  { type: 'Predict the output', text: 'What does this program print?', kind: 'mcq', key: 'q2', opts: ['Pass', 'Fail', 'Nothing is printed', 'An error'], answer: 1,
+    right: '50 is not greater than 50, so the else path runs and prints Fail.', wrong: 'Look at the comparison: 50 is not greater than 50, so the else path runs and prints Fail.', short: 'Fail', hint: 'Choose an answer, or press 1 to 4.' },
+  { type: 'Spot the mistake', text: 'One step has the wrong shape. Tap it.', kind: 'flow', answer: 'avg',
+    right: '“Work out average” does something, so it is a process rectangle, not a diamond.', wrong: '“Work out average” does something rather than ask a question, so it should be a rectangle.', short: 'Work out average', hint: 'Tap the step you think is wrong.' },
+  { type: 'Put in order', text: 'Put the steps in the order the program runs them.', kind: 'order', answer: [1, 3, 2, 0],
+    right: 'Read, average, decide, then print. The decision needs the average first.', wrong: 'The program needs the marks before it can average them, and the average before it can decide.', short: 'Read, average, decide, print', hint: 'Tap the steps in the order they run. Tap a placed step to take it back.' },
+  { type: 'Fill the gap', text: 'Complete the condition so that an average of exactly 50 passes.', kind: 'chip', key: 'q5', opts: ['>', '>=', '==', '<'], answer: 1,
+    right: '>= includes 50 itself, so an average of 50 takes the yes path.', wrong: 'Only >= includes 50 itself. With that, an average of exactly 50 passes.', short: '>=', hint: 'Choose the operator that fits, or press 1 to 4.' }
+];
+const NODES = { read: 'Read marks', avg: 'Work out average', dec: 'Average ≥ 50?', pass: 'Print Pass', fail: 'Print Fail' };
+const RING = 2 * Math.PI * 54;
+// a started quiz is locked: no leaving until you submit, tab switches are counted, and the timer submits when it runs out
+const LIMIT = 8 * 60 * 1000, MAX_LEAVES = 3;
+const fresh = () => ({ startAt: 0, now: 0, leaves: 0, warn: false, ask: false, how: '', qi: 0, cur: 0, curChecked: false, checked: false, picks: [null, null, null, [], null], res: [null, null, null, null, null], ans: ['', '', '', '', ''], view: 'intro', retry: null, shown: false });
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let theme = 'light'; try { theme = localStorage.getItem('katcode-theme') || 'light'; } catch (e) {}
+    let sys = false; try { sys = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+    this.state = Object.assign(fresh(), { theme: theme, sys: sys, exit: false });
+    this.onVis = () => {
+      if (!document.hidden || !this.locked()) return;
+      const n = this.state.leaves + 1;
+      if (n >= MAX_LEAVES) this.submit('tabs'); else this.setState({ leaves: n, warn: true, ask: false });
+    };
+    this.onUnload = (e) => { if (this.locked()) { e.preventDefault(); e.returnValue = ''; } };
+    try { document.addEventListener('visibilitychange', this.onVis); window.addEventListener('beforeunload', this.onUnload); } catch (e) {}
+  }
+  componentWillUnmount() { clearTimeout(this.rT); clearInterval(this.iv); try { document.removeEventListener('visibilitychange', this.onVis); window.removeEventListener('beforeunload', this.onUnload); } catch (e) {} }
+  locked() { return this.state.view === 'quiz' && !this.state.retry; }
+  start() {
+    const now = Date.now();
+    this.setState(Object.assign(fresh(), { view: 'quiz', startAt: now, now: now }));
+    clearInterval(this.iv);
+    this.iv = setInterval(() => {
+      const st = this.state, t = Date.now();
+      if (st.view === 'quiz' && !st.retry && t - st.startAt >= LIMIT) this.submit('time'); else this.setState({ now: t });
+    }, 1000);
+  }
+  // mark a question the way Check does; one with no answer counts as wrong
+  grade(i, res, ans) {
+    const q = Q[i], p = this.state.picks[i];
+    const has = q.kind === 'order' ? p.length === 4 : p !== null;
+    if (!has) { res[i] = false; ans[i] = ''; return; }
+    const ok = q.kind === 'order' ? p.every((x, j) => x === q.answer[j]) : p === q.answer;
+    res[i] = ok;
+    ans[i] = q.kind === 'mcq' || q.kind === 'chip' ? q.opts[p] : q.kind === 'flow' ? NODES[p] : (ok ? q.short : 'A different order');
+  }
+  submit(how) {
+    const s = this.state, res = s.res.slice(), ans = s.ans.slice();
+    this.order().forEach((i) => { if (res[i] === null) this.grade(i, res, ans); });
+    clearInterval(this.iv);
+    this.setState({ view: 'results', how: how, res: res, ans: ans, checked: false, ask: false, warn: false, shown: false });
+    clearTimeout(this.rT); this.rT = setTimeout(() => this.setState({ shown: true }), 80);
+  }
+  answered() {
+    const s = this.state, q = Q[s.qi], p = s.picks[s.qi];
+    return q.kind === 'order' ? p.length === 4 : p !== null;
+  }
+  pick(val) {
+    const s = this.state; if (s.checked || s.view !== 'quiz') return;
+    const picks = s.picks.slice(); picks[s.qi] = val; this.setState({ picks: picks });
+  }
+  check() {
+    const s = this.state, q = Q[s.qi], p = s.picks[s.qi];
+    if (!this.answered()) return;
+    const ok = q.kind === 'order' ? p.every((x, i) => x === q.answer[i]) : p === q.answer;
+    const res = s.res.slice(); res[s.qi] = ok;
+    const ans = s.ans.slice();
+    ans[s.qi] = q.kind === 'mcq' || q.kind === 'chip' ? q.opts[p] : q.kind === 'flow' ? NODES[p] : (ok ? q.short : 'A different order');
+    this.setState({ checked: true, res: res, ans: ans, curChecked: s.qi === s.cur ? true : s.curChecked });
+    // on a phone the feedback bar covers the bottom of the screen: scroll so every option stays visible above it
+    try { if (window.innerWidth <= 720) setTimeout(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }), 60); } catch (e) {}
+  }
+  // you can look back at answered questions; answers stay locked. Moving on from the question you are on works as before.
+  order() { return this.state.retry || [0, 1, 2, 3, 4]; }
+  goTo(i) {
+    const s = this.state, o = this.order();
+    if (s.view !== 'quiz' || o.indexOf(i) < 0) return;
+    const keep = s.qi === s.cur ? s.checked : s.curChecked;
+    if (i === s.cur) { this.setState({ qi: s.cur, checked: keep, curChecked: keep }); return; }
+    if (o.indexOf(i) < o.indexOf(s.cur)) this.setState({ qi: i, checked: true, curChecked: keep });
+  }
+  prev() { const o = this.order(), at = o.indexOf(this.state.qi); if (at > 0) this.goTo(o[at - 1]); }
+  next() {
+    const s = this.state;
+    const order = this.order();
+    const at = order.indexOf(s.qi);
+    if (s.qi !== s.cur) { this.goTo(order[at + 1]); return; }
+    if (at < order.length - 1) { this.setState({ qi: order[at + 1], cur: order[at + 1], checked: false, curChecked: false }); return; }
+    if (!s.retry) { this.submit('you'); return; }
+    this.setState({ view: 'results', how: '', checked: false, shown: false });
+    clearTimeout(this.rT); this.rT = setTimeout(() => this.setState({ shown: true }), 80);
+  }
+  renderVals() {
+    const s = this.state, v = {}, q = Q[s.qi], p = s.picks[s.qi];
+    const dark = s.theme === 'dark' || (s.theme === 'system' && s.sys);
+    v.themeNow = dark ? 'dark' : 'light';
+    v.inQuiz = s.view === 'quiz'; v.inResults = s.view === 'results'; v.inIntro = s.view === 'intro'; v.notIntro = !v.inIntro;
+    const locked = this.locked(); v.locked = locked; v.free = !locked;
+    const left = Math.max(0, LIMIT - (s.now - s.startAt)), mm = Math.floor(left / 60000), ss = Math.floor(left / 1000) % 60;
+    v.timeText = locked ? mm + ':' + String(ss).padStart(2, '0') : ''; v.timeLow = left < 60000 ? 'true' : 'false';
+    v.timeSr = mm + ' minutes ' + ss + ' seconds left';
+    v.start = () => this.start();
+    const unans = this.order().filter((i) => s.res[i] === null && !(i === s.qi ? this.answered() : (Q[i].kind === 'order' ? s.picks[i].length === 4 : s.picks[i] !== null))).length;
+    v.askSubmit = () => { this.setState({ ask: true }); setTimeout(() => { const el = document.getElementById('qz-keep'); if (el) el.focus(); }, 40); };
+    v.askShow = s.ask; v.keepGoing = () => this.setState({ ask: false }); v.doSubmit = () => this.submit('you');
+    v.askText = unans ? (unans === 1 ? '1 question has no answer. It counts as wrong.' : unans + ' questions have no answer. They count as wrong.') : 'Every question has an answer. You cannot change them after this.';
+    v.warnShow = s.warn; v.closeWarn = () => this.setState({ warn: false });
+    v.warnText = 'Leaving the quiz is recorded: ' + s.leaves + ' of ' + MAX_LEAVES + '. If you leave ' + (MAX_LEAVES - s.leaves === 1 ? 'once more' : (MAX_LEAVES - s.leaves) + ' more times') + ', your quiz is submitted as it is.';
+    v.hasHow = s.how === 'time' || s.how === 'tabs';
+    v.howText = s.how === 'time' ? 'Time ran out, so your answers were submitted as they were.' : s.how === 'tabs' ? 'You left the quiz ' + MAX_LEAVES + ' times, so it was submitted as it was.' : '';
+    for (let i = 1; i <= 5; i++) v['on' + i] = v.inQuiz && s.qi === i - 1;
+    v.qn = String((s.retry ? s.retry.indexOf(s.qi) : s.qi) + 1).replace(/^0$/, '1'); v.qtext = q.text; v.qtype = q.type;
+    v.topSub = s.retry ? 'Retrying the ones you missed' : 'Topic 1: Decisions';
+    if (s.retry) v.qn = String(s.retry.indexOf(s.qi) + 1) + ' of ' + s.retry.length + ', question ' + (s.qi + 1);
+    const qord = this.order(), reviewing = v.inQuiz && s.qi !== s.cur;
+    const curDone = s.qi === s.cur ? s.checked : s.curChecked;
+    const pending = (i) => v.inQuiz && i === s.cur && !curDone;
+    v.reviewing = reviewing;
+    v.segs = Q.map((x, i) => {
+      const can = v.inQuiz && qord.indexOf(i) >= 0 && qord.indexOf(i) <= qord.indexOf(s.cur);
+      const st = pending(i) ? 'now' : s.res[i] === true ? 'right' : s.res[i] === false ? 'wrong' : '';
+      const how = st === 'right' ? ', correct' : st === 'wrong' ? ', not correct' : st === 'now' ? ', not answered yet' : '';
+      return { st: st, view: i === s.qi && v.inQuiz ? 'true' : 'false', cur: i === s.qi && v.inQuiz ? 'step' : 'false', dis: can ? 'false' : 'true',
+        al: 'Question ' + (i + 1) + how + (can ? (i === s.qi ? ', showing now' : '') : ', opens when you get there'), jump: () => this.goTo(i) };
+    });
+    v.qof = v.inQuiz ? (qord.indexOf(s.qi) + 1) + ' of ' + qord.length : '';
+    v.canPrev = v.inQuiz && qord.indexOf(s.qi) > 0;
+    v.prev = () => this.prev();
+    // links out of the quiz ask first once you have started
+    v.guardLeave = (e) => {
+      const st = this.state, started = st.view === 'quiz' && (st.cur > 0 || st.checked || st.picks.some((x) => x !== null && !(Array.isArray(x) && !x.length)));
+      if (started) { if (e && e.preventDefault) e.preventDefault(); v.askExit(); }
+    };
+    // multiple choice and operator chips
+    ['q1', 'q2', 'q5'].forEach((key) => {
+      const qi = { q1: 0, q2: 1, q5: 4 }[key], qq = Q[qi], pk = s.picks[qi], chk = s.checked && s.qi === qi;
+      qq.opts.forEach((o, i) => {
+        v[key + '_c' + i] = pk === i ? 'true' : 'false';
+        v[key + '_p' + i] = () => this.pick(i);
+        v[key + '_s' + i] = chk ? (i === qq.answer ? 'right' : i === pk ? 'wrong' : 'dim') : pk === i ? 'picked' : '';
+        v[key + '_m' + i] = chk && i === qq.answer ? '✓' : chk && i === pk ? '✕' : '';
+      });
+    });
+    const p5 = s.picks[4], c5 = s.checked && s.qi === 4;
+    v.blankText = p5 === null ? '___' : Q[4].opts[p5];
+    v.blankC = c5 ? '#F4F4FA' : p5 === null ? '#6E7681' : '#F4F4FA';
+    v.blankBg = c5 ? (s.res[4] ? '#1E9E62' : '#D23B32') : p5 === null ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.14)';
+    // spot the mistake
+    Object.keys(NODES).concat(['start']).forEach((k) => {
+      const chk = s.checked && s.qi === 2, pk = s.picks[2];
+      v['fl_' + k] = chk ? (k === Q[2].answer ? 'right' : k === pk ? 'wrong' : '') : pk === k ? 'picked' : '';
+      v['flp_' + k] = () => this.pick(k); v['fla_' + k] = pk === k ? 'true' : 'false';
+    });
+    // order
+    const ord = s.picks[3], chk4 = s.checked && s.qi === 3;
+    v.slots = [0, 1, 2, 3].map((i) => {
+      const it = ord[i];
+      return { n: String(i + 1), t: it === undefined ? 'Tap a step to place it here' : POOL[it], al: it === undefined ? 'Empty position ' + (i + 1) : 'Position ' + (i + 1) + ': ' + POOL[it] + '. Tap to take it back.',
+        st: it === undefined ? 'empty' : chk4 ? (it === Q[3].answer[i] ? 'right' : 'wrong') : 'filled',
+        pick: () => { if (this.state.checked || it === undefined) return; const picks = this.state.picks.slice(); picks[3] = ord.filter((x, j) => j !== i); this.setState({ picks: picks }); } };
+    });
+    v.pool = POOL.map((t, i) => ({ t: t, used: ord.indexOf(i) >= 0 ? 'true' : 'false',
+      pick: () => { if (this.state.checked || ord.indexOf(i) >= 0 || ord.length >= 4) return; const picks = this.state.picks.slice(); picks[3] = ord.concat([i]); this.setState({ picks: picks }); } }));
+    // footer: check, then what was right and why, then next
+    const ok = s.res[s.qi];
+    v.fState = s.checked ? (ok ? 'right' : 'wrong') : '';
+    v.showFb = s.checked; v.noFb = !s.checked;
+    v.fbIcon = ok ? '✓' : '✕'; v.fbHead = ok ? 'Correct.' : 'Not quite.'; v.fbText = s.checked ? (ok ? q.right : q.wrong) : '';
+    v.hintText = q.hint;
+    const order = s.retry || [0, 1, 2, 3, 4], last = order.indexOf(s.qi) === order.length - 1;
+    const nxt = order[order.indexOf(s.qi) + 1];
+    v.primText = reviewing ? (nxt === s.cur ? 'Back to question ' + (order.indexOf(s.cur) + 1) : 'Next question') : !s.checked ? 'Check' : last ? 'See results' : 'Next question';
+    const can = s.checked || this.answered();
+    v.primDis = can ? 'false' : 'true';
+    v.primary = () => { if (this.state.checked) this.next(); else this.check(); };
+    v.keys = (e) => {
+      if (!e || this.state.exit || this.state.ask || this.state.warn || this.state.view === 'intro') return;
+      if (e.key === 'Enter' && this.state.view === 'quiz' && e.target && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (this.state.checked) this.next(); else this.check(); }
+      const n = parseInt(e.key, 10);
+      if (n >= 1 && n <= 4 && (Q[this.state.qi].kind === 'mcq' || Q[this.state.qi].kind === 'chip')) this.pick(n - 1);
+      if (e.key === 'Escape') this.setState({ exit: false, ask: false, warn: false });
+    };
+    // results
+    const score = s.res.filter((x) => x === true).length;
+    v.score = String(score); v.ringOff = (RING * (1 - (s.shown ? score / 5 : 0))).toFixed(1);
+    v.ringC = score >= 4 ? '#1E9E62' : score >= 3 ? '#E6A01A' : '#D23B32';
+    v.resHead = score === 5 ? 'Perfect score.' : score >= 3 ? 'Nicely done.' : 'Worth another go.';
+    const miss = 5 - score;
+    v.resSub = score === 5 ? 'You know your decisions. Lesson 4 builds on this with decisions inside decisions.' : 'You got ' + score + ' of 5. ' + (miss === 1 ? 'The one you missed is' : 'The ' + miss + ' you missed are') + ' worth a quick look before Lesson 4.';
+    v.review = Q.map((x, i) => ({ q: x.text, ok: s.res[i] ? 'true' : 'false', m: s.res[i] ? '✓' : '✕', sr: s.res[i] ? 'Correct' : 'Incorrect',
+      a: s.res[i] ? 'You answered: ' + s.ans[i] : 'You answered: ' + (s.ans[i] || 'nothing') + '. Answer: ' + x.short }));
+    v.anyWrong = score < 5;
+    v.retryWrong = () => { const wrong = s.res.map((x, i) => (x ? -1 : i)).filter((i) => i >= 0); const picks = s.picks.slice(); wrong.forEach((i) => { picks[i] = i === 3 ? [] : null; }); this.setState({ view: 'quiz', retry: wrong, qi: wrong[0], cur: wrong[0], curChecked: false, checked: false, picks: picks }); };
+    v.restart = () => this.start();
+    v.askExit = () => { this.setState({ exit: true }); setTimeout(() => { const el = document.getElementById('qz-stay'); if (el) el.focus(); }, 40); };
+    v.stay = () => this.setState({ exit: false }); v.exitShow = s.exit;
+    return v;
+  }
+}
+
+</script>
+
+
+</body></html>
