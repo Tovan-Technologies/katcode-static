@@ -1,0 +1,185 @@
+<main class="kc5 contact5" id="main">
+    <div class="frame contact-grid">
+        <section class="contact-intro">
+            <h1>Contact us</h1>
+            <p class="intro">
+                Need help with learning, your account or a purchase? Tell us what’s on your mind.
+            </p>
+            <div class="contact-visual">
+                <svg aria-hidden="true" fill="none" viewbox="0 0 300 190">
+                    <rect
+                        fill="#e0e5ff"
+                        height="116"
+                        rx="18"
+                        stroke="#5269d5"
+                        stroke-width="2"
+                        width="182"
+                        x="48"
+                        y="45"></rect>
+                    <path
+                        d="M48 64l91 61 91-61"
+                        stroke="#5269d5"
+                        stroke-linejoin="round"
+                        stroke-width="2.5"></path>
+                    <path
+                        d="M48 144l63-45m119 45l-63-45"
+                        opacity=".65"
+                        stroke="#5269d5"
+                        stroke-width="2"></path>
+                    <rect
+                        fill="#f8f9ff"
+                        height="68"
+                        rx="16"
+                        stroke="#5269d5"
+                        stroke-width="2"
+                        width="126"
+                        x="126"
+                        y="12"></rect>
+                    <path
+                        d="M213 80v13l-16-13"
+                        fill="#f8f9ff"
+                        stroke="#5269d5"
+                        stroke-linejoin="round"
+                        stroke-width="2"></path>
+                    <path
+                        d="M146 34h83m-83 13h65m-65 13h40"
+                        opacity=".65"
+                        stroke="#5269d5"
+                        stroke-linecap="round"
+                        stroke-width="5"></path>
+                    <circle
+                        cx="57"
+                        cy="151"
+                        fill="#d8f1e4"
+                        r="25"
+                        stroke="#168653"
+                        stroke-width="2"></circle>
+                    <path
+                        d="M45 151l8 8 16-18"
+                        stroke="#168653"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3.5"></path>
+                </svg>
+            </div>
+            <div class="chat">
+                <span class="wa-icon">
+                    <svg
+                        aria-hidden="true"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        viewbox="0 0 24 24">
+                        <path
+                            d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.5A8.5 8.5 0 1 1 20.5 11.5Z"></path>
+                        <path
+                            d="M9 7.5c-.7-.4-1.3.7-1.3 1.4 0 2.7 3.7 6.2 6.2 6.2.9 0 1.7-.8 1.4-1.5l-2.1-1.1-.8 1c-1.7-.7-2.6-1.6-3.2-3.2l.9-.9Z"
+                            stroke-linejoin="round"></path>
+                    </svg>
+                </span>
+                <div>
+                    <h3>Chat on WhatsApp</h3>
+                    <p>Prefer to send a message directly?</p>
+                    <a
+                        class="button whatsapp"
+                        href="https://wa.me/27633839864"
+                        rel="noopener noreferrer"
+                        target="_blank">
+                        Open WhatsApp
+                    </a>
+                    <span class="phone">063 383 9864</span>
+                </div>
+            </div>
+            <p class="faq-note">
+                Looking for a quick answer?
+                <a class="inline-link" href="/faq">Browse the FAQ</a>
+                .
+            </p>
+        </section>
+        <section aria-labelledby="inquiry-heading" class="inquiry">
+            <h2 id="inquiry-heading">Send an enquiry</h2>
+            <p>Choose a topic and tell us how we can help.</p>
+            <form id="contact-form" method="post">
+                <div class="field-row">
+                    <div class="field">
+                        <label for="first">First name</label>
+                        <input
+                            autocomplete="given-name"
+                            id="first"
+                            maxlength="80"
+                            name="firstName"
+                            placeholder="First name"
+                            required="" />
+                    </div>
+                    <div class="field">
+                        <label for="last">Last name</label>
+                        <input
+                            autocomplete="family-name"
+                            id="last"
+                            maxlength="80"
+                            name="lastName"
+                            placeholder="Last name"
+                            required="" />
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input
+                        autocomplete="email"
+                        id="email"
+                        maxlength="254"
+                        name="email"
+                        placeholder="you@example.com"
+                        required=""
+                        type="email" />
+                </div>
+                <div class="field">
+                    <label for="topic">What can we help you with?</label>
+                    <select id="topic" name="topic" required="">
+                        <option value="">Select a topic</option>
+                        <option value="general">General enquiries</option>
+                        <option value="learning">Learning support</option>
+                        <option value="technical">Technical support</option>
+                        <option value="account">Account support</option>
+                        <option value="refunds">Billing &amp; refunds</option>
+                        <option value="privacy">Privacy &amp; legal</option>
+                        <option value="profile-report">Report a concern</option>
+                        <option value="partnerships">Partnerships</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="subject">Subject</label>
+                    <input
+                        id="subject"
+                        maxlength="150"
+                        name="subject"
+                        placeholder="A short summary of your enquiry"
+                        required="" />
+                </div>
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea
+                        id="message"
+                        maxlength="3000"
+                        name="message"
+                        placeholder="Tell us how we can help..."
+                        required=""></textarea>
+                    <small id="counter" style="text-align: right; color: var(--muted)">
+                        0 / 3000
+                    </small>
+                </div>
+                <p class="form-meta">
+                    Please do not include passwords or payment card details. We use your information
+                    to respond to your enquiry. See our
+                    <a class="textlink" href="/privacy">Privacy Policy</a>
+                    .
+                </p>
+                <button class="btn" type="submit" disabled>Send message</button>
+                <p class="form-meta" style="margin: 12px 0 0">
+                    Online enquiry delivery is not available yet. You can contact us on WhatsApp.
+                </p>
+                <p class="form-status" hidden="" id="form-status" role="status"></p>
+            </form>
+        </section>
+    </div>
+</main>

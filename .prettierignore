@@ -1,0 +1,39 @@
+node_modules/
+_src/
+_site/
+.build/
+.wrangler/
+.katcode-backups/
+app-pages/
+designer-pages/
+KATCODE.html
+**/*.bak
+**/*.bak.*
+**/*.recipe.json
+**/*.source.html
+**/*.source.js
+**/*.source.css
+**/assets/
+playwright-report/
+test-results/
+
+# Generated output
+_src/
+.build/
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Original designer source and private application designs
+designer-pages/
+app-pages/
+KATCODE.html
+
+# Backups and test output
+.katcode-backups/
+test-results/
+playwright-report/
+
+# Binary assets and third-party resources
+src/assets/

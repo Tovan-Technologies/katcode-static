@@ -1,0 +1,139 @@
+/* scroll reveals, where the browser can tie animation to scrolling */
+@supports (animation-timeline: view()) {
+    .kc-root [data-rv] {
+        animation: rvUp linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+    }
+    .kc-root [data-rv="video"] {
+        animation: rvTilt linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+    }
+    .kc-root [data-rv="left"] {
+        animation-name: rvLeft;
+    }
+    .kc-root [data-rv="right"] {
+        animation-name: rvRight;
+    }
+    .kc-root [data-rv="zoom"] {
+        animation-name: rvZoom;
+    }
+}
+@keyframes rvUp {
+    from {
+        opacity: 0;
+        transform: translateY(56px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes rvLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes rvRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes rvZoom {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes rvTilt {
+    from {
+        opacity: 0.4;
+        transform: perspective(1600px) rotateX(14deg) scale(0.92) translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@media (max-width: 1000px) {
+    .kc-vtop {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-bottom: 32px;
+    }
+    .kc-timeline {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 36px;
+    }
+    .kc-timeline::before {
+        display: none;
+    }
+}
+@media (max-width: 640px) {
+    .kv-chaps {
+        grid-auto-flow: row;
+        grid-template-columns: 1fr 1fr;
+    }
+    .kv-chap {
+        padding: 10px;
+    }
+    .kv-ct {
+        font-size: 13px;
+    }
+    .kv-frame {
+        border-radius: 14px;
+    }
+    .kv-live {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kc-root [data-rv] {
+        animation: none !important;
+    }
+    .kc-ltr,
+    .kc-timeline::before {
+        animation: none !important;
+    }
+}
+
+/* CSS-drawn markers, the same four shapes */
+.mkc {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #1e9e62;
+}
+.mkc[data-s="process"] {
+    border-radius: 3px;
+    height: 10px;
+    background: #2f55d4;
+}
+.mkc[data-s="decision"] {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    transform: rotate(45deg);
+    background: #e6a01a;
+    margin: 0 1px;
+}
+.mkc[data-s="end"] {
+    background: #d23b32;
+}

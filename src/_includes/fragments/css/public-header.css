@@ -1,461 +1,523 @@
 /* Shared public header — deliberately placed after page CSS in constructor. */
 .kc-public-shell {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 9990;
-  background: var(--kc-theme-header-bg);
-  color: var(--ink);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 9990;
+    background: var(--kc-theme-header-bg);
+    color: var(--ink);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .kc-public-shell[data-kc-public-shell].kc-header-hidden {
-  transform: translate3d(0, -110%, 0);
-  pointer-events: none;
+    transform: translate3d(0, -110%, 0);
+    pointer-events: none;
 }
 .kc-public-spacer {
-  height: 84px;
-  pointer-events: none;
+    height: 84px;
+    pointer-events: none;
 }
 .kc-public-shell .kc-head {
-  position: relative;
-  z-index: 1;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 32px;
-  height: 84px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 22px;
-  font-family: Geist, Arial, sans-serif;
-  box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    font-family: Geist, Arial, sans-serif;
+    box-sizing: border-box;
 }
 .kc-public-shell a {
-  color: inherit;
-  text-decoration: none;
+    color: inherit;
+    text-decoration: none;
 }
 .kc-public-shell .kc-logo {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    min-width: 0;
 }
 .kc-public-shell .kc-logo svg {
-  height: 30px;
-  width: 140px;
-  max-width: 100%;
-  display: block;
+    height: 30px;
+    width: 140px;
+    max-width: 100%;
+    display: block;
 }
 .kc-public-shell .kc-nav {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-size: 15px;
 }
 .kc-public-shell .kc-nav a:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 .kc-public-shell .kc-nav a[aria-current="page"] {
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
 }
 .kc-public-shell .kc-head .kc-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
 }
 /* Header links use private classes so page-specific button CSS cannot leak in. */
 .kc-public-shell .kc-icon {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
 }
 .kc-public-shell .kc-head .kc-header-cta,
 .kc-public-shell .kc-head .kc-login {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: auto;
-  height: 38px;
-  min-height: 38px;
-  max-height: 38px;
-  margin: 0;
-  font-family: Geist, Arial, sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: normal;
-  white-space: nowrap;
-  text-decoration: none;
-  vertical-align: middle;
-  user-select: none;
-  -webkit-user-select: none;
-  transform: none;
-  box-shadow: none;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: auto;
+    height: 38px;
+    min-height: 38px;
+    max-height: 38px;
+    margin: 0;
+    font-family: Geist, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: normal;
+    white-space: nowrap;
+    text-decoration: none;
+    vertical-align: middle;
+    user-select: none;
+    -webkit-user-select: none;
+    transform: none;
+    box-shadow: none;
 }
 .kc-public-shell .kc-head .kc-header-cta {
-  padding: 0 16px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: var(--btn);
-  color: var(--btn-ink) !important;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--btn);
+    color: var(--btn-ink) !important;
 }
 .kc-public-shell .kc-head .kc-login {
-  padding: 0 14px;
-  border: 1px solid var(--kc-action-secondary-border);
-  border-radius: 11px;
-  background: var(--kc-action-secondary-bg);
-  color: var(--ink) !important;
-  transition:
-    background 0.18s,
-    border-color 0.18s;
+    padding: 0 14px;
+    border: 1px solid var(--kc-action-secondary-border);
+    border-radius: 11px;
+    background: var(--kc-action-secondary-bg);
+    color: var(--ink) !important;
+    transition:
+        background 0.18s,
+        border-color 0.18s;
 }
 .kc-public-shell .kc-head .kc-login:hover {
-  background: var(--kc-action-secondary-hover);
-  border-color: var(--line2);
+    background: var(--kc-action-secondary-hover);
+    border-color: var(--line2);
 }
 .kc-public-shell .kc-head .kc-header-cta .kc-long {
-  display: inline;
+    display: inline;
 }
 .kc-public-shell .kc-head .kc-header-cta .kc-short {
-  display: none;
+    display: none;
 }
 .kc-public-shell a:focus-visible,
 .kc-public-shell button:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 4px;
+    outline: 2px solid var(--link);
+    outline-offset: 4px;
 }
 .kc-public-shell .kc-head .kc-header-cta:hover {
-  filter: brightness(1.06);
+    filter: brightness(1.06);
 }
 .kc-public-shell .kc-menu {
-  display: none;
+    display: none;
 }
 .kc-public-shell .kc-mmenu {
-  display: none;
+    display: none;
 }
 /* Exactly one breakpoint for navigation on every public page. */
 @media (max-width: 1000px) {
-  .kc-public-shell .kc-head {
-    height: 72px;
-    padding: 0 20px;
-    gap: 12px;
-  }
-  .kc-public-spacer {
-    height: 72px;
-  }
-  .kc-public-shell .kc-logo svg {
-    height: 30px !important;
-    width: 140px !important;
-  }
-  .kc-public-shell .kc-nav,
-  .kc-public-shell .kc-login,
-  .kc-public-shell .kc-right > .kc-header-cta {
-    display: none !important;
-  }
-  .kc-public-shell .kc-menu {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    padding: 10px;
-    border: 1px solid var(--line2);
-    border-radius: 12px;
-    background: var(--kc-action-secondary-bg);
-    color: var(--ink);
-  }
-  .kc-public-shell.kc-menu-open {
-    height: 100vh;
-    height: 100dvh;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: var(--bg);
-  }
-  .kc-public-shell.kc-menu-open .kc-menu svg {
-    display: none;
-  }
-  .kc-public-shell.kc-menu-open .kc-menu::before {
-    content: "×";
-    font-size: 32px;
-    font-weight: 350;
-    line-height: 1;
-  }
-  .kc-public-shell .kc-mmenu {
-    display: none;
-  }
-  .kc-public-shell.kc-menu-open .kc-mmenu {
-    display: block;
-    position: fixed;
-    inset: 72px 0 0;
-    width: 100%;
-    height: calc(100vh - 72px);
-    height: calc(100dvh - 72px);
-    box-sizing: border-box;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    background: var(--bg);
-    color: var(--ink);
-    border-top: 1px solid var(--line2);
-    border-radius: 0;
-    box-shadow: none;
-    padding: 0;
-    z-index: 9991;
-  }
-  .kc-public-shell .kc-mmenu-inner {
-    width: min(100%, 680px);
-    margin: 0 auto;
-    padding: clamp(26px, 6vh, 54px) 24px 28px;
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 26px;
-    box-sizing: border-box;
-  }
-  .kc-public-shell .kc-mmenu-intro {
-    position: relative;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--line2);
-  }
-  .kc-public-shell .kc-mmenu-eyebrow {
-    display: block;
-    font-family: "Geist Mono", monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    font-weight: 700;
-    color: var(--muted);
-  }
-  .kc-public-shell .kc-mmenu-intro p {
-    margin: 12px 0 0;
-    max-width: 12ch;
-    font-size: clamp(30px, 9vw, 48px);
-    font-weight: 750;
-    letter-spacing: -0.065em;
-    line-height: 1.02;
-    color: var(--ink);
-  }
-  .kc-public-shell .kc-mmenu-period {
-    color: #2f55d4;
-  }
-  .kc-public-shell .kc-mmenu-shapes {
-    position: absolute;
-    right: 4px;
-    bottom: 25px;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-  .kc-public-shell .kc-mmenu-shapes i {
-    display: block;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #1e9e62;
-  }
-  .kc-public-shell .kc-mmenu-shapes i:nth-child(2) {
-    background: #2f55d4;
-    border-radius: 2px;
-  }
-  .kc-public-shell .kc-mmenu-shapes i:nth-child(3) {
-    background: #e6a01a;
-    border-radius: 2px;
-    transform: rotate(45deg);
-  }
-  .kc-public-shell .kc-mmenu-shapes i:nth-child(4) {
-    background: #d23b32;
-  }
-  .kc-public-shell .kc-mmenu-main {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-  .kc-public-shell .kc-mmenu-main > a {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    min-height: 64px;
-    padding: 7px 2px;
-    border-bottom: 1px solid var(--line2);
-    background: none !important;
-    border-radius: 0;
-    color: var(--ink);
-    font-size: clamp(22px, 6.5vw, 30px);
-    font-weight: 650;
-    letter-spacing: -0.035em;
-  }
-  .kc-public-shell .kc-mmenu-main > a[aria-current="page"] .kc-mmenu-label {
-    color: var(--link);
-  }
-  .kc-public-shell .kc-mmenu-main > a[aria-current="page"] {
-    border-bottom-color: var(--link);
-  }
-  .kc-public-shell .kc-mmenu-no {
-    flex: 0 0 26px;
-    font-size: 11px;
-    letter-spacing: 0;
-    color: var(--muted);
-    font-family: "Geist Mono", monospace;
-  }
-  .kc-public-shell .kc-mmenu-arrow {
-    margin-left: auto;
-    font-size: 19px;
-    font-weight: 400;
-    color: var(--muted);
-  }
-  .kc-public-shell .kc-mmenu-secondary {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .kc-public-shell .kc-mmenu-secondary nav {
-    display: flex;
-    gap: 14px 32px;
-    flex-wrap: wrap;
-  }
-  .kc-public-shell .kc-mmenu-secondary a {
-    color: var(--ink);
-    font-size: 15px;
-    font-weight: 500;
-    padding: 8px 0;
-  }
-  .kc-public-shell .kc-mmenu-actions {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 10px;
-    margin-top: 2px;
-  }
-  .kc-public-shell .kc-mmenu-actions > a {
-    min-height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    border: 1px solid var(--line2);
-    background: var(--kc-action-secondary-bg);
-    color: var(--ink);
-    font-weight: 600;
-    font-size: 13px;
-    padding: 0 12px;
-    text-align: center;
-  }
-  .kc-public-shell .kc-mmenu-actions > .kc-mmenu-primary {
-    border-color: var(--btn);
-    background: var(--btn);
-    color: var(--btn-ink);
-    justify-content: space-between;
-    gap: 6px;
-  }
-  .kc-public-shell .kc-mmenu-foot {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    border-top: 1px solid var(--line2);
-    padding-top: 15px;
-    margin-top: auto;
-    color: var(--muted);
-    font-size: 11px;
-  }
-  .kc-public-shell .kc-mmenu-foot span:first-child {
-    font-weight: 750;
-    letter-spacing: 0.07em;
-  }
+    .kc-public-shell .kc-head {
+        height: 72px;
+        padding: 0 20px;
+        gap: 12px;
+    }
+    .kc-public-spacer {
+        height: 72px;
+    }
+    .kc-public-shell .kc-logo svg {
+        height: 30px !important;
+        width: 140px !important;
+    }
+    .kc-public-shell .kc-nav,
+    .kc-public-shell .kc-login,
+    .kc-public-shell .kc-right > .kc-header-cta {
+        display: none !important;
+    }
+    .kc-public-shell .kc-menu {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 10px;
+        border: 1px solid var(--line2);
+        border-radius: 12px;
+        background: var(--kc-action-secondary-bg);
+        color: var(--ink);
+    }
+    .kc-public-shell.kc-menu-open {
+        height: 100vh;
+        height: 100dvh;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: var(--bg);
+    }
+    .kc-public-shell.kc-menu-open .kc-menu svg {
+        display: none;
+    }
+    .kc-public-shell.kc-menu-open .kc-menu::before {
+        content: "×";
+        font-size: 32px;
+        font-weight: 350;
+        line-height: 1;
+    }
+    .kc-public-shell .kc-mmenu {
+        display: none;
+    }
+    .kc-public-shell.kc-menu-open .kc-mmenu {
+        display: block;
+        position: fixed;
+        inset: 72px 0 0;
+        width: 100%;
+        height: calc(100vh - 72px);
+        height: calc(100dvh - 72px);
+        box-sizing: border-box;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--bg);
+        color: var(--ink);
+        border-top: 1px solid var(--line2);
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+        z-index: 9991;
+    }
+    .kc-public-shell .kc-mmenu-inner {
+        width: min(100%, 680px);
+        margin: 0 auto;
+        padding: clamp(26px, 6vh, 54px) 24px 28px;
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+        box-sizing: border-box;
+    }
+    .kc-public-shell .kc-mmenu-intro {
+        position: relative;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line2);
+    }
+    .kc-public-shell .kc-mmenu-eyebrow {
+        display: block;
+        font-family: "Geist Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        font-weight: 700;
+        color: var(--muted);
+    }
+    .kc-public-shell .kc-mmenu-intro p {
+        margin: 12px 0 0;
+        max-width: 12ch;
+        font-size: clamp(30px, 9vw, 48px);
+        font-weight: 750;
+        letter-spacing: -0.065em;
+        line-height: 1.02;
+        color: var(--ink);
+    }
+    .kc-public-shell .kc-mmenu-period {
+        color: #2f55d4;
+    }
+    .kc-public-shell .kc-mmenu-shapes {
+        position: absolute;
+        right: 4px;
+        bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+    .kc-public-shell .kc-mmenu-shapes i {
+        display: block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #1e9e62;
+    }
+    .kc-public-shell .kc-mmenu-shapes i:nth-child(2) {
+        background: #2f55d4;
+        border-radius: 2px;
+    }
+    .kc-public-shell .kc-mmenu-shapes i:nth-child(3) {
+        background: #e6a01a;
+        border-radius: 2px;
+        transform: rotate(45deg);
+    }
+    .kc-public-shell .kc-mmenu-shapes i:nth-child(4) {
+        background: #d23b32;
+    }
+    .kc-public-shell .kc-mmenu-main {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+    .kc-public-shell .kc-mmenu-main > a {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        min-height: 64px;
+        padding: 7px 2px;
+        border-bottom: 1px solid var(--line2);
+        background: none !important;
+        border-radius: 0;
+        color: var(--ink);
+        font-size: clamp(22px, 6.5vw, 30px);
+        font-weight: 650;
+        letter-spacing: -0.035em;
+    }
+    .kc-public-shell .kc-mmenu-main > a[aria-current="page"] .kc-mmenu-label {
+        color: var(--link);
+    }
+    .kc-public-shell .kc-mmenu-main > a[aria-current="page"] {
+        border-bottom-color: var(--link);
+    }
+    .kc-public-shell .kc-mmenu-no {
+        flex: 0 0 26px;
+        font-size: 11px;
+        letter-spacing: 0;
+        color: var(--muted);
+        font-family: "Geist Mono", monospace;
+    }
+    .kc-public-shell .kc-mmenu-arrow {
+        margin-left: auto;
+        font-size: 19px;
+        font-weight: 400;
+        color: var(--muted);
+    }
+    .kc-public-shell .kc-mmenu-secondary {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .kc-public-shell .kc-mmenu-secondary nav {
+        display: flex;
+        gap: 14px 32px;
+        flex-wrap: wrap;
+    }
+    .kc-public-shell .kc-mmenu-secondary a {
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 500;
+        padding: 8px 0;
+    }
+    .kc-public-shell .kc-mmenu-actions {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 10px;
+        margin-top: 2px;
+    }
+    .kc-public-shell .kc-mmenu-actions > a {
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        border: 1px solid var(--line2);
+        background: var(--kc-action-secondary-bg);
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 13px;
+        padding: 0 12px;
+        text-align: center;
+    }
+    .kc-public-shell .kc-mmenu-actions > .kc-mmenu-primary {
+        border-color: var(--btn);
+        background: var(--btn);
+        color: var(--btn-ink);
+        justify-content: space-between;
+        gap: 6px;
+    }
+    .kc-public-shell .kc-mmenu-foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border-top: 1px solid var(--line2);
+        padding-top: 15px;
+        margin-top: auto;
+        color: var(--muted);
+        font-size: 11px;
+    }
+    .kc-public-shell .kc-mmenu-foot span:first-child {
+        font-weight: 750;
+        letter-spacing: 0.07em;
+    }
 }
 @media (max-width: 360px) {
-  .kc-public-shell .kc-mmenu-inner {
-    padding-left: 18px;
-    padding-right: 18px;
-    gap: 20px;
-  }
-  .kc-public-shell .kc-mmenu-main > a {
-    min-height: 57px;
-  }
+    .kc-public-shell .kc-mmenu-inner {
+        padding-left: 18px;
+        padding-right: 18px;
+        gap: 20px;
+    }
+    .kc-public-shell .kc-mmenu-main > a {
+        min-height: 57px;
+    }
 }
 @media (prefers-reduced-motion: reduce) {
-  .kc-public-shell {
-    transition: none;
-  }
+    .kc-public-shell {
+        transition: none;
+    }
 }
 
 /* KATCODE_PREMIUM_MOBILE_MENU_V1: mobile panel visual design only; no change to header mechanics. */
-@media (max-width:1000px) {
-  .kc-public-shell.kc-menu-open .kc-mmenu {
-    background-color:var(--bg);
-    background-image:radial-gradient(ellipse at 88% 98%,rgba(98,73,196,.10),transparent 56%);
-  }
-  .kc-public-shell .kc-mmenu-inner {
-    width:min(100%,600px); margin-inline:auto; min-height:100%;
-    padding:clamp(22px,4vh,40px) 22px max(24px,env(safe-area-inset-bottom));
-    display:flex; flex-direction:column; gap:24px; box-sizing:border-box;
-  }
-  .kc-public-shell .kc-mmenu-main {display:flex;flex-direction:column;gap:0}
-  .kc-public-shell .kc-mmenu-main > a {
-    display:flex;align-items:center;gap:20px;min-height:74px;
-    padding:12px 16px;box-sizing:border-box;
-    background:transparent!important;border:0!important;border-radius:14px;
-    color:var(--ink)!important;text-decoration:none;
-    font-family:Geist,Arial,sans-serif;font-size:clamp(21px,5.7vw,27px);
-    font-weight:580;letter-spacing:-.035em;line-height:1.22;
-    transition:background-color .2s ease;
-  }
-  .kc-public-shell .kc-mmenu-main > a:not([aria-current="page"]):not(:last-child) {
-    border-bottom:1px solid var(--line2)!important;border-radius:0;
-  }
-  .kc-public-shell .kc-mmenu-main > a[aria-current="page"] {
-    background:rgba(125,119,170,.16)!important;
-    border:0!important;border-radius:14px;
-    color:var(--ink)!important;font-weight:700;
-  }
-  .kc-public-shell .kc-mmenu-main > a[aria-current="page"] .kc-mmenu-label {
-    color:inherit!important;
-  }
-  .kc-public-shell .kc-mmenu-main > a:hover {background:rgba(125,119,170,.10)!important}
-  .kc-public-shell .kc-mmenu-main > a[aria-current="page"]:hover {background:rgba(125,119,170,.20)!important}
-  .kc-public-shell .kc-mmenu-icon {
-    display:block;flex:0 0 24px;width:24px;height:24px;opacity:.9;
-  }
-  .kc-public-shell .kc-mmenu-label {display:inline-block;flex:1;min-width:0}
-  .kc-public-shell .kc-mmenu-actions {
-    display:flex;flex-direction:column;gap:12px;margin-top:auto;
-    padding:20px 0 0;border:0;
-  }
-  .kc-public-shell .kc-mmenu-actions > a {
-    box-sizing:border-box;display:flex;align-items:center;justify-content:center;
-    min-height:54px;padding:11px 15px;border-radius:14px;
-    border:1px solid var(--line2);background:var(--kc-action-secondary-bg);
-    color:var(--ink);font:650 14px/1.25 Geist,Arial,sans-serif;
-    text-align:center;text-decoration:none;
-  }
-  .kc-public-shell .kc-mmenu-actions > .kc-mmenu-primary,
-  .kc-public-shell .kc-mmenu-actions > a:first-child {
-    background:var(--btn);border-color:var(--btn);color:var(--btn-ink);
-  }
+@media (max-width: 1000px) {
+    .kc-public-shell.kc-menu-open .kc-mmenu {
+        background-color: var(--bg);
+        background-image: radial-gradient(
+            ellipse at 88% 98%,
+            rgba(98, 73, 196, 0.1),
+            transparent 56%
+        );
+    }
+    .kc-public-shell .kc-mmenu-inner {
+        width: min(100%, 600px);
+        margin-inline: auto;
+        min-height: 100%;
+        padding: clamp(22px, 4vh, 40px) 22px max(24px, env(safe-area-inset-bottom));
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        box-sizing: border-box;
+    }
+    .kc-public-shell .kc-mmenu-main {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+    .kc-public-shell .kc-mmenu-main > a {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-height: 74px;
+        padding: 12px 16px;
+        box-sizing: border-box;
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 14px;
+        color: var(--ink) !important;
+        text-decoration: none;
+        font-family: Geist, Arial, sans-serif;
+        font-size: clamp(21px, 5.7vw, 27px);
+        font-weight: 580;
+        letter-spacing: -0.035em;
+        line-height: 1.22;
+        transition: background-color 0.2s ease;
+    }
+    .kc-public-shell .kc-mmenu-main > a:not([aria-current="page"]):not(:last-child) {
+        border-bottom: 1px solid var(--line2) !important;
+        border-radius: 0;
+    }
+    .kc-public-shell .kc-mmenu-main > a[aria-current="page"] {
+        background: rgba(125, 119, 170, 0.16) !important;
+        border: 0 !important;
+        border-radius: 14px;
+        color: var(--ink) !important;
+        font-weight: 700;
+    }
+    .kc-public-shell .kc-mmenu-main > a[aria-current="page"] .kc-mmenu-label {
+        color: inherit !important;
+    }
+    .kc-public-shell .kc-mmenu-main > a:hover {
+        background: rgba(125, 119, 170, 0.1) !important;
+    }
+    .kc-public-shell .kc-mmenu-main > a[aria-current="page"]:hover {
+        background: rgba(125, 119, 170, 0.2) !important;
+    }
+    .kc-public-shell .kc-mmenu-icon {
+        display: block;
+        flex: 0 0 24px;
+        width: 24px;
+        height: 24px;
+        opacity: 0.9;
+    }
+    .kc-public-shell .kc-mmenu-label {
+        display: inline-block;
+        flex: 1;
+        min-width: 0;
+    }
+    .kc-public-shell .kc-mmenu-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: auto;
+        padding: 20px 0 0;
+        border: 0;
+    }
+    .kc-public-shell .kc-mmenu-actions > a {
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 54px;
+        padding: 11px 15px;
+        border-radius: 14px;
+        border: 1px solid var(--line2);
+        background: var(--kc-action-secondary-bg);
+        color: var(--ink);
+        font:
+            650 14px/1.25 Geist,
+            Arial,
+            sans-serif;
+        text-align: center;
+        text-decoration: none;
+    }
+    .kc-public-shell .kc-mmenu-actions > .kc-mmenu-primary,
+    .kc-public-shell .kc-mmenu-actions > a:first-child {
+        background: var(--btn);
+        border-color: var(--btn);
+        color: var(--btn-ink);
+    }
 }
-@media (max-width:360px) {
-  .kc-public-shell .kc-mmenu-inner {padding-inline:16px;gap:16px}
-  .kc-public-shell .kc-mmenu-main > a {min-height:62px;padding:10px 12px;gap:14px}
+@media (max-width: 360px) {
+    .kc-public-shell .kc-mmenu-inner {
+        padding-inline: 16px;
+        gap: 16px;
+    }
+    .kc-public-shell .kc-mmenu-main > a {
+        min-height: 62px;
+        padding: 10px 12px;
+        gap: 14px;
+    }
 }
 
 /* KATCODE_HEADER_LOGO_NAV_V2: only desktop navigation links, not buttons or mobile menu. */
 @media (min-width: 1001px) {
-  .kc-public-shell .kc-nav a:hover,
-  .kc-public-shell .kc-nav a[aria-current="page"] {
-    text-decoration: none !important;
-    border-bottom: 0 !important;
-    box-shadow: none !important;
-  }
-  .kc-public-shell .kc-nav a[aria-current="page"] {
-    color: var(--ink) !important;
-    font-weight: 750;
-  }
+    .kc-public-shell .kc-nav a:hover,
+    .kc-public-shell .kc-nav a[aria-current="page"] {
+        text-decoration: none !important;
+        border-bottom: 0 !important;
+        box-shadow: none !important;
+    }
+    .kc-public-shell .kc-nav a[aria-current="page"] {
+        color: var(--ink) !important;
+        font-weight: 750;
+    }
 }

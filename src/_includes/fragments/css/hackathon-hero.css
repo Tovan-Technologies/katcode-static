@@ -1,0 +1,57 @@
+.hk-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+/* hero */
+.hk-hero {
+    position: relative;
+    padding: 20px 0 110px;
+}
+.hk-hgrid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 56px;
+    align-items: center;
+    min-height: 660px;
+}
+.hk-hcopy {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+.hk-gem {
+    position: relative;
+    width: 118px;
+    margin-bottom: -6px;
+}
+.hk-h1 {
+    font-size: clamp(72px, 8.4vw, 122px);
+    line-height: 0.92;
+}
+.hk-next {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.hk-next b {
+    font-size: 16px;
+}
+.hk-next span {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+.hk-ctas {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+.hk-ctas .kc-more {
+    align-self: center;
+}

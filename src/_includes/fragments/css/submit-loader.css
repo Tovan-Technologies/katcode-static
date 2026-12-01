@@ -1,0 +1,63 @@
+@keyframes kaMini {
+    0% {
+        opacity: 0;
+        transform: var(--t, none) translateX(8px);
+    }
+    8%,
+    20% {
+        opacity: 1;
+        transform: var(--t, none);
+    }
+    26%,
+    100% {
+        opacity: 0;
+        transform: var(--t, none) translateX(-8px);
+    }
+}
+.ka-mini {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    animation: kaMini 1.6s ease-in-out infinite both;
+}
+.ka-mini-1 {
+    animation-delay: 0.4s;
+}
+.ka-mini-2 {
+    animation-delay: 0.8s;
+    width: 12px;
+    height: 12px;
+    margin: 2px;
+}
+.ka-mini-3 {
+    animation-delay: 1.2s;
+}
+
+.kc-submit-loader[hidden] {
+    display: none !important;
+}
+
+.kc-submit-loader {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.kc-submit-loader-shapes {
+    display: inline-block;
+    position: relative;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kc-submit-loader .ka-mini {
+        animation: none !important;
+    }
+
+    .kc-submit-loader .ka-mini-0 {
+        opacity: 1;
+    }
+}

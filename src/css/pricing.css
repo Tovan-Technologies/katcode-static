@@ -1,0 +1,657 @@
+/* Standalone pricing preview; existing theme tokens and Geist typography. */
+.pricing {
+    overflow: hidden;
+    color: var(--ink);
+    font-family: Geist, Arial, sans-serif;
+    --p-green: var(--kc-landing-green);
+    --p-blue: var(--link);
+}
+.pricing * {
+    box-sizing: border-box;
+}
+.pricing [hidden] {
+    display: none !important;
+}
+.p-wrap {
+    width: min(1120px, calc(100% - 64px));
+    margin-inline: auto;
+}
+.pricing h1,
+.pricing h2,
+.pricing h3,
+.pricing p {
+    margin: 0;
+}
+.pricing h1 {
+    font-size: clamp(40px, 5.1vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.062em;
+    font-weight: 700;
+}
+.pricing h1 span {
+    color: var(--muted);
+}
+.pricing h2 {
+    font-size: clamp(30px, 3.65vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    font-weight: 650;
+}
+.pricing h3 {
+    font-size: 23px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-weight: 650;
+}
+.pricing p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--muted);
+}
+.pricing a,
+.pricing button,
+.pricing select {
+    font-family: inherit;
+}
+.pricing :is(a, button, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 4px;
+}
+.p-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-size: 15px;
+    line-height: 1.3;
+    font-weight: 620;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        background 0.18s,
+        border 0.18s,
+        opacity 0.18s;
+}
+.p-primary {
+    background: var(--btn);
+    color: var(--btn-ink);
+}
+.p-primary:hover {
+    opacity: 0.85;
+}
+.p-outline {
+    background: transparent;
+    border-color: var(--line2);
+    color: var(--ink);
+}
+.p-outline:hover {
+    background: var(--card2);
+}
+.p-text {
+    display: inline-block;
+    color: var(--link);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.p-hero {
+    position: relative;
+    background:
+        radial-gradient(ellipse at 79% 40%, rgba(73, 101, 221, 0.13), transparent 43%),
+        radial-gradient(ellipse at 94% 85%, rgba(37, 162, 107, 0.1), transparent 35%);
+    border-bottom: 1px solid var(--line);
+}
+.hero-inner {
+    min-height: 395px;
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    align-items: center;
+    gap: 22px;
+    padding-block: 54px 65px;
+}
+.hero-inner p {
+    max-width: 525px;
+    margin: 20px 0 25px;
+    font-size: 18px;
+}
+.hero-inner .p-text {
+    margin-left: 18px;
+}
+.hero-art {
+    position: relative;
+    isolation: isolate;
+    height: 290px;
+    min-width: 0;
+}
+.orbit {
+    position: absolute;
+    border: 1px solid var(--line2);
+    border-radius: 50%;
+    width: 80%;
+    height: 76%;
+    top: 13%;
+    left: 9%;
+    transform: rotate(-25deg);
+}
+.orbit.o2 {
+    transform: rotate(32deg);
+    width: 65%;
+    height: 90%;
+    left: 18%;
+    top: 5%;
+    opacity: 0.7;
+}
+.hero-shape {
+    position: absolute;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 20px rgba(24, 27, 57, 0.1));
+}
+.hs1 {
+    width: 31%;
+    left: 6%;
+    top: 14%;
+    transform: rotate(-10deg);
+}
+.hs2 {
+    width: 46%;
+    left: 33%;
+    top: 34%;
+    transform: rotate(-9deg);
+}
+.hs3 {
+    width: 30%;
+    right: 2%;
+    top: 3%;
+    transform: rotate(13deg);
+}
+.p-options,
+.p-compare,
+.p-faq {
+    padding-block: 75px;
+}
+.p-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 32px;
+    margin-bottom: 28px;
+}
+.p-head > p {
+    max-width: 380px;
+}
+.p-plans {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--line2);
+    border-radius: 17px;
+    overflow: hidden;
+    background: var(--card);
+}
+.p-plan {
+    padding: 29px 26px 28px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    position: relative;
+    border-right: 1px solid var(--line2);
+}
+.p-plan:last-child {
+    border: 0;
+}
+.p-plan.p-feature {
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(75, 102, 224, 0.11), transparent 65%), var(--card);
+}
+.p-plan h3 {
+    margin-bottom: 9px;
+}
+.p-plan > p {
+    min-height: 80px;
+    font-size: 15px;
+}
+.price-line {
+    margin: 25px 0 20px;
+}
+.price-line strong {
+    display: block;
+    font-size: clamp(20px, 2.1vw, 28px);
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+}
+.price-line small,
+.selection-price small {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+.p-plan ul {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 20px 0 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 13px;
+}
+.p-plan li {
+    font-size: 14px;
+    display: flex;
+    align-items: start;
+    gap: 10px;
+    color: var(--ink2);
+}
+.p-plan li::before {
+    content: "✓";
+    color: var(--p-green);
+    font-weight: 700;
+    flex: none;
+}
+.p-config {
+    background: var(--bg2);
+    border-block: 1px solid var(--line);
+    padding-block: 58px;
+}
+.config-grid {
+    display: grid;
+    grid-template-columns: 0.82fr 1.18fr;
+    gap: 65px;
+    align-items: center;
+}
+.config-intro p {
+    margin-top: 16px;
+    max-width: 365px;
+}
+.config-art {
+    position: relative;
+    height: 110px;
+    margin-top: 24px;
+    background: radial-gradient(ellipse at 23% 48%, rgba(76, 103, 220, 0.14), transparent 61%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.config-art img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    transform: rotate(-8deg);
+}
+.config-art img + img {
+    width: 60px;
+    transform: rotate(13deg);
+}
+.config-panel {
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--line2);
+    border-radius: 16px;
+    min-width: 0;
+}
+.p-switch {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--line2);
+    border-radius: 9px;
+    background: var(--bg2);
+    padding: 4px;
+    margin-bottom: 22px;
+    gap: 4px;
+}
+.p-switch button {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    min-height: 40px;
+    cursor: pointer;
+}
+.p-switch button[aria-pressed="true"] {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line2);
+}
+.config-panel label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+.config-panel select {
+    width: 100%;
+    height: 48px;
+    border: 1px solid var(--line2);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--ink);
+    padding: 0 10px;
+    font-size: 15px;
+    min-width: 0;
+    margin-bottom: 17px;
+}
+.selection-summary {
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+.selection-summary h3 {
+    font-size: 19px;
+}
+.selection-summary p {
+    font-size: 13px;
+    margin-top: 5px;
+}
+.selection-price {
+    text-align: right;
+    flex: none;
+}
+.selection-price strong {
+    font-size: 17px;
+    letter-spacing: -0.025em;
+}
+.config-panel .p-btn {
+    width: 100%;
+}
+.config-note {
+    font-size: 12px !important;
+    text-align: center;
+    margin-top: 10px !important;
+}
+.compare-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line2);
+    border-radius: 14px;
+    background: var(--card);
+}
+.pricing table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 640px;
+    text-align: left;
+    table-layout: fixed;
+}
+.pricing th,
+.pricing td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.45;
+}
+.pricing thead th {
+    background: var(--bg2);
+    font-weight: 650;
+}
+.pricing th:first-child {
+    width: 31%;
+}
+.pricing tbody th {
+    font-weight: 550;
+    color: var(--ink);
+}
+.pricing td {
+    color: var(--muted);
+}
+.pricing tbody tr:last-child > * {
+    border: 0;
+}
+.pricing .p-note {
+    font-size: 13px;
+    margin-top: 12px;
+}
+.refund-stage {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(55, 168, 114, 0.19), transparent 55%), #12112a;
+    color: #ececf6;
+    border-radius: 19px;
+    padding: 42px 54px;
+    display: grid;
+    grid-template-columns: 0.7fr 1.3fr;
+    gap: 30px;
+    align-items: center;
+}
+.refund-number {
+    font-size: clamp(95px, 13vw, 176px);
+    font-weight: 700;
+    letter-spacing: -0.09em;
+    line-height: 1;
+    color: #a5e2bf;
+    text-align: center;
+}
+.refund-number span {
+    font-size: 0.55em;
+    letter-spacing: -0.07em;
+}
+.refund-copy h2 {
+    font-size: clamp(27px, 3vw, 42px);
+}
+.refund-copy p {
+    color: #c4c4db;
+    margin-top: 14px;
+}
+.refund-copy .refund-note {
+    font-size: 13px;
+    color: #b5b5ce;
+    margin-top: 12px;
+}
+.p-light {
+    background: #ececf6;
+    color: #12112a;
+    margin-top: 20px;
+}
+.p-faq {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 70px;
+}
+.p-faq .p-head {
+    display: block;
+}
+.p-faq .p-head p {
+    margin-top: 15px;
+}
+.p-questions details {
+    border-top: 1px solid var(--line2);
+}
+.p-questions details:last-of-type {
+    border-bottom: 1px solid var(--line2);
+}
+.p-questions summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    min-height: 59px;
+    padding: 15px 0;
+}
+.p-questions summary::-webkit-details-marker {
+    display: none;
+}
+.p-questions summary::after {
+    content: "+";
+    font-size: 25px;
+    font-weight: 400;
+    color: var(--muted);
+}
+.p-questions details[open] summary::after {
+    content: "−";
+}
+.p-questions details p {
+    padding: 0 26px 17px 0;
+    font-size: 15px;
+}
+.p-questions details a {
+    color: var(--link);
+    text-decoration: underline;
+}
+.p-questions > .p-text {
+    margin-top: 22px;
+}
+.p-close {
+    border-top: 1px solid var(--line2);
+    padding-block: 38px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+.p-close p {
+    margin-top: 9px;
+}
+.pricing [data-reveal].pending {
+    opacity: 0;
+    transform: translateY(18px);
+}
+.pricing [data-reveal] {
+    transition:
+        opacity 0.78s cubic-bezier(0.2, 0.65, 0.2, 1),
+        transform 0.78s cubic-bezier(0.2, 0.65, 0.2, 1);
+}
+.pricing section[id] {
+    scroll-margin-top: 90px;
+}
+@media (max-width: 850px) {
+    .p-wrap {
+        width: calc(100% - 40px);
+    }
+    .hero-inner {
+        grid-template-columns: 1.2fr 0.8fr;
+        min-height: 340px;
+    }
+    .hero-art {
+        height: 220px;
+    }
+    .p-plans {
+        grid-template-columns: 1fr;
+    }
+    .p-plan {
+        border-right: 0;
+        border-bottom: 1px solid var(--line2);
+        padding: 25px;
+    }
+    .p-plan > p {
+        min-height: 0;
+    }
+    .p-plan .price-line {
+        margin: 17px 0;
+    }
+    .p-plan ul {
+        grid-template-columns: 1fr 1fr;
+    }
+    .p-head {
+        display: block;
+    }
+    .p-head > p {
+        margin-top: 10px;
+    }
+    .config-grid,
+    .p-faq {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+    .config-art {
+        display: none;
+    }
+    .p-options,
+    .p-compare,
+    .p-faq {
+        padding-block: 48px;
+    }
+    .refund-stage {
+        padding: 30px;
+        gap: 22px;
+    }
+    .p-faq .p-head {
+        margin-bottom: 0;
+    }
+}
+@media (max-width: 540px) {
+    .p-wrap {
+        width: calc(100% - 32px);
+    }
+    .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding-block: 32px 20px;
+    }
+    .hero-inner p {
+        font-size: 16px;
+        margin: 16px 0 20px;
+    }
+    .hero-inner .p-text {
+        margin-left: 12px;
+        font-size: 14px;
+    }
+    .hero-art {
+        height: 170px;
+        width: min(260px, 80%);
+        margin: auto;
+    }
+    .p-plan ul {
+        grid-template-columns: 1fr;
+    }
+    .p-plan {
+        padding: 22px;
+    }
+    .p-config {
+        padding-block: 42px;
+    }
+    .config-panel {
+        padding: 16px;
+    }
+    .selection-summary {
+        align-items: start;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .selection-price {
+        text-align: left;
+    }
+    .p-switch button {
+        font-size: 13px;
+    }
+    .refund-stage {
+        grid-template-columns: 1fr;
+        padding: 28px 23px;
+        gap: 16px;
+    }
+    .refund-number {
+        text-align: left;
+        font-size: 105px;
+    }
+    .p-close {
+        align-items: start;
+        flex-direction: column;
+    }
+    .p-close .p-btn {
+        width: 100%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pricing [data-reveal] {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    .p-btn {
+        transition: none;
+    }
+}
+
+:where(main) :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 4px;
+}

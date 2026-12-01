@@ -1,0 +1,20 @@
+{
+    "presets": [
+        [
+            "@babel/preset-env",
+            {
+                "targets": "defaults",
+                "modules": false
+            }
+        ],
+        [
+            "@babel/preset-typescript",
+            {
+                "onlyRemoveTypeImports": true
+            }
+        ]
+    ],
+    "comments": false,
+    "compact": false,
+    "minified": false
+}

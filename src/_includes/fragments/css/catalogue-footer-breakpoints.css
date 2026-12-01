@@ -1,0 +1,145 @@
+/* footer bits from the landing page */
+.kc-flink {
+    color: #a9a9c2 !important;
+    text-decoration: none;
+    font-size: 14.5px;
+    transition: color 0.15s;
+}
+.kc-flink:hover {
+    color: #ffffff !important;
+}
+.kc-newsin {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+.kc-newsin::placeholder {
+    color: #7c7c98;
+}
+.kc-newsin:focus {
+    border-color: #7c93f0;
+    box-shadow: 0 0 0 3px rgba(124, 147, 240, 0.25);
+}
+.kc-newsbtn {
+    height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    background: #ececf6;
+    color: #12112a;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.kc-root a:focus-visible,
+.kc-root button:focus-visible,
+.kc-root input:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+}
+@media (max-width: 1000px) {
+    .kc-nav {
+        display: none;
+    }
+    .kc-menu {
+        display: flex;
+    }
+}
+@media (max-width: 640px) {
+    .kc-head {
+        padding: 0 16px;
+        height: 72px;
+    }
+    .kc-login {
+        display: none;
+    }
+    .kc-long {
+        display: none;
+    }
+    .kc-short {
+        display: inline;
+    }
+    .kc-wrap {
+        padding: 0 20px;
+    }
+    .kc-sec {
+        padding: 80px 0;
+    }
+    .kc-split,
+    .kc-ftop {
+        flex-direction: column !important;
+        gap: 40px !important;
+    }
+    .kc-fcols {
+        grid-template-columns: repeat(2, auto) !important;
+    }
+    .kc-icon:not(.kc-menu) {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kc-shape,
+    .kc-in,
+    .kc-root * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+.kc-root[data-acc="learn"] {
+    --acc: #1e9e62;
+    --acc-glow: rgba(30, 158, 98, 0.17);
+    --acc-soft: rgba(30, 158, 98, 0.09);
+    --acc-ink: #0e6b41;
+    --link: #127a4a;
+}
+.kc-root[data-acc="build"] {
+    --acc: #2f55d4;
+    --acc-glow: rgba(47, 85, 212, 0.16);
+    --acc-soft: rgba(47, 85, 212, 0.08);
+    --acc-ink: #2a3f9a;
+    --link: #2f55d4;
+}
+.kc-root[data-acc="compete"] {
+    --acc: #e6a01a;
+    --acc-glow: rgba(230, 160, 26, 0.2);
+    --acc-soft: rgba(230, 160, 26, 0.1);
+    --acc-ink: #8a5600;
+    --link: #8a5600;
+}
+.kc-root[data-theme="dark"][data-acc="learn"] {
+    --acc-glow: rgba(30, 158, 98, 0.22);
+    --acc-soft: rgba(30, 158, 98, 0.14);
+    --acc-ink: #5adba0;
+    --link: #5adba0;
+}
+.kc-root[data-theme="dark"][data-acc="build"] {
+    --acc-glow: rgba(47, 85, 212, 0.28);
+    --acc-soft: rgba(47, 85, 212, 0.16);
+    --acc-ink: #9db2ff;
+    --link: #9db2ff;
+}
+.kc-root[data-theme="dark"][data-acc="compete"] {
+    --acc-glow: rgba(230, 160, 26, 0.2);
+    --acc-soft: rgba(230, 160, 26, 0.12);
+    --acc-ink: #f5c04a;
+    --link: #f5c04a;
+}
+.kc-root[data-acc="learn"] {
+    --acc-rgb: 30, 158, 98;
+}
+.kc-root[data-acc="build"] {
+    --acc-rgb: 47, 85, 212;
+}
+.kc-root[data-acc="compete"] {
+    --acc-rgb: 230, 160, 26;
+}

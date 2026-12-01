@@ -1,1 +1,37 @@
-/*KATCODE_CSS:_includes/fragments/css/shared-9f23beecf10b.css*/
+/*KATCODE_CSS:_includes/fragments/css/catalogue-base.css*/
+/*KATCODE_CSS:_includes/fragments/css/catalogue-chrome-layout.css*/
+/*KATCODE_CSS:_includes/fragments/css/catalogue-shapes.css*/
+/*KATCODE_CSS:_includes/fragments/css/catalogue-filters-faq.css*/
+/*KATCODE_CSS:_includes/fragments/css/catalogue-footer-breakpoints.css*/
+/*KATCODE_CSS:_includes/fragments/css/catalogue-demo.css*/
+/*KATCODE_CSS:_includes/fragments/css/catalogue-video-timeline.css*/
+/*KATCODE_CSS:_includes/fragments/css/catalogue-reveals-markers.css*/
+/*KATCODE_CSS:_includes/fragments/css/project-catalogue-layout.css*/
+
+#kc-projects [hidden] {
+    display: none !important;
+}
+
+#projects-status {
+    padding: 24px 0;
+    color: var(--muted);
+}
+
+#projects-status p {
+    margin: 0 0 12px;
+}
+
+#kc-projects .pp-plprice b {
+    font-size: clamp(24px, 3vw, 36px);
+}
+
+#kc-projects .pp-code,
+#kc-projects .pp-dcode,
+#kc-projects .pp-title,
+#kc-projects .pp-ddesc {
+    overflow-wrap: anywhere;
+}
+
+#kc-projects .pp-dh1:focus {
+    outline: none;
+}

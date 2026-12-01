@@ -1,0 +1,17 @@
+@theme inline {
+    --color-kc-bg: var(--bg);
+    --color-kc-bg-secondary: var(--bg2);
+    --color-kc-ink: var(--ink);
+    --color-kc-ink-secondary: var(--ink2);
+    --color-kc-muted: var(--muted);
+    --color-kc-faint: var(--faint);
+    --color-kc-card: var(--card);
+    --color-kc-card-secondary: var(--card2);
+    --color-kc-line: var(--line);
+    --color-kc-line-strong: var(--line2);
+    --color-kc-link: var(--link);
+    --color-kc-button: var(--btn);
+    --color-kc-button-ink: var(--btn-ink);
+    --font-sans: "Geist", Arial, sans-serif;
+    --font-mono: "Geist Mono", monospace;
+}

@@ -1,5 +1,0 @@
-{
-  "head": "<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>KATCODE learn: modules and courses, logic first</title>\n<script>window.__resources = {\"https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js\":\"/assets/katcode/d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd.js\",\"https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js\":\"/assets/katcode/35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d.js\"};</script>\n<script src=\"/assets/katcode/00a6121902a91ff4252705bf6ba20f9060b046bed266c31120ec0ad86dfa0809.js\"></script>\n</head>",
-  "scriptOpen": "<script type=\"text/x-dc\" data-dc-script=\"\" data-props=\"{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}\">",
-  "sourceUuid": "b3dcfda6-2f78-4b3a-9ee0-9d3ce017c2cf"
-}

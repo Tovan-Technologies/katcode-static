@@ -1,0 +1,653 @@
+<main
+    class="kc-root"
+    data-acc="learn"
+    data-courses-url=""
+    data-modules-url=""
+    data-theme="light"
+    id="kc-learn">
+    <section class="kc-beathero kc-vhero">
+        <div class="kc-wrap">
+            <div class="kc-vtop">
+                <div class="kc-vword">
+                    <div aria-hidden="true" class="sg">
+                        <div class="sg-in">
+                            <img
+                                alt=""
+                                class="sg-lsph"
+                                src="/assets/images/shapes/start.png"
+                                style="width: 100%; height: 100%; display: block" />
+                            <svg
+                                aria-hidden="true"
+                                class="sg-lmap"
+                                style="overflow: visible"
+                                viewBox="0 0 180 180">
+                                <path
+                                    d="M28 38 L148 34 L34 144 L152 146"
+                                    fill="none"
+                                    pathLength="1"
+                                    stroke-dasharray="1"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-opacity="0.3"
+                                    stroke-width="1.4"></path>
+                            </svg>
+                            <img
+                                alt=""
+                                class="sg-lp"
+                                src="/assets/images/shapes/start.png"
+                                style="
+                                    width: 58px;
+                                    height: 58px;
+                                    margin: -29px 0 0 -29px;
+                                    --tx: -62px;
+                                    --ty: -52px;
+                                    animation-delay: 0s;
+                                " />
+                            <img
+                                alt=""
+                                class="sg-lp"
+                                src="/assets/images/shapes/process.png"
+                                style="
+                                    width: 58px;
+                                    height: 58px;
+                                    margin: -29px 0 0 -29px;
+                                    --tx: 58px;
+                                    --ty: -56px;
+                                    animation-delay: 0.05s;
+                                " />
+                            <img
+                                alt=""
+                                class="sg-lp"
+                                src="/assets/images/shapes/decision.png"
+                                style="
+                                    width: 58px;
+                                    height: 58px;
+                                    margin: -29px 0 0 -29px;
+                                    --tx: -56px;
+                                    --ty: 54px;
+                                    animation-delay: 0.1s;
+                                " />
+                            <img
+                                alt=""
+                                class="sg-lp"
+                                src="/assets/images/shapes/end.png"
+                                style="
+                                    width: 58px;
+                                    height: 58px;
+                                    margin: -29px 0 0 -29px;
+                                    --tx: 62px;
+                                    --ty: 56px;
+                                    animation-delay: 0.15s;
+                                " />
+                        </div>
+                    </div>
+                    <h1 aria-label="Learn" class="kc-h1 kc-bword">
+                        <span class="kc-ltr" style="--i: 0">L</span>
+                        <span class="kc-ltr" style="--i: 1">e</span>
+                        <span class="kc-ltr" style="--i: 2">a</span>
+                        <span class="kc-ltr" style="--i: 3">r</span>
+                        <span class="kc-ltr" style="--i: 4">n</span>
+                    </h1>
+                </div>
+                <div class="kc-vcopy kc-in" style="--d: 0.35s">
+                    <p class="kc-lead">
+                        Every lesson starts with the logic. You map the problem, check it, then
+                        write the code.
+                    </p>
+                    <div class="kc-bctas">
+                        <a class="kc-btn" href="/sign-up">Start learning free</a>
+                        <button
+                            class="kc-btn kc-btn-ghost"
+                            data-scroll-to="lp-modules"
+                            type="button">
+                            See the modules
+                        </button>
+                    </div>
+                    <div class="kc-bfacts">
+                        <span>Learn at your own pace</span>
+                        <span>No programming experience needed</span>
+                    </div>
+                </div>
+            </div>
+            <div class="kv" data-rv="video">
+                <div class="kv-frame">
+                    <div class="kw-bar">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <span>Java Foundations: Did the student pass?</span>
+                        <em class="kv-live">Recorded in KATCODE</em>
+                    </div>
+                    <div class="kv-media">
+                        <video
+                            aria-label="Screen recording of a KATCODE lesson: the student reads the problem, gives each flowchart step a shape, gets one wrong and fixes it, traces a student’s marks through the logic, then writes the Java decision and all 3 tests pass."
+                            autoplay=""
+                            id="kv-lv"
+                            loop=""
+                            muted=""
+                            playsinline=""
+                            poster="/assets/images/demos/lesson-poster.jpg"
+                            preload="auto"
+                            src="/assets/videos/lesson-demonstration.mp4"></video>
+                        <button aria-label="Play video" class="kv-play" type="button">
+                            <svg
+                                aria-hidden="true"
+                                data-video-icon="pause"
+                                fill="currentColor"
+                                height="16"
+                                hidden=""
+                                viewBox="0 0 24 24"
+                                width="16">
+                                <rect height="14" rx="1" width="4" x="6" y="5"></rect>
+                                <rect height="14" rx="1" width="4" x="14" y="5"></rect></svg
+                            ><svg
+                                aria-hidden="true"
+                                data-video-icon="play"
+                                fill="currentColor"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                width="16">
+                                <path d="M8 5v14l11-7z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <ol class="kv-chaps"></ol>
+                <template id="learn-chapter-template">
+                    <li>
+                        <button aria-current="false" class="kv-chap" type="button">
+                            <span class="kv-cn"></span>
+                            <span class="kv-ct"></span>
+                            <span class="kv-cb"><i style="width: 0%"></i></span>
+                        </button>
+                    </li>
+                </template>
+            </div>
+        </div>
+    </section>
+    <section class="kc-sec lp-mods" id="lp-modules">
+        <div class="kc-wrap">
+            <div class="pp-chead" data-rv="">
+                <div class="pp-chcopy">
+                    <h2 class="kc-h2">Modules and courses.</h2>
+                    <p class="kc-lead">
+                        Each module is a full course, from the first flowchart to finished projects.
+                    </p>
+                </div>
+                <div aria-label="Filter courses" class="kc-chips" role="toolbar"></div>
+                <template id="learn-filter-template">
+                    <button aria-pressed="false" class="kc-chip" type="button"></button>
+                </template>
+            </div>
+            <template id="learn-module-0-template">
+                <article class="lp-m1" data-rv="">
+                    <div class="lp-cover">
+                        <span class="pp-badge" data-kind="course"></span>
+                        <span class="pp-mark"></span>
+                        <img alt="" class="kc-shape lp-cshape" style="--t: 7s" />
+                        <span class="lp-ccode"></span>
+                    </div>
+                    <div class="lp-mbody">
+                        <span class="lp-mnum"></span>
+                        <h3 class="lp-mtitle"></h3>
+                        <p class="lp-mblurb"></p>
+                        <div class="pp-meta lp-mmeta"></div>
+                        <div class="lp-mfoot">
+                            <span class="lp-free"></span>
+                            <a class="kc-btn" href="/sign-up">Start learning free</a>
+                        </div>
+                    </div>
+                </article>
+            </template>
+            <template id="learn-module-1-template">
+                <article class="lp-m2" data-rv="">
+                    <div class="lp-cover">
+                        <span class="pp-badge" data-kind="dev"></span>
+                        <span class="pp-mark"></span>
+                        <img alt="" class="kc-shape lp-cshape" style="--t: 8s; --d: -2s" />
+                        <span class="lp-ccode"></span>
+                    </div>
+                    <div class="lp-mbody">
+                        <span class="lp-mnum"></span>
+                        <h3 class="lp-mtitle"></h3>
+                        <p class="lp-mblurb"></p>
+                        <div class="pp-meta lp-mmeta"></div>
+                        <div class="lp-mfoot">
+                            <span class="lp-dev"></span>
+                            <button class="pp-cbtn lp-ask" data-on="false" type="button">
+                                Get notified
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </template>
+            <template id="learn-outline-template">
+                <details class="lp-course-outline" data-rv="">
+                    <summary>
+                        <b data-outline-title=""></b>
+                        <span></span>
+                    </summary>
+                    <div class="lp-course-outline-content">
+                        <p class="lp-mlearn"></p>
+                        <div aria-label="Module topics" class="lp-topics" role="tablist"></div>
+                        <div aria-label="Lessons" class="lp-lessons" role="tabpanel">
+                            <div class="lp-lhead">
+                                <b></b>
+                                <span></span>
+                            </div>
+                            <ol></ol>
+                        </div>
+                    </div>
+                </details>
+            </template>
+            <template id="learn-topic-template">
+                <button aria-selected="false" class="lp-topic" role="tab" type="button">
+                    <span aria-hidden="true" class="mkc" data-s="start"></span>
+                    <span>
+                        <b></b>
+                        <em></em>
+                    </span>
+                </button>
+            </template>
+            <div aria-live="polite" id="learn-catalogue-status" role="status">
+                <p id="learn-catalogue-message">Loading courses and modules…</p>
+                <button
+                    class="kc-btn kc-btn-ghost"
+                    hidden=""
+                    id="learn-catalogue-retry"
+                    type="button">
+                    Try again
+                </button>
+            </div>
+            <div hidden="" id="learn-modules"></div>
+            <template id="learn-course-template">
+                <article class="pp-card" data-rv="">
+                    <div class="pp-cover lp-scover">
+                        <span class="pp-code"></span>
+                        <span class="pp-mark"></span>
+
+                        <span class="pp-badge" data-kind="soon"></span>
+                        <img alt="" class="pp-cshape" />
+                    </div>
+                    <div class="pp-body">
+                        <span class="pp-cat"></span>
+                        <h3 class="pp-title lp-stitle"></h3>
+                        <p class="pp-blurb"></p>
+                        <div class="pp-foot">
+                            <span class="lp-dev"></span>
+                            <button class="pp-cbtn lp-ask" data-on="false" type="button">
+                                Get notified
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </template>
+            <div hidden="" id="learn-courses">
+                <div class="lp-soonhead">
+                    <h3>More courses on the way</h3>
+                    <span>Same logic maps, new languages and tools.</span>
+                </div>
+                <div class="lp-soon"></div>
+            </div>
+            <div class="lp-notify" hidden="" id="lp-notify">
+                <div class="lp-ntext">
+                    <b></b>
+                    <span>Email registration is not available yet.</span>
+                </div>
+                <div class="hk-nform">
+                    <label class="hk-sr" for="lp-nin">Your email</label>
+                    <input
+                        autocomplete="email"
+                        class="hk-nin"
+                        id="lp-nin"
+                        placeholder="you@example.com"
+                        type="email" />
+                    <button class="kc-btn hk-nbtn" id="learn-notify-send" type="button">
+                        Notify me
+                    </button>
+                </div>
+                <span class="hk-nerr" hidden="" role="status">
+                    Enter an email like name@example.com.
+                </span>
+                <button
+                    aria-label="Close"
+                    class="kc-icon lp-nx"
+                    id="learn-notify-close"
+                    type="button">
+                    <svg
+                        fill="none"
+                        height="16"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-width="2.2"
+                        viewBox="0 0 24 24"
+                        width="16">
+                        <path d="M6 6l12 12M18 6L6 18"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+    <section class="kc-sec kc-dark lp-logic">
+        <div aria-hidden="true" class="pp-sphere"></div>
+        <div class="kc-wrap lp-lgrid">
+            <div class="lp-lcopy">
+                <h2 class="kc-h2 pp-dk" data-rv="">Map it once. Write it in any language.</h2>
+                <p class="kc-lead pp-dkm">
+                    The flowchart does not change between languages. Java comes first, and Python
+                    Basics will use the same logic maps.
+                </p>
+                <ul class="pp-points">
+                    <li data-rv="">
+                        <span class="kc-num">1</span>
+                        <div>
+                            <b>Logic precedes code</b>
+                            <span>
+                                You decide what the program does before you decide how to write it.
+                            </span>
+                        </div>
+                    </li>
+                    <li data-rv="">
+                        <span class="kc-num">2</span>
+                        <div>
+                            <b>Checked before you type</b>
+                            <span>
+                                A wrong decision is caught on the flowchart, where it is quick to
+                                fix.
+                            </span>
+                        </div>
+                    </li>
+                    <li data-rv="">
+                        <span class="kc-num">3</span>
+                        <div>
+                            <b>Ready for the next language</b>
+                            <span>
+                                Learn a new syntax without learning to think all over again.
+                            </span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="lp-lvis" data-rv="right">
+                <div class="lp-flowcard">
+                    <span class="lp-fl">The logic</span>
+                    <svg
+                        aria-label="Flowchart: is the average 50 or more? Yes prints Pass, no prints Fail."
+                        class="lp-mini"
+                        role="img"
+                        viewBox="0 0 220 210">
+                        <g fill="none" stroke="#ECECF6" stroke-opacity="0.45" stroke-width="1.4">
+                            <path d="M110 92 L50 130 M110 92 L170 130"></path>
+                        </g>
+                        <path
+                            d="M110 20 L160 60 L110 100 L60 60 Z"
+                            fill="rgba(230,160,26,0.18)"
+                            stroke="#E6A01A"
+                            stroke-width="2"></path>
+                        <text class="lt" x="110" y="64">avg &gt;= 50?</text>
+                        <rect
+                            fill="rgba(47,85,212,0.18)"
+                            height="36"
+                            rx="6"
+                            stroke="#6C8BFF"
+                            stroke-width="1.6"
+                            width="80"
+                            x="10"
+                            y="132"></rect>
+                        <text class="lt" x="50" y="155">Pass</text>
+                        <rect
+                            fill="rgba(47,85,212,0.18)"
+                            height="36"
+                            rx="6"
+                            stroke="#6C8BFF"
+                            stroke-width="1.6"
+                            width="80"
+                            x="130"
+                            y="132"></rect>
+                        <text class="lt" x="170" y="155">Fail</text>
+                        <text class="ll" x="64" y="112">yes</text>
+                        <text class="ll" x="148" y="112">no</text>
+                    </svg>
+                </div>
+                <div class="lp-codes">
+                    <div class="lp-code">
+                        <div class="lp-chead">
+                            <span>Java</span>
+                            <em class="lp-on">Module 1</em>
+                        </div>
+                        <pre
+                            class="kw-pre"><span data-hl="false"><i>1</i><span class="k">if</span> (<span class="v">avg</span> &gt;= <span class="n">50</span>) {</span><span data-hl="false"><i>2</i>    <span class="t">System</span>.<span class="v">out</span>.<span class="f">println</span>(<span class="s">"Pass"</span>);</span><span data-hl="false"><i>3</i>} <span class="k">else</span> {</span><span data-hl="false"><i>4</i>    <span class="t">System</span>.<span class="v">out</span>.<span class="f">println</span>(<span class="s">"Fail"</span>);</span><span data-hl="false"><i>5</i>}</span></pre>
+                    </div>
+                    <div class="lp-code">
+                        <div class="lp-chead">
+                            <span>Python</span>
+                            <em>Coming soon</em>
+                        </div>
+                        <pre
+                            class="kw-pre"><span data-hl="false"><i>1</i><span class="k">if</span> <span class="v">avg</span> &gt;= <span class="n">50</span>:</span><span data-hl="false"><i>2</i>    <span class="f">print</span>(<span class="s">"Pass"</span>)</span><span data-hl="false"><i>3</i><span class="k">else</span>:</span><span data-hl="false"><i>4</i>    <span class="f">print</span>(<span class="s">"Fail"</span>)</span></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="kc-sec lp-skills">
+        <div class="kc-wrap">
+            <div class="kc-shead" data-rv="">
+                <h2 class="kc-h2">Six skills by the end of Module 1.</h2>
+                <p class="kc-lead">And five finished projects in your GitHub to show for them.</p>
+            </div>
+            <div class="lp-sgrid">
+                <div class="lp-skill" data-rv="">
+                    <span class="kc-num">1</span>
+                    <b>Logic mapping</b>
+                    <span>Turn a problem into a flowchart before you write code.</span>
+                </div>
+                <div class="lp-skill" data-rv="">
+                    <span class="kc-num">2</span>
+                    <b>Algorithm design</b>
+                    <span>Plan the steps and decisions that solve it.</span>
+                </div>
+                <div class="lp-skill" data-rv="">
+                    <span class="kc-num">3</span>
+                    <b>Java syntax</b>
+                    <span>Write clear Java: values, decisions, loops and methods.</span>
+                </div>
+                <div class="lp-skill" data-rv="">
+                    <span class="kc-num">4</span>
+                    <b>Data handling</b>
+                    <span>Read input, keep values in arrays, then total and search them.</span>
+                </div>
+                <div class="lp-skill" data-rv="">
+                    <span class="kc-num">5</span>
+                    <b>Structured code</b>
+                    <span>Split a program into methods that each do one job.</span>
+                </div>
+                <div class="lp-skill" data-rv="">
+                    <span class="kc-num">6</span>
+                    <b>Debugging</b>
+                    <span>Trace your logic and fix what the tests catch.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="kc-sec lp-faq">
+        <div class="kc-wrap kc-split pp-faqgrid">
+            <h2 class="kc-h2 pp-faqh" data-rv="">Questions students ask first</h2>
+            <div class="kc-faqs" data-rv="">
+                <div class="kc-faq" data-open="true">
+                    <button
+                        aria-controls="learn-faq-1"
+                        aria-expanded="true"
+                        class="kc-fq"
+                        type="button">
+                        <span>Do I need programming experience?</span>
+                        <span class="kc-fq-i kc-fq-plus">
+                            <svg
+                                aria-hidden="true"
+                                fill="none"
+                                height="18"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                width="18">
+                                <path d="M12 5v14M5 12h14"></path>
+                            </svg>
+                        </span>
+                        <span class="kc-fq-i kc-fq-minus">
+                            <svg
+                                aria-hidden="true"
+                                fill="none"
+                                height="18"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                width="18">
+                                <path d="M5 12h14"></path>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="kc-fa" id="learn-faq-1">
+                        <p>
+                            No. KATCODE starts with logic and flowcharts, then guides you step by
+                            step to complete Java projects.
+                        </p>
+                    </div>
+                </div>
+                <div class="kc-faq" data-open="false">
+                    <button
+                        aria-controls="learn-faq-2"
+                        aria-expanded="false"
+                        class="kc-fq"
+                        type="button">
+                        <span>How is this different from video tutorials?</span>
+                        <span class="kc-fq-i kc-fq-plus">
+                            <svg
+                                aria-hidden="true"
+                                fill="none"
+                                height="18"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                width="18">
+                                <path d="M12 5v14M5 12h14"></path>
+                            </svg>
+                        </span>
+                        <span class="kc-fq-i kc-fq-minus">
+                            <svg
+                                aria-hidden="true"
+                                fill="none"
+                                height="18"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                width="18">
+                                <path d="M5 12h14"></path>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="kc-fa" id="learn-faq-2" inert="">
+                        <p>
+                            You map the logic and plan the structure before you build, then work in
+                            small steps. The goal is to build on your own when there is no tutorial.
+                        </p>
+                    </div>
+                </div>
+                <div class="kc-faq" data-open="false">
+                    <button
+                        aria-controls="learn-faq-3"
+                        aria-expanded="false"
+                        class="kc-fq"
+                        type="button">
+                        <span>What is repository handover?</span>
+                        <span class="kc-fq-i kc-fq-plus">
+                            <svg
+                                aria-hidden="true"
+                                fill="none"
+                                height="18"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                width="18">
+                                <path d="M12 5v14M5 12h14"></path>
+                            </svg>
+                        </span>
+                        <span class="kc-fq-i kc-fq-minus">
+                            <svg
+                                aria-hidden="true"
+                                fill="none"
+                                height="18"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                width="18">
+                                <path d="M5 12h14"></path>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="kc-fa" id="learn-faq-3" inert="">
+                        <p>
+                            When you complete a guided project, it is pushed to your personal GitHub
+                            account, so you own it and can keep developing it as portfolio evidence.
+                        </p>
+                    </div>
+                </div>
+                <div class="kc-faq" data-open="false">
+                    <button
+                        aria-controls="learn-faq-4"
+                        aria-expanded="false"
+                        class="kc-fq"
+                        type="button">
+                        <span>Will I get a certificate?</span>
+                        <span class="kc-fq-i kc-fq-plus">
+                            <svg
+                                aria-hidden="true"
+                                fill="none"
+                                height="18"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                width="18">
+                                <path d="M12 5v14M5 12h14"></path>
+                            </svg>
+                        </span>
+                        <span class="kc-fq-i kc-fq-minus">
+                            <svg
+                                aria-hidden="true"
+                                fill="none"
+                                height="18"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                width="18">
+                                <path d="M5 12h14"></path>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="kc-fa" id="learn-faq-4" inert="">
+                        <p>
+                            KATCODE focuses on proof of execution: a public GitHub portfolio of real
+                            projects that recruiters can look at and run.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="kc-band">
+        <div class="kc-wrap">
+            <div class="kc-bandin" data-rv="zoom">
+                <h2 class="kc-h2">Start with the logic.</h2>
+                <p class="kc-lead">Start learning with no programming experience needed.</p>
+                <a class="kc-btn" href="/sign-up">Start learning free</a>
+            </div>
+        </div>
+    </section>
+</main>

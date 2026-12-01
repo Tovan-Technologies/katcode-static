@@ -1,0 +1,732 @@
+.kc5 * {
+    box-sizing: border-box;
+}
+.kc5 a {
+    color: inherit;
+    text-decoration: none;
+}
+.kc5 button,
+.kc5 input,
+.kc5 select,
+.kc5 textarea {
+    font: inherit;
+    color: inherit;
+}
+.kc5 button {
+    cursor: pointer;
+}
+.kc5 button:disabled,
+.kc5 input:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+.kc5 a:focus-visible,
+.kc5 button:focus-visible,
+.kc5 input:focus-visible,
+.kc5 textarea:focus-visible,
+.kc5 select:focus-visible,
+.kc5 summary:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 4px;
+}
+.kc5 [hidden] {
+    display: none !important;
+}
+.kc5 .wrap {
+    width: min(1120px, calc(100% - 64px));
+    margin-inline: auto;
+}
+.kc5 .mono,
+.kc5 .eyebrow {
+    font-family: Geist, Arial, sans-serif;
+}
+.kc5 .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin: 0 0 24px;
+}
+.kc5 .lead {
+    font-size: clamp(17px, 2vw, 21px);
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 620px;
+    margin: 20px 0 0;
+}
+.kc5 h1,
+.kc5 h2,
+.kc5 h3,
+.kc5 p {
+    margin: 0;
+}
+.kc5 h1,
+.kc5 h2 {
+    letter-spacing: -0.055em;
+    line-height: 1.06;
+}
+.kc5 h1 {
+    font-size: clamp(46px, 7vw, 92px);
+    font-weight: 650;
+}
+.kc5 h2 {
+    font-size: clamp(31px, 4vw, 52px);
+    font-weight: 630;
+}
+.kc5 h3 {
+    font-size: 21px;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+    font-weight: 600;
+}
+.kc5 .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 21px;
+    background: var(--btn);
+    color: var(--btn-ink);
+    border: 1px solid var(--btn);
+    border-radius: 12px;
+    font-weight: 600;
+}
+.kc5 .btn.secondary {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line2);
+}
+.kc5 .btn:hover {
+    filter: brightness(0.9);
+}
+.kc5 .textlink {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.kc5 .section {
+    padding: 100px 0;
+    border-top: 1px solid var(--line2);
+}
+.kc5 {
+    font-family: Geist, Arial, sans-serif;
+    color: var(--ink);
+    --g: clamp(22px, 5vw, 64px);
+    --max: 1200px;
+    line-height: 1.55;
+    overflow: clip;
+}
+.kc5 * {
+    font-family: inherit;
+}
+.kc5 code,
+.kc5 pre,
+.kc5 pre * {
+    font-family: "Geist Mono", monospace;
+}
+.kc5 .frame {
+    max-width: var(--max);
+    margin: auto;
+    padding-inline: var(--g);
+}
+.kc5 .label {
+    font-weight: 650;
+    font-size: 14px;
+    letter-spacing: 0;
+    color: var(--link);
+    margin-bottom: 16px;
+}
+.kc5 h1 {
+    font-size: clamp(44px, 5.3vw, 78px);
+    font-weight: 680;
+    line-height: 1.035;
+    letter-spacing: -0.058em;
+}
+.kc5 h2 {
+    font-size: clamp(29px, 3.4vw, 49px);
+    font-weight: 650;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+}
+.kc5 h3 {
+    font-weight: 650;
+    font-size: 21px;
+    letter-spacing: -0.025em;
+}
+.kc5 .intro {
+    font-size: clamp(17px, 1.55vw, 20px);
+    line-height: 1.55;
+    color: var(--ink2);
+    max-width: 580px;
+    margin-top: 19px;
+}
+.kc5 .subtle {
+    color: var(--muted);
+}
+.kc5 .shape {
+    display: block;
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+}
+.kc5 .button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 21px;
+    border-radius: 12px;
+    border: 1px solid var(--btn);
+    background: var(--btn);
+    color: var(--btn-ink);
+    font-weight: 620;
+    font-size: 15px;
+    transition:
+        transform 0.18s,
+        opacity 0.18s;
+}
+.kc5 .button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+.kc5 .button.secondary {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line2);
+}
+.kc5 .credit {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.kc5 .art {
+    position: relative;
+    min-width: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+}
+.kc5 .art img {
+    width: 100%;
+    max-width: 370px;
+    height: 265px;
+    object-fit: contain;
+    display: block;
+}
+.kc5 .art .asset-note {
+    display: none;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 20px;
+    text-align: center;
+}
+.kc5 .art.unavailable img {
+    visibility: hidden;
+}
+.kc5 .art.unavailable .asset-note {
+    display: block;
+    position: absolute;
+    top: 43%;
+    max-width: 230px;
+}
+.kc5 .art.unavailable .credit {
+    position: relative;
+}
+.kc5 .closing {
+    border-top: 1px solid var(--line2);
+    padding-block: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+.kc5 .closing h2 {
+    font-size: clamp(25px, 3vw, 38px);
+}
+.kc5 .closing p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+.kc5 .inline-link {
+    color: var(--link);
+    font-weight: 550;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.contact5 .contact-grid {
+    display: grid;
+    grid-template-columns: 0.83fr 1.17fr;
+    gap: clamp(36px, 7vw, 92px);
+    padding-block: 54px 75px;
+    align-items: start;
+}
+.contact5 .contact-intro {
+    padding-top: 18px;
+}
+.contact5 .contact-intro h1 {
+    font-size: clamp(43px, 5vw, 69px);
+}
+.contact5 .contact-intro .art {
+    margin-top: 20px;
+}
+.contact5 .contact-intro .art img {
+    max-width: 290px;
+    height: 218px;
+}
+.contact5 .chat {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    border-top: 1px solid var(--line2);
+    padding-top: 21px;
+    margin-top: 24px;
+}
+.contact5 .chat .wa-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 45px;
+    height: 45px;
+    background: var(--kc-landing-green-soft);
+    color: var(--kc-landing-green);
+    border-radius: 12px;
+}
+.contact5 .chat .wa-icon svg {
+    width: 26px;
+    height: 26px;
+}
+.contact5 .chat h3 {
+    font-size: 20px;
+}
+.contact5 .chat p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 5px 0 13px;
+}
+.contact5 .chat .button {
+    background: var(--kc-landing-green-soft);
+    color: var(--kc-landing-green);
+    border-color: transparent;
+    min-height: 43px;
+    padding-inline: 16px;
+}
+.contact5 .chat .phone {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+.contact5 .faq-note {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 24px;
+}
+.contact5 .inquiry {
+    padding: clamp(22px, 3.1vw, 38px);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 18px 55px -45px var(--ink);
+}
+.contact5 .inquiry h2 {
+    font-size: clamp(27px, 3vw, 37px);
+}
+.contact5 .inquiry > p {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 8px 0 27px;
+}
+.contact5 .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+.contact5 .field {
+    display: grid;
+    gap: 7px;
+    margin-bottom: 17px;
+    min-width: 0;
+}
+.contact5 label {
+    font-size: 14px;
+    font-weight: 600;
+}
+.contact5 input,
+.contact5 select,
+.contact5 textarea {
+    width: 100%;
+    min-width: 0;
+    background: var(--bg);
+    border: 1px solid var(--line2);
+    border-radius: 10px;
+    padding: 11px 13px;
+    min-height: 48px;
+    font-size: 15px;
+    outline: none;
+}
+.contact5 textarea {
+    min-height: 135px;
+    resize: vertical;
+}
+.contact5 input:focus,
+.contact5 select:focus,
+.contact5 textarea:focus {
+    border-color: var(--link);
+    outline: 1px solid var(--link);
+}
+.contact5 .form-meta {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0 0 17px;
+}
+.contact5 .form-meta a {
+    color: var(--link);
+    text-decoration: underline;
+}
+.contact5 form .btn {
+    width: 100%;
+    min-height: 49px;
+}
+.contact5 .form-status {
+    margin-top: 12px;
+    font-size: 14px;
+    background: var(--bg);
+    border: 1px solid var(--line2);
+    padding: 12px;
+    border-radius: 10px;
+}
+@media (max-width: 830px) {
+    .contact5 .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    .contact5 .contact-grid {
+        padding-block: 28px 55px;
+    }
+    .contact5 .contact-intro {
+        padding-top: 0;
+    }
+    .contact5 .contact-intro .art img {
+        height: 180px;
+    }
+    .kc5 .closing {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+@media (max-width: 420px) {
+    .contact5 .field-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .contact5 .inquiry {
+        padding: 20px 16px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kc5 *,
+    .kc5 *::before,
+    .kc5 *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+.kc5 .label,
+.kc5 .eyebrow {
+    display: none !important;
+}
+.kc5 .art.unavailable img {
+    display: none;
+}
+.kc5 .art.unavailable {
+    min-height: 0;
+    align-content: start;
+    justify-items: start;
+}
+.kc5 .art.unavailable figcaption {
+    margin: 8px 0 0;
+}
+.contact5 .contact-intro:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    width: clamp(180px, 30vw, 420px);
+    height: clamp(150px, 25vw, 340px);
+    border-radius: 35%;
+    transform: rotate(-14deg);
+    background: radial-gradient(
+        ellipse at center,
+        rgba(82, 103, 229, 0.16),
+        rgba(82, 103, 229, 0) 72%
+    );
+    filter: blur(20px);
+    right: 3%;
+    top: 0;
+}
+.contact5 .contact-intro {
+    position: relative;
+    isolation: isolate;
+}
+.contact5 .contact-intro:before {
+    right: 0;
+    top: 21%;
+    opacity: 0.55;
+}
+@media (max-width: 830px) {
+    .contact5 .contact-intro:before {
+        opacity: 0.4;
+    }
+}
+.kc5 {
+    --page-width: 1120px;
+}
+.kc5 .frame {
+    width: min(1120px, calc(100% - 64px));
+    margin-inline: auto;
+}
+.kc5 h1 {
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.06;
+    letter-spacing: -0.055em;
+    font-weight: 650;
+}
+.kc5 h2 {
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    font-weight: 620;
+}
+.kc5 .intro {
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--muted);
+}
+.kc5 .art.unavailable {
+    display: none;
+}
+.kc5 .art {
+    display: none;
+}
+.kc5 .art:has(img.loaded) {
+    display: grid;
+}
+.kc5 .art img {
+    object-fit: contain;
+}
+.kc5 .button,
+.kc5 .btn {
+    border-radius: 9px;
+    font-weight: 600;
+}
+.kc5 .opening:before,
+.kc5 .faq-top:before,
+.kc5 .contact-intro:before {
+    display: none;
+}
+.contact5 .contact-grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 80px;
+    padding: 70px 0 90px;
+}
+.contact5 .contact-intro h1 {
+    font-size: clamp(40px, 5vw, 60px);
+}
+.contact5 .contact-intro .art {
+    margin-top: 22px;
+}
+.contact5 .chat {
+    border-top: 1px solid var(--line2);
+    padding-top: 26px;
+    margin-top: 34px;
+}
+.contact5 .inquiry {
+    border-radius: 16px;
+    box-shadow: none;
+    padding: 32px;
+}
+.contact5 .inquiry h2 {
+    font-size: 27px;
+}
+.contact5 input,
+.contact5 select,
+.contact5 textarea {
+    background: var(--card);
+    border-radius: 8px;
+}
+.contact5 .field {
+    margin-bottom: 18px;
+}
+@media (max-width: 830px) {
+    .kc5 .frame {
+        width: calc(100% - 40px);
+    }
+    .contact5 .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 36px 0 55px;
+    }
+    .contact5 .inquiry {
+        padding: 24px;
+    }
+}
+.kc5 {
+    font-family: Geist, Inter, Arial, sans-serif;
+}
+.kc5 .frame {
+    width: min(1120px, calc(100% - 64px));
+}
+.kc5 h1 {
+    font-size: clamp(44px, 5.5vw, 76px);
+    font-weight: 700;
+    letter-spacing: -0.057em;
+    line-height: 1.04;
+}
+.kc5 h2 {
+    font-weight: 650;
+    letter-spacing: -0.035em;
+}
+.kc5 p {
+    line-height: 1.65;
+}
+.kc5 button,
+.kc5 input,
+.kc5 select,
+.kc5 textarea {
+    font-family: inherit;
+}
+.kc5 :is(button, a, summary, input, select, textarea):focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 4px;
+}
+.kc5 .button {
+    box-shadow: none !important;
+}
+.contact5 .contact-grid {
+    gap: 64px;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    padding: 56px 0 80px;
+    align-items: start;
+}
+.contact5 .contact-intro h1 {
+    font-size: clamp(44px, 5.5vw, 74px);
+}
+.contact5 .contact-intro .intro {
+    max-width: 390px;
+}
+.contact5 .contact-visual {
+    position: relative;
+    height: 196px;
+    margin: 28px 0 24px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line2);
+    background: radial-gradient(ellipse at 48% 65%, rgba(80, 106, 224, 0.14), transparent 68%);
+}
+.contact5 .contact-visual svg {
+    width: 260px;
+    max-width: 100%;
+    height: 170px;
+}
+.contact5 .chat {
+    border: 1px solid var(--line2);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 0;
+    background: transparent;
+    box-shadow: none;
+    gap: 14px;
+}
+.contact5 .chat h3 {
+    font-size: 17px;
+    font-weight: 650;
+}
+.contact5 .chat p {
+    font-size: 14px;
+}
+.contact5 .whatsapp {
+    background: #127a4a !important;
+    color: white !important;
+    border-color: #127a4a !important;
+    box-shadow: none !important;
+}
+.contact5 .inquiry {
+    border: 1px solid var(--line2);
+    background: var(--card);
+    border-radius: 16px;
+    padding: 32px 36px;
+    box-shadow: none !important;
+}
+.contact5 .inquiry h2 {
+    font-size: 29px;
+    margin-bottom: 6px;
+}
+.contact5 .inquiry > p {
+    margin-bottom: 26px;
+}
+.contact5 .field label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+.contact5 input,
+.contact5 select,
+.contact5 textarea {
+    border: 1px solid var(--line2);
+    background: var(--bg);
+    min-height: 48px;
+    font-size: 15px;
+}
+.contact5 textarea {
+    min-height: 116px;
+}
+.contact5 .btn {
+    min-height: 48px;
+    box-shadow: none !important;
+}
+.contact5 .form-meta {
+    font-size: 13px;
+}
+.contact5 .faq-note {
+    margin: 20px 0 0;
+    font-size: 14px;
+}
+.contact5 .wa-icon {
+    flex-shrink: 0;
+}
+@media (max-width: 830px) {
+    .kc5 .frame {
+        width: calc(100% - 40px);
+    }
+    .contact5 .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 36px 0 55px;
+    }
+    .contact5 .contact-visual {
+        height: 150px;
+        margin-top: 16px;
+    }
+    .contact5 .contact-visual svg {
+        height: 140px;
+    }
+    .contact5 .inquiry {
+        padding: 24px 20px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kc5 * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}

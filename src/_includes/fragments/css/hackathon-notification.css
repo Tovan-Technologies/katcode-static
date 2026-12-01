@@ -1,0 +1,44 @@
+.hk-nform {
+    display: flex;
+    gap: 8px;
+    max-width: 460px;
+    animation: kcIn 0.35s ease both;
+}
+.hk-nin {
+    flex: 1;
+    min-width: 0;
+    height: 52px;
+    padding: 0 16px;
+    border-radius: 14px;
+    border: 1px solid var(--line2);
+    background: var(--card);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+}
+.hk-nin:focus {
+    border-color: var(--link);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--link) 22%, transparent);
+}
+.hk-nbtn {
+    min-height: 52px;
+}
+.hk-nerr {
+    font-size: 14px;
+    color: #c2362d;
+}
+.kc-root[data-theme="dark"] .hk-nerr {
+    color: #ff8f86;
+}
+.hk-ndone {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ok);
+}
+.hk-ndone svg path {
+    stroke: var(--ok);
+}

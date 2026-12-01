@@ -1,0 +1,122 @@
+/* Shared baseline for the three standalone information pages. */
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 104px;
+}
+body {
+    margin: 0;
+    font-family: Geist, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+button {
+    cursor: pointer;
+}
+button:disabled,
+input:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+[hidden] {
+    display: none !important;
+}
+.skip {
+    position: fixed;
+    left: 16px;
+    top: 10px;
+    transform: translateY(-200%);
+    z-index: 100;
+    background: var(--card);
+    padding: 10px;
+}
+.skip:focus {
+    transform: none;
+}
+/* Shared footer presentation for this standalone page only. */
+footer .kc-flink {
+    color: #a9a9c2 !important;
+    text-decoration: none;
+    font-size: 14.5px;
+    transition: color 0.15s;
+}
+footer .kc-flink:hover {
+    color: #fff !important;
+}
+footer .kc-newsin {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+}
+footer .kc-newsin::placeholder {
+    color: #7c7c98;
+}
+footer .kc-newsbtn {
+    height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    background: #ececf6;
+    color: #12112a;
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: not-allowed;
+}
+footer svg[role="img"] {
+    width: auto;
+    aspect-ratio: 148/32;
+}
+footer .kc-fcols {
+    gap: 32px 38px !important;
+}
+footer .kc-ftop {
+    gap: 48px !important;
+}
+footer .kc-news-unavailable {
+    font-size: 13px;
+    margin: 0;
+    color: #a9a9c2;
+}
+@media (max-width: 900px) {
+    footer .kc-ftop {
+        flex-direction: column !important;
+        gap: 40px !important;
+    }
+}
+@media (max-width: 640px) {
+    footer .kc-fcols {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 28px !important;
+        width: 100%;
+    }
+    footer .kc-fcols > div {
+        min-width: 0 !important;
+    }
+    footer .kc-finner {
+        padding: 0 20px !important;
+    }
+}

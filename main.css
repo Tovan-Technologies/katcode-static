@@ -1,2 +1,5 @@
-@import "tailwindcss";
-@source "./src";
+@import "tailwindcss" source(none);
+@import "./src/_includes/fragments/css/tailwind-theme.css";
+@source "./src/pages/**/markup.html";
+@source "./src/_includes/fragments/html/*.html";
+@source "./src/ts";

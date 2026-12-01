@@ -1,24 +1,58 @@
 {
-  "name": "katcode-ui",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "yokha": "npx @tailwindcss/cli -i ./main.css -o ./src/main.css",
-    "jonga": "npx @tailwindcss/cli -i ./main.css  -o ./_src/main.css --watch",
-    "myserver": "live-server",
-    "build:site": "eleventy --input=src --output=_site"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "@11ty/eleventy": "^3.1.8",
-    "@tailwindcss/cli": "^4.3.2",
-    "@tailwindcss/oxide-linux-x64-gnu": "^4.3.2",
-    "live-server": "^1.2.0",
-    "parse5": "^8.1.1",
-    "prettier": "^3.10.1",
-    "tailwindcss": "^4.3.2"
-  }
+    "name": "katcode-ui",
+    "version": "1.0.0",
+    "description": "KATCODE public website and frontend build system.",
+    "scripts": {
+        "build:site": "eleventy --input=src --output=_src",
+        "dev": "npm run build:dev && npm run serve",
+        "check:types": "tsc --noEmit",
+        "build:prepare": "node scripts/build/prepare-assets.cjs",
+        "build:js": "npm run check:types && babel src/ts --extensions .ts --out-dir .build/public/js",
+        "build:css": "tailwindcss -i main.css -o .build/public/css/tailwind.css --minify",
+        "build": "npm run clean:output && npm run build:prepare && npm run build:js:production && npm run build:css && npm run build:site && npm run build:css:optimise && npm run build:html:optimise && npm run report:build",
+        "serve": "eleventy --serve --input=src --output=_src",
+        "dev:edge": "npm run build && wrangler pages dev _src",
+        "check:static": "node scripts/validation/check-information.cjs && node scripts/validation/check-final-pages.cjs && node scripts/validation/check-production-links.cjs && npm run check:native && npm run check:assets",
+        "test:browser": "playwright test",
+        "check:format": "prettier --check \"src/**/*.{html,css,ts,js,cjs,mjs,json}\" \"scripts/**/*.{js,cjs,mjs}\" \"tests/**/*.{ts,js,cjs,mjs}\" \"docs/**/*.md\" \"*.config.{js,ts,json}\" \"tsconfig.json\" \"package.json\" \"main.css\"",
+        "format": "prettier --write \"src/**/*.{html,css,ts,js,cjs,mjs,json}\" \"scripts/**/*.{js,cjs,mjs}\" \"tests/**/*.{ts,js,cjs,mjs}\" \"docs/**/*.md\" \"*.config.{js,ts,json}\" \"tsconfig.json\" \"package.json\" \"main.css\"",
+        "verify": "npm run build && npm run check:static && npm run test:browser",
+        "test:browser:headed": "playwright test --headed --workers=1",
+        "test:browser:ui": "playwright test --ui",
+        "test:services": "npm run build:js && node --test tests/services/shared-services.test.mjs",
+        "check:native": "node scripts/validation/check-native-output.cjs",
+        "check:legal": "node scripts/validation/check-legal-final.cjs && node scripts/validation/check-legal.cjs && node scripts/validation/check-privacy.cjs && node scripts/validation/check-remaining-legal.cjs",
+        "check:assets": "node scripts/validation/check-assets.cjs",
+        "build:js:production": "npm run check:types && babel src/ts --extensions .ts --out-dir .build/public/js --minified",
+        "clean:output": "node scripts/build/clean-output.cjs",
+        "report:build": "node scripts/build/report-build-size.cjs",
+        "build:dev": "npm run build:prepare && npm run build:js && npm run build:css && npm run build:site",
+        "build:css:optimise": "node scripts/build/minify-css.cjs",
+        "test:browser:production": "playwright test --config=playwright.production.config.ts",
+        "test:production": "npm run build && KATCODE_VALIDATE_PRODUCTION=1 npm run check:static && KATCODE_VALIDATE_PRODUCTION=1 npm run check:legal && npm run test:services && npm run test:browser:production",
+        "build:html:optimise": "node scripts/build/minify-html.mjs"
+    },
+    "license": "ISC",
+    "devDependencies": {
+        "@11ty/eleventy": "^3.1.8",
+        "@babel/cli": "8.1.4",
+        "@babel/core": "8.1.4",
+        "@babel/preset-env": "8.1.4",
+        "@babel/preset-typescript": "8.0.7",
+        "@playwright/test": "1.65.1",
+        "@tailwindcss/cli": "^4.3.2",
+        "lightningcss": "1.33.0",
+        "parse5": "8.1.1",
+        "prettier": "^3.10.1",
+        "tailwindcss": "^4.3.2",
+        "typescript": "7.0.2",
+        "wrangler": "4.169.1"
+    },
+    "private": true,
+    "packageManager": "npm@11.21.3",
+    "overrides": {
+        "miniflare": {
+            "ws": "8.23.1"
+        }
+    }
 }

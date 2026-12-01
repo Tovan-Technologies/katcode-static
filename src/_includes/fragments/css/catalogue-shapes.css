@@ -1,0 +1,40 @@
+/* the 3D shapes */
+.kc-shape {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+    animation: kcFloat var(--t, 7s) ease-in-out var(--d, 0s) infinite;
+    filter: drop-shadow(0 26px 24px rgba(30, 28, 70, 0.22));
+}
+.kc-root[data-theme="dark"] .kc-shape {
+    filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.55)) brightness(0.92);
+}
+.kc-far {
+    filter: blur(5px) drop-shadow(0 20px 20px rgba(30, 28, 70, 0.12)) !important;
+    opacity: 0.75;
+}
+@keyframes kcFloat {
+    0%,
+    100% {
+        translate: 0 0;
+        rotate: 0deg;
+    }
+    50% {
+        translate: 0 -12px;
+        rotate: 4deg;
+    }
+}
+@keyframes kcIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+.kc-in {
+    animation: kcIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) both;
+}

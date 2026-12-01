@@ -1,0 +1,198 @@
+/* top bar: the landing page's */
+.kc-head {
+    position: relative;
+    z-index: 20;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+.kc-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--ink);
+}
+.kc-nav {
+    display: flex;
+    gap: 30px;
+    font-size: 15px;
+}
+.kc-nav a {
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.82;
+    transition: opacity 0.15s;
+}
+.kc-nav a:hover {
+    opacity: 1;
+}
+.kc-nav a[aria-current="page"] {
+    opacity: 1;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--acc);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+}
+.kc-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.kc-login {
+    color: var(--ink) !important;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 8px 14px;
+    border: 1px solid var(--line2);
+    border-radius: 10px;
+}
+.kc-icon {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+.kc-icon:hover {
+    background: var(--line);
+    color: var(--ink);
+}
+.kc-menu {
+    display: none;
+    border: 1px solid var(--line2);
+    border-radius: 12px;
+}
+.kc-mmenu {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 76px;
+    z-index: 60;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 24px 50px -20px var(--shadow);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+}
+.kc-mmenu a {
+    padding: 14px 16px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 16px;
+    border-radius: 10px;
+}
+.kc-mmenu a[aria-current="page"] {
+    background: var(--line);
+    font-weight: 600;
+}
+.kc-short {
+    display: none;
+}
+.kc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 0 24px;
+    border-radius: 14px;
+    border: 0;
+    background: var(--btn);
+    color: var(--btn-ink) !important;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 14px 30px -16px var(--shadow);
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+.kc-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 18px 34px -16px var(--shadow);
+}
+.kc-btn-sm {
+    min-height: 40px;
+    font-size: 14px;
+    padding: 0 18px;
+    border-radius: 999px;
+    box-shadow: none;
+}
+.kc-btn-ghost {
+    background: transparent;
+    color: var(--ink) !important;
+    border: 1px solid var(--line2);
+    box-shadow: none;
+}
+.kc-btn-ghost:hover {
+    background: var(--line);
+    box-shadow: none;
+}
+.kc-more {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--link) !important;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+.kc-more:hover {
+    text-decoration-color: currentColor;
+}
+.kc-more-dk {
+    color: #9aaeff !important;
+}
+.kc-h1 {
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 0.96;
+    color: var(--ink);
+}
+.kc-h2 {
+    margin: 0;
+    font-size: clamp(36px, 4.2vw, 60px);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+    color: var(--ink);
+}
+.kc-lead {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 56ch;
+}
+.kc-sec {
+    position: relative;
+    padding: 120px 0;
+}

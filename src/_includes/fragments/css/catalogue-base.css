@@ -1,0 +1,106 @@
+html,
+body,
+* {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background: #ecedf3;
+}
+.kc-root {
+    --bg: #ecedf3;
+    --bg2: #e4e5ee;
+    --ink: #12112a;
+    --ink2: #2e2d48;
+    --muted: #5a5a75;
+    --faint: #8a8aa0;
+    --card: #fcfcfe;
+    --card2: #f5f5fa;
+    --line: rgba(18, 17, 42, 0.08);
+    --line2: rgba(18, 17, 42, 0.16);
+    --link: #2f55d4;
+    --btn: #12112a;
+    --btn-ink: #fcfcfe;
+    --glass: rgba(252, 252, 254, 0.72);
+    --shadow: rgba(30, 28, 70, 0.45);
+    --soft: rgba(30, 28, 70, 0.18);
+    --cv-start: linear-gradient(140deg, #e3f3ea 0%, #cfe9db 100%);
+    --ink-start: #0e5e3a;
+    --cv-process: linear-gradient(140deg, #e4e9fb 0%, #d2dbf7 100%);
+    --ink-process: #2a3f9a;
+    --cv-decision: linear-gradient(140deg, #fbf1dc 0%, #f6e3bc 100%);
+    --ink-decision: #7a5200;
+    --cv-end: linear-gradient(140deg, #fbe6e4 0%, #f5d2ce 100%);
+    --ink-end: #8e2a20;
+    --ok-bg: #e2f5eb;
+    --ok: #127a4a;
+    --plan-bg: #e8ecfb;
+    --plan: #2a3f9a;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Geist", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition:
+        background 0.3s,
+        color 0.3s;
+    overflow-x: hidden;
+}
+.kc-root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e0d20;
+    --bg2: #141330;
+    --ink: #ececf6;
+    --ink2: #d2d2e4;
+    --muted: #a2a2bc;
+    --faint: #76768f;
+    --card: #1a1934;
+    --card2: #22213f;
+    --line: rgba(255, 255, 255, 0.08);
+    --line2: rgba(255, 255, 255, 0.18);
+    --link: #9db2ff;
+    --btn: #ececf6;
+    --btn-ink: #12112a;
+    --glass: rgba(26, 25, 52, 0.72);
+    --shadow: rgba(0, 0, 0, 0.7);
+    --soft: rgba(0, 0, 0, 0.4);
+    --cv-start: linear-gradient(140deg, rgba(30, 158, 98, 0.26) 0%, rgba(30, 158, 98, 0.1) 100%);
+    --ink-start: #7fe3b0;
+    --cv-process: linear-gradient(140deg, rgba(47, 85, 212, 0.32) 0%, rgba(47, 85, 212, 0.12) 100%);
+    --ink-process: #afc0ff;
+    --cv-decision: linear-gradient(
+        140deg,
+        rgba(230, 160, 26, 0.28) 0%,
+        rgba(230, 160, 26, 0.1) 100%
+    );
+    --ink-decision: #f7cf77;
+    --cv-end: linear-gradient(140deg, rgba(210, 59, 50, 0.3) 0%, rgba(210, 59, 50, 0.1) 100%);
+    --ink-end: #ffa59c;
+    --ok-bg: rgba(30, 158, 98, 0.18);
+    --ok: #5adba0;
+    --plan-bg: rgba(47, 85, 212, 0.22);
+    --plan: #afc0ff;
+}
+.kc-root a {
+    color: inherit;
+}
+.kc-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+.mk {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+    display: block;
+}

@@ -1,0 +1,72 @@
+/* chips: the landing page's course filter */
+.kc-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.kc-chip {
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line2);
+    background: var(--glass);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        color 0.2s,
+        border-color 0.2s;
+}
+.kc-chip[aria-pressed="true"] {
+    background: var(--btn);
+    color: var(--btn-ink);
+    border-color: var(--btn);
+}
+/* FAQ: the landing page's */
+.kc-faqs {
+    border-bottom: 1px solid var(--line2);
+}
+.kc-faq {
+    border-top: 1px solid var(--line2);
+}
+.kc-fq {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+    padding: 16px 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+.kc-fq-minus,
+.kc-faq[data-open="true"] .kc-fq-plus {
+    display: none;
+}
+.kc-faq[data-open="true"] .kc-fq-minus {
+    display: block;
+}
+.kc-fa {
+    display: none;
+    padding: 0 48px 22px 0;
+}
+.kc-faq[data-open="true"] .kc-fa {
+    display: block;
+    animation: kcIn 0.35s ease both;
+}
+.kc-fa p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--muted);
+}
