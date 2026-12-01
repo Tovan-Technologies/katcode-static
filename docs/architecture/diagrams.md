@@ -1,10 +1,10 @@
 # KATCODE | Architecture and Engineering Diagrams
 
-**Milestone:** Phase 1 — Production frontend build infrastructure  
-**Baseline:** 1 December 2026  
+**Milestone:** Phase 1 — Production frontend build infrastructure\
+**Baseline:** 1 December 2026\
 **Scope:** Public website (`katcode-ui`) and planned platform integrations
 
-The solid connections describe implemented software or established source relationships; dashed connections describe planned integrations or external delivery not yet verified. Diagram colours are documentation conventions, not brand tokens. The repository, lockfile and CSS remain authoritative; these diagrams are a milestone snapshot, not a build-time inventory.
+**Notation:** Solid connectors denote established relationships; dashed connectors denote target integrations. Diagram colours encode architectural status rather than brand identity. This view set records the Phase 1 baseline; the repository remains the authoritative implementation record.
 
 ## 1. System context and deployment architecture
 
@@ -148,7 +148,7 @@ flowchart LR
     class WS secure;
 ```
 
-This is a selective dependency graph, not an exhaustive npm tree. The confirmed post-remediation audit reported zero known vulnerabilities. Keep the scoped override until a compatible upstream fix is verified; do not use forced major downgrades as a routine remediation. Generate the complete current tree with `npm ls --all --json` when needed.
+The dependency view covers direct tooling and security-relevant transitive dependencies. The Phase 1 audit recorded zero known vulnerabilities. The scoped override remains in effect until a compatible upstream fix satisfies dependency and regression checks. Major-version downgrades require explicit review. The complete resolved dependency graph is defined by `package-lock.json`.
 
 ## 4. Public sitemap
 
@@ -181,7 +181,7 @@ flowchart TB
     class Login,Signup external;
 ```
 
-This is a conceptual grouping of routes, not a claim that every page links directly from the home page. The generated HTML inventory is discovered automatically by the reference-build validator. Reserved routes are not implemented pages.
+The sitemap groups routes by functional responsibility rather than navigation-link topology. The reference-build validator derives the published route inventory dynamically. Reserved routes are excluded from the implemented route set.
 
 ## 5. Development repository structure
 
@@ -442,7 +442,7 @@ flowchart TB
     Pages --> Legal["Legal reading surfaces remain light"]
 ```
 
-The language showcase communicates that logic remains consistent across languages; it does not enumerate available courses. Diagram connector arrows are architectural notation, not website control designs.
+The language showcase expresses the platform principle of language-independent logic. It is distinct from the published course catalogue.
 
 ## 12. Palette and typography token architecture
 
@@ -471,7 +471,7 @@ flowchart TB
     style DG fill:#ECECF6,stroke:#A5A5B5,color:#12112A
 ```
 
-The two displayed hex values are previously specified legal-hero colours, not a verified complete brand palette. Exact live CSS values, typeface names, font weights and spacing tokens must be extracted from the current source before publishing a definitive swatch sheet. Semantic role names here describe responsibilities rather than claiming exact CSS variable names (except the documented `--cv-*` and `--ink-*` tokens).
+The specified legal-hero colours form a limited design baseline. The full palette, typeface, font-weight and spacing register remains pending source verification. Semantic labels denote design roles; `--cv-*` and `--ink-*` identify source token families.
 
 ## 13. Theme lifecycle
 
@@ -555,7 +555,7 @@ flowchart LR
     class Build,Output,Pages,Admin,DB,Publisher,R2 planned;
 ```
 
-Source changes require a website deployment. Ordinary catalogue changes should not. CI provider configuration, branch protection, security gates and content publication atomicity are not yet verified or implemented by this diagram.
+Source changes require a website deployment. Ordinary catalogue changes should not. CI provider configuration, branch protection, deployment security gates and atomic content publication remain open implementation requirements.
 
 ## 16. Architectural decision rationale
 
@@ -596,5 +596,3 @@ flowchart LR
 - Do not introduce a hardcoded diagram inventory into build or validation scripts.
 - Derive exact visual tokens from source CSS rather than inventing swatches.
 - Keep implemented and planned infrastructure distinguishable until integration is verified.
-
-These Mermaid sources require no application dependency. GitHub can render Mermaid code fences in Markdown. Local renderer compatibility has not been tested in the repository; preview the diagrams before committing.
